@@ -34,6 +34,7 @@ check.equal(Ped.READERS.length,24);
 check.equal(Ped.PIC_BANK.length,48);
 check(Object.keys(strokes).every(ch=>Ped.MNEMONICS[ch]),'Missing character mnemonic');
 check(Ped2.MOUTH_SVG.length===6 && Ped2.WORD_BANK_BLOCKS.length>=4 && Ped2.PLACEMENT_QS.length===10);
+check(Ped2.BEGINNER_GUIDE && Ped2.BEGINNER_GUIDE.pillars.length===4 && Ped2.WEEK_GUIDES.length===8 && Ped2.WEEK1_WHY.length===7,'Missing beginner guide data');
 check.equal(guide.topics.length,21);
 check.equal(guide.grammarTips.length,D.grammar.length);
 for(const i of D.grammar.keys())check(guide.grammarCard(i,false,days).includes('data-jump="d'),D.grammar[i].t);

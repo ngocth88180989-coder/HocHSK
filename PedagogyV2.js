@@ -682,6 +682,100 @@ window.HSKPedagogyV2 = (function () {
     return { h, p, v, ez, ep, ev };
   });
 
+  // 9. Cẩm nang phổ cập kiến thức cho người bắt đầu từ con số 0 (Học gì? Để làm gì? Học thế nào?)
+  const BEGINNER_GUIDE = {
+    pillars: [
+      {
+        num: '1', tag: 'Đọc được mọi từ ngay ngày đầu', title: 'Pinyin (Phiên âm Latin)',
+        exZh: '你好', exPy: 'nǐ hǎo',
+        what: 'Là dòng chữ cái Latin ghi cách phát âm tiếng Trung (giống bảng chữ cái đánh vần). Chữ Hán không đánh vần được trực tiếp, nên Pinyin chính là “chìa khóa” giúp bạn đọc được và gõ tiếng Trung trên điện thoại/máy tính.',
+        why: 'Học chắc Pinyin trong Tuần 1 giúp bạn tự tra từ điển, tự đọc mọi câu mới và gõ tin nhắn tiếng Trung với người bản xứ.'
+      },
+      {
+        num: '2', tag: 'Tránh nói nhầm ý dở khóc dở cười', title: '4 Thanh điệu + Thanh nhẹ',
+        exZh: '妈 · 马', exPy: 'mā (mẹ) · mǎ (ngựa)',
+        what: 'Giống 6 dấu thanh của tiếng Việt (ngang, sắc, huyền, hỏi, ngã, nặng). Tiếng Trung có 4 đường giọng chính (1 ngang cao, 2 đi lên, 3 hạ thấp rồi nhấc, 4 rơi nhanh) và 1 thanh nhẹ.',
+        why: 'Cùng âm “ma”, sai dấu là gọi “mẹ” thành “ngựa” hay “mắng”; sai dấu ở “qǐngwèn” (xin hỏi) dễ nghe thành “qǐngwěn” (xin hôn). Vì vậy phải luyện tai & đường giọng trước tiên!'
+      },
+      {
+        num: '3', tag: 'Nhìn biển hiệu, thực đơn & tin nhắn', title: 'Chữ Hán & Bộ thủ',
+        exZh: '你 · 他', exPy: 'cùng có 亻 (người)',
+        what: 'Chữ Hán không phải nét vẽ ngẫu nhiên mà ghép từ các “mảnh lắp ghép” lặp lại gọi là Bộ thủ (ví dụ 亻 chỉ người, 氵 chỉ nước, 口 chỉ miệng). Ngoài ra nhiều chữ có âm Hán Việt gần tiếng Việt (như 学生 = học sinh).',
+        why: 'Bạn KHÔNG cần viết đẹp ngay tuần đầu — chỉ cần quen mắt nhận diện từng mảnh quen để đọc được menu, bảng chỉ dẫn, tin nhắn WeChat và đề thi HSK.'
+      },
+      {
+        num: '4', tag: 'Nói được câu hoàn chỉnh ngay', title: 'Từ vựng & Mẫu câu (Ngữ pháp)',
+        exZh: '我喝茶', exPy: 'Tôi + uống + trà',
+        what: 'Tin vui cho người Việt: ngữ pháp tiếng Trung HSK 1–2 rất dễ — KHÔNG chia động từ theo thì quá khứ/tương lai như tiếng Anh, trật tự câu cơ bản (Ai + Làm gì + Cái gì) gần giống tiếng Việt!',
+        why: 'Chỉ cần khoảng 150 từ HSK 1 là bạn đã ghép được hàng trăm câu giao tiếp sinh tồn (chào hỏi, gọi món, hỏi giá, hỏi đường); lên 300 từ HSK 2 là trò chuyện đời sống khá thoải mái.'
+      }
+    ],
+    week1Myth: {
+      title: 'Tại sao Tuần 1 có những chữ lạ như 麻 (tê), 骂 (mắng), 趴 (nằm sấp)?',
+      body: 'Nhiều người mới thấy các chữ này sẽ thắc mắc: “Học chữ mắng hay nằm sấp để làm gì?”. Thực ra Tuần 1 là tuần TẬP GYM CHO TAI VÀ CƠ MIỆNG (luyện 4 thanh điệu và hơi bật b/p). Các chữ 麻, 骂, 趴 chỉ là bộ ví dụ kinh điển toàn thế giới dùng để bạn nghe ra sự khác biệt giữa 4 dấu thanh và hơi bật — bạn CHƯA CẦN thuộc mặt chữ hay tập viết chúng! Từ Tuần 2 trở đi, 100% bài học sẽ là từ vựng và tình huống giao tiếp thực tế hàng ngày.'
+    },
+    dailySteps: [
+      { time: '10 phút', title: '1. Đi 1 buổi trong “Học theo tuần”', desc: 'Mỗi buổi chỉ có 4 bước ngắn (Nghe & hiểu → Ghép câu → Hội thoại → Tự nói). Không cần học thuộc lòng 100% trong 1 ngày, cứ đi hết 4 bước là xong nhiệm vụ.' },
+      { time: '3 phút', title: '2. Bấm “⚡ Ôn nhanh 5 phút” hoặc Thẻ nhớ SRS', desc: 'Từ nào bạn vừa học xong sẽ tự động được đưa vào Thẻ nhớ thông minh (SRS). Máy tự tính đúng lúc bạn sắp quên để nhắc lại — đây là bí quyết nhớ lâu không cần học vẹt.' },
+      { time: '2 phút', title: '3. Nói thành tiếng & Chấm phát âm', desc: 'Bấm nút Luyện phát âm (Cấp 1 miễn phí hoặc AI Giảng viên Cấp 2) hoặc vào mục Chấm hội thoại đóng vai để miệng quen phát âm tiếng Trung ngay từ tuần đầu, tránh “học câm”.' }
+    ],
+    hskSummary: [
+      { lv: 'Tuần 1', name: 'Xây nền Phát âm & Pinyin', desc: 'Biết đọc Pinyin, phân biệt 4 thanh điệu, hơi bật b/p, tròn môi ü và chào hỏi giới thiệu tên.' },
+      { lv: 'Tuần 2–4', name: 'HSK 1 (~150 từ · Sinh tồn)', desc: 'Giao tiếp các tình huống cơ bản nhất: làm quen, gia đình, hỏi giờ, mua đồ, gọi món, hỏi đường, kể chuyện đơn giản.' },
+      { lv: 'Tuần 5–7', name: 'HSK 2 (~300 từ · Đời sống)', desc: 'Mở rộng diễn đạt tự nhiên: gọi điện, du lịch, so sánh giá, hẹn gặp, kể trải nghiệm đã từng làm, đọc hiểu đoạn văn ngắn.' },
+      { lv: 'Tuần 8', name: 'Tổng ôn & Thi thử HSK 1–2', desc: 'Ghép toàn bộ 6 nhóm chủ đề, đóng vai hội thoại hoàn chỉnh và làm đề thi thử chấm điểm chuẩn HSK.' }
+    ]
+  };
+
+  const WEEK_GUIDES = [
+    { stage: 'Giai đoạn 1 · Xây nền phát âm (Chưa cần thuộc nhiều chữ Hán)', outcome: 'Tự đọc được Pinyin, kiểm soát 4 thanh điệu, không nhầm hơi bật b/p và tự giới thiệu tên bằng tiếng Trung.', tip: 'Đừng cố nhớ hết mặt chữ ở Tuần 1 — hãy ưu tiên nghe nhiều, nhại theo thành tiếng và quen tai với 4 thanh điệu.' },
+    { stage: 'Giai đoạn 2 · HSK 1 (Giao tiếp sinh tồn · Phần 1/3)', outcome: 'Tự tin chào hỏi người mới gặp, hỏi tên, quốc tịch, giới thiệu thành viên gia đình và nói ngày tháng năm sinh.', tip: 'Mỗi buổi có 6 từ thực tế — hoàn thành buổi học là từ tự vào Thẻ nhớ SRS để ôn lại sau 1 ngày.' },
+    { stage: 'Giai đoạn 2 · HSK 1 (Giao tiếp sinh tồn · Phần 2/3)', outcome: 'Hỏi đồ vật ở đâu, hẹn giờ gặp mặt, gọi trà/đồ uống và trò chuyện tự nhiên ở lớp học hoặc ở nhà.', tip: 'Chú ý mẫu câu có chữ 在 (ở đâu) và cách nói giờ — đây là 2 mẫu câu xuất hiện dày đặc nhất trong đề HSK 1.' },
+    { stage: 'Giai đoạn 2 · HSK 1 (Giao tiếp sinh tồn · Phần 3/3)', outcome: 'Đi mua sắm hỏi giá, hỏi đường, nói chuyện thời tiết và kể lại việc đã làm (dùng chữ 了). Đủ nền tảng thi thử HSK 1!', tip: 'Sau tuần 4, bạn đã có thể làm thử 1 đề Thi thử HSK 1 (40 câu) để kiểm tra trình độ thực tế.' },
+    { stage: 'Giai đoạn 3 · HSK 2 (Giao tiếp đời sống · Phần 1/3)', outcome: 'Nói chuyện điện thoại, mô tả hành động đang diễn ra, kể trải nghiệm đã từng đi đâu (过) và so sánh hơn kém khi mua đồ (比).', tip: 'Từ Tuần 5 trở đi, hãy kết hợp mục “Đọc ngắn (24 bài)” để quen mắt đọc đoạn văn không phụ thuộc Pinyin.' },
+    { stage: 'Giai đoạn 3 · HSK 2 (Giao tiếp đời sống · Phần 2/3)', outcome: 'Kể về thể thao/sở thích, hỏi thăm sức khỏe, giải thích nguyên nhân (因为…所以…) và thay đổi lịch hẹn lịch sự.', tip: 'Thử dùng chế độ “🎙 Chấm hội thoại” để đóng vai thật và nhận phiếu điểm /100 sau mỗi bài.' },
+    { stage: 'Giai đoạn 3 · HSK 2 (Giao tiếp đời sống · Phần 3/3)', outcome: 'Đón bạn ở sân bay/ga tàu, nhờ người khác giúp đỡ lịch sự, tặng quà và mô tả khoảng cách, thời lượng chuyến đi.', tip: 'Hãy che Pinyin ở bước Hội thoại để rèn phản xạ nhận mặt chữ Hán thật như khi thi HSK 2.' },
+    { stage: 'Giai đoạn 4 · Về đích & Kiểm định trình độ HSK 1–2', outcome: 'Tổng hợp toàn bộ 307 từ, 37 mẫu ngữ pháp, tự tin đóng vai hội thoại dài và đạt từ 120–180+/200 điểm đề thi thử HSK 2.', tip: 'Ưu tiên mở “Sổ lỗi” và làm 2–3 đề Thi thử HSK 2 ở chế độ chuẩn để quen áp lực thời gian.' }
+  ];
+
+  const WEEK1_WHY = [
+    {
+      why: 'Giúp bạn hiểu cấu trúc của MỘT từ tiếng Trung (gồm 3 tầng: Chữ Hán để nhìn · Pinyin để đọc · Hán Việt để liên tưởng nghĩa) và bật miệng nói được lời chào đầu tiên chuẩn biến điệu.',
+      focus: 'Biết nhìn dòng Pinyin (nǐ hǎo) để đọc, và nhớ mẹo: gặp hai thanh 3 đi liền như 你好 thì đọc thành ní hǎo.',
+      skip: 'Chưa cần tập viết chữ 你, 好 trên giấy hôm nay.'
+    },
+    {
+      why: 'Tiếng Trung phân biệt nghĩa bằng 4 thanh điệu — giống 6 dấu tiếng Việt. Nếu đọc sai thanh, bạn định gọi “mẹ” (mā) có thể bị nghe thành “ngựa” (mǎ) hoặc “mắng” (mà)! Buổi này giúp tai bạn nghe ra và miệng điều khiển chuẩn cả 4 đường giọng.',
+      focus: 'CHỈ CẦN nghe phân biệt và đọc chuẩn 4 đường giọng: 1 ngang cao (→), 2 đi lên (↗), 3 hạ thấp rồi nhấc (↘↗), 4 rơi nhanh dứt khoát (↘).',
+      skip: 'KHÔNG CẦN nhớ mặt chữ hay cách viết 麻 (tê), 骂 (mắng) — chúng chỉ là bộ ví dụ luyện tai kinh điển để làm nổi bật 4 thanh!'
+    },
+    {
+      why: 'Người Việt hay đọc nhầm các cặp bật hơi của tiếng Trung (b/p, d/t, g/k), khiến người Trung nghe nhầm từ (ví dụ “bố” bàba nghe thành “sợ” pà). Buổi này dùng mẹo tờ giấy trước miệng để bạn làm chủ hơi bật và thanh nhẹ ngay từ đầu.',
+      focus: 'Cảm nhận sự khác nhau giữa b (không bật hơi) và p (luồng hơi đẩy mạnh làm rung giấy), đồng thời đọc nhẹ âm thứ hai trong 爸爸 (bàba).',
+      skip: 'Chữ 趴 (nằm sấp) chỉ để luyện hơi bật — bạn KHÔNG cần học thuộc mặt chữ này.'
+    },
+    {
+      why: 'Âm ü (tròn môi như u nhưng lưỡi ở vị trí i) là âm tiếng Việt không có, nhưng xuất hiện liên tục trong các từ siêu phổ biến như 女 (nữ), 去 (đi), 鱼 (cá), 学习 (học tập). Học đúng hôm nay sẽ tránh ngọng cả trăm từ về sau.',
+      focus: 'Tập ghép phụ âm đầu + vần, giữ lưỡi ở chữ “i” rồi chu tròn môi để phát chuẩn nǚ, và hiểu dấu nháy trong nǚ’ér để tách 2 nhịp rõ ràng.',
+      skip: 'Chưa cần nhớ hết toàn bộ bảng vần hôm nay — bạn có thể tra lại bất cứ lúc nào ở mục Phát âm.'
+    },
+    {
+      why: 'Áp dụng ngay Pinyin và thanh điệu vừa học vào câu giao tiếp thực tế ĐẦU TIÊN ngoài đời: chào hỏi, tự giới thiệu tên của chính bạn và hỏi lại tên đối phương lịch sự.',
+      focus: 'Thuộc miệng khung câu “我叫 + [Tên bạn]。你呢？” (Mình tên là… Còn bạn?) để dùng được ngay lập tức.',
+      skip: 'Nếu quên tên mẫu “小明 (Tiểu Minh)” không sao — hãy thay thẳng bằng tên thật của bạn!'
+    },
+    {
+      why: 'Giải tỏa nỗi sợ “chữ Hán khó nhớ như vẽ tranh”. Bạn sẽ thấy chữ Hán ghép từ các mảnh lặp lại gọi là Bộ thủ (như bộ 亻 xuất hiện trong hàng chục chữ chỉ người: 你 bạn, 他 anh ấy, 们 các…).',
+      focus: 'Hiểu khái niệm “nét” và nhận ra mảnh 亻 (người) bên trái để phân biệt nhanh 你 (bạn) với 他 (anh ấy).',
+      skip: 'Chưa cần học thuộc 34 bộ thủ trong 1 ngày — các bộ thủ khác sẽ xuất hiện dần tự nhiên từ Tuần 2.'
+    },
+    {
+      why: 'Chốt lại toàn bộ Tuần 1 bằng một cuộc đối thoại làm quen 3 lượt hoàn chỉnh — biến kiến thức phát âm rời rạc thành phản xạ giao tiếp thực sự trước khi bước sang HSK 1 ở Tuần 2.',
+      focus: 'Tự nói trôi chảy cả 3 câu: Chào (你好) → Giới thiệu tên (我叫…) → Hỏi lại (你呢？) mà không cần nhìn chữ.',
+      skip: 'Đừng lo nếu tốc độ còn chậm — nói đúng thanh điệu và tự tin là bạn đã vượt qua cửa ải khó nhất của tiếng Trung!'
+    }
+  ];
+
   // Gộp thẳng dữ liệu V2 vào HSKPedagogy nếu đã nạp
   if (window.HSKPedagogy) {
     Object.assign(window.HSKPedagogy.MNEMONICS, MNEMONICS_V2);
@@ -693,6 +787,7 @@ window.HSKPedagogyV2 = (function () {
   return {
     MNEMONICS_V2, MOUTH_SVG, PIC_SVG_V2, PIC_BANK_V2,
     WORD_BANK_BLOCKS, READERS_V2, MEASURES, PREPS,
-    MEASURE_QUIZ, PLACEMENT_QS, HSK30_BRIDGE
+    MEASURE_QUIZ, PLACEMENT_QS, HSK30_BRIDGE,
+    BEGINNER_GUIDE, WEEK_GUIDES, WEEK1_WHY
   };
 })();

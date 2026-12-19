@@ -1020,6 +1020,45 @@ if (isIOS() && !isStandalone() && !S.iosBarDismissed) {
 $('#iosBarOpen').onclick = () => openIosInstallGuide();
 $('#iosBarClose').onclick = () => { S.iosBarDismissed = true; save(); $('#iosBar').classList.add('hide'); };
 
+/* ---------- cẩm nang phổ cập kiến thức 0 -> HSK 2 ---------- */
+function openBeginnerGuide() {
+  const bg = Ped2 && Ped2.BEGINNER_GUIDE;
+  if (!bg) return;
+  S.readGuide = true; save();
+  openSheet(`<span class="hskBadge">Phổ cập kiến thức · Đọc 3 phút trước khi học</span>
+    <h2 style="margin-top:8px">Bắt đầu tiếng Trung từ con số 0: Học gì, để làm gì, học thế nào?</h2>
+    <p class="mut" style="margin-top:0">Nếu bạn nhìn vào chữ Hán hay các bài thanh điệu mà chưa hiểu học chúng để làm gì, hãy đọc nhanh 4 phần dưới đây — mọi mảnh ghép sẽ khớp lại ngay.</p>
+
+    <h3 style="margin:14px 0 6px">1. Tiếng Trung thực chất chỉ gồm 4 mảnh ghép</h3>
+    <div class="bgGrid">${bg.pillars.map(p => `<div class="bgCard">
+      <div class="bgCardHead"><div class="row" style="gap:8px"><span class="bgCardNum">${p.num}</span><b>${esc(p.title)}</b></div><span class="hskBadge" style="font-size:11.5px">${esc(p.tag)}</span></div>
+      <div style="padding:6px 10px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:space-between;gap:8px"><span><b class="zh" style="font-size:20px">${esc(p.exZh)}</b> <span style="color:var(--red);font-size:13.5px">${esc(p.exPy)}</span></span>${sayBtn(p.exZh.replace(/ · /g, '，'))}</div>
+      <p style="margin:0;font-size:13.5px;line-height:1.5"><b>Là gì:</b> ${esc(p.what)}</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--mut)"><b style="color:var(--ok)">Để làm gì:</b> ${esc(p.why)}</p>
+    </div>`).join('')}</div>
+
+    <div class="trapNote"><b>💡 Giải đáp thắc mắc phổ biến nhất: ${esc(bg.week1Myth.title)}</b>
+      <p style="margin:6px 0 0;font-size:14px">${esc(bg.week1Myth.body)}</p>
+    </div>
+
+    <h3 style="margin:16px 0 6px">2. Học xong 8 tuần (HSK 1–2) bạn làm được gì ngoài đời thực?</h3>
+    <div class="bgRoad">${bg.hskSummary.map(r => `<div class="bgRoadRow"><b>${esc(r.lv)}</b><div><b>${esc(r.name)}</b><div class="mut" style="font-size:13.5px;margin-top:2px">${esc(r.desc)}</div></div></div>`).join('')}</div>
+
+    <h3 style="margin:16px 0 6px">3. Phải học thế nào mỗi ngày để nhớ lâu và nói được? (15 phút/ngày)</h3>
+    <div class="bgRoad">${bg.dailySteps.map(s => `<div class="bgRoadRow"><b>${esc(s.time)}</b><div><b>${esc(s.title)}</b><div class="mut" style="font-size:13.5px;margin-top:2px">${esc(s.desc)}</div></div></div>`).join('')}</div>
+
+    <div class="pedNote"><b>Lưu ý tâm lý học cho người mới:</b> Bạn <b>KHÔNG cần</b> thuộc lòng 100% từ mới ngay trong ngày đầu, cũng <b>chưa cần</b> viết tay đẹp ngay Tuần 1. Cứ nghe → nhại thành tiếng → làm hết 4 bước mỗi buổi, hệ thống Thẻ nhớ SRS sẽ tự lặp lại giúp bạn nhớ tự nhiên!</div>
+
+    <div class="row" style="margin-top:14px">
+      <button class="btn p" id="bgGoWeek">Bắt đầu / Tiếp tục Học theo tuần →</button>
+      <button class="btn sm" id="bgGoIntro">Thử bài trải nghiệm 5 bước đầu tiên</button>
+      <button class="btn sm" id="bgGoTerms">Tra 21 khái niệm tiếng Trung</button>
+    </div>`);
+  $('#bgGoWeek').onclick = () => { closeSheet(); goto('lo-trinh'); };
+  $('#bgGoIntro').onclick = () => { closeSheet(); goto('nhap-mon', () => $('#firstSteps')?.scrollIntoView({ block: 'start' })); };
+  $('#bgGoTerms').onclick = () => { closeSheet(); goto('nhap-mon', () => $('#nm-terms')?.scrollIntoView({ block: 'start' })); };
+}
+
 /* ---------- onboarding 30 giây, kiểm tra xếp lớp 2 phút & ôn nhanh 5 phút ---------- */
 function openOnboarding() {
   pickVoice();
@@ -3067,7 +3106,16 @@ function heatmapHTML(){
 }
 function home(){
  const due=dueList().length, errN=Object.keys((S.course&&S.course.mistakes)||{}).length+Object.keys(S.wrongWords||{}).length;
- return hero()+`<div class="wkPanel"><div class="wkFlex" style="margin-bottom:8px"><h3 style="margin:0">Tổng quan học tập hôm nay</h3><span class="hskBadge">Chuẩn HSK 2.0 · 307 từ</span></div>
+ const guideBox=`<div class="guideBanner"><div class="wkFlex"><div><span class="wkLabel">Phổ cập kiến thức · Dành cho người từ con số 0</span><h3>Mới học tiếng Trung? Hiểu rõ học gì, để làm gì trong 3 phút</h3></div><button type="button" class="btn p sm" data-open-guide="1">📖 Đọc Cẩm nang 3 phút →</button></div>
+  <p class="wkSub" style="margin-bottom:8px">Trước khi vào bài, nắm nhanh 4 mảnh ghép của tiếng Trung để không thấy bỡ ngỡ với Pinyin, thanh điệu hay các ví dụ luyện tai ở Tuần 1:</p>
+  <div class="guidePills">
+   <div><b>1. Pinyin</b>“Bảng chữ cái” giúp bạn đọc &amp; gõ mọi từ ngay ngày đầu.</div>
+   <div><b>2. 4 Thanh điệu</b>Giống 6 dấu tiếng Việt — luyện đúng để không nói nhầm nghĩa.</div>
+   <div><b>3. Chữ Hán &amp; Bộ thủ</b>Ghép từ mảnh quen (như 亻 chỉ người), học dần từ Tuần 2.</div>
+   <div><b>4. HSK 1–2 (8 tuần)</b>307 từ + 37 mẫu câu đủ giao tiếp đời sống &amp; thi chứng chỉ.</div>
+  </div>
+  <div class="wkActions"><button type="button" class="btn sm" data-open-guide="1">Xem bản đồ 8 tuần &amp; cách học 15 phút/ngày</button><button type="button" class="guideLink" data-jump="nm-terms">Tra 21 khái niệm cơ bản →</button><button type="button" class="guideLink" data-jump="firstSteps">Thử 5 bước làm quen đầu tiên →</button></div></div>`;
+ return (!S.readGuide?guideBox:'')+hero()+(S.readGuide?guideBox:'')+`<div class="wkPanel"><div class="wkFlex" style="margin-bottom:8px"><h3 style="margin:0">Tổng quan học tập hôm nay</h3><span class="hskBadge">Chuẩn HSK 2.0 · 307 từ</span></div>
  <div class="stats" style="margin:10px 0 14px">
   <div class="stat"><b>${streak()}</b><span>ngày liên tiếp</span></div>
   <div class="stat"><b>${total()}/56</b><span>buổi đã xong</span></div>
@@ -3089,11 +3137,14 @@ function home(){
 }
 function list(){
  const [name,goal]=weeks[selected],count=weekCount(selected);
- return `${nav('<h2>Học theo tuần</h2>',act('learn:'+current(),total()===56?'Ôn buổi cuối':'Học tiếp · '+dayName(current()),'btn'))}
- <p class="wkSub">Mỗi tuần gồm 7 buổi. Mở một buổi để học từng bước. Khi hoàn thành, bạn có thể nghỉ. Nếu cần tra từ hay luyện viết, chọn “Luyện thêm” trên thanh menu.</p>
+ const wg=Ped2&&Ped2.WEEK_GUIDES?Ped2.WEEK_GUIDES[selected]:null;
+ return `${nav('<h2>Học theo tuần</h2>',`<div class="wkActions"><button type="button" class="btn sm" data-open-guide="1">📖 Cẩm nang: Học để làm gì?</button>${act('learn:'+current(),total()===56?'Ôn buổi cuối':'Học tiếp · '+dayName(current()),'btn')}</div>`)}
+ <p class="wkSub">Lộ trình 8 tuần (56 buổi, mỗi buổi 8–15 phút): <b>Tuần 1</b> luyện phát âm nền → <b>Tuần 2–4</b> giao tiếp HSK 1 → <b>Tuần 5–7</b> giao tiếp HSK 2 → <b>Tuần 8</b> tổng ôn &amp; thi thử.</p>
  <div class="wkWeeks">${weeks.map((w,i)=>act('week:'+i,'Tuần '+(i+1)+'<small>'+weekCount(i)+'/7 buổi</small>','wkChoice'+(i===selected?' wkPicked':''))).join('')}</div>
- <div class="wkPanel">${nav(cap('Tuần '+(selected+1)+' · '+(selected===0?'Từ số 0':selected<4?'HSK 1':selected<7?'HSK 2':'Ôn tập')),hint(count+'/7 buổi hoàn thành'))}
- <h2>${name}</h2><p>${goal}</p>${pct(count,7)}
+ <div class="wkPanel">${nav(cap('Tuần '+(selected+1)+' · '+(selected===0?'Từ số 0 · Luyện tai & miệng':selected<4?'HSK 1 · Sinh tồn':selected<7?'HSK 2 · Đời sống':'Tổng ôn & Thi thử')),hint(count+'/7 buổi hoàn thành'))}
+ <h2>${name}</h2><p>${goal}</p>
+ ${wg?`<div class="wkMeta"><div><b>🎯 Học xong Tuần ${selected+1} bạn làm được gì?</b> ${esc(wg.outcome)}</div><div><b>💡 Cách học tuần này:</b> ${esc(wg.tip)}</div></div>`:''}
+ ${pct(count,7)}
  ${sessions.slice(selected*7,selected*7+7).map((l,i)=>{
  const k=selected*7+i+1,done=completed(k),a=state.at[k]||0,here=!done&&current()===k;
  return act('learn:'+k,`<span class="wkNumber">${done?'✓':i+1}</span><span><strong>Buổi ${i+1} · ${l.title}</strong><span class="wkSub">${l.mins} phút · ${l.goal}</span></span><span class="${done?'wkGood':''}">${done?'Đã xong · Ôn lại':a?'Tiếp bước '+(a+1):here?'Bắt đầu tại đây →':'Mở buổi →'}</span>`,'wkLesson'+(here?' wkPicked':''))
@@ -3115,12 +3166,35 @@ function more(s){
  return ''
 }
 
+function whyBlock(num,l){
+ let why='',focus='',skip='';
+ if(num<=7 && Ped2 && Ped2.WEEK1_WHY && Ped2.WEEK1_WHY[num-1]){
+  ({why,focus,skip}=Ped2.WEEK1_WHY[num-1]);
+ }else{
+  const us=(l.units||[]).map(i=>unitsList[i]).filter(Boolean);
+  const gNames=[...new Set(us.map(u=>Guide.grammarTips[u.g]?.[0]).filter(Boolean))].slice(0,2);
+  const sampleWords=[...new Set(us.flatMap(u=>u.words||[]))].slice(0,6).join(' · ');
+  why=`Giúp bạn giao tiếp trực tiếp trong tình huống “${l.title}” (${l.goal})${gNames.length?` bằng cấu trúc: ${gNames.join(' và ')}.`:'.'}`;
+  focus=`Nắm nghĩa & cách đọc các từ khóa${sampleWords?' ('+sampleWords+')':''}, ghép thành mẫu câu ở Bước 2 rồi tự bật miệng nói lại ở Bước 4.`;
+  skip='Chưa cần thuộc lòng 100% hay viết thuộc từng nét ngay hôm nay — học xong buổi này, các từ mới sẽ tự động vào Thẻ nhớ SRS để nhắc bạn ôn đúng lúc sắp quên.';
+ }
+ const openAttr=(num<=7||step===0)?' open':'';
+ return `<details class="whyBox"${openAttr}><summary>💡 Vì sao học buổi này? · Cần nhớ gì &amp; chưa cần lo gì?</summary>
+  <div class="whyGrid">
+   <div><b>🎯 Học để làm gì:</b> ${esc(why)}</div>
+   <div><b>📌 Cần tập trung:</b> ${esc(focus)}</div>
+   <div><b>😌 Chưa cần lo:</b> ${esc(skip)}</div>
+   <div><button type="button" class="guideLink" data-open-guide="1" style="padding:2px 0;min-height:28px;font-size:13.5px">📖 Xem Cẩm nang nhập môn 3 phút (Bức tranh toàn cảnh 0 → HSK 2) →</button></div>
+  </div></details>`;
+}
 function header(l){
  const names=n>7?['Từ vựng','Mẫu câu','Hội thoại','Tự nói']:['Ví dụ 1','Ví dụ 2','Ví dụ 3','Tự nói'];
- return nav(quiet('list','← Tuần '+(weekOf(n)+1)+' · 7 buổi'),hint(reviewing?'Đang ôn lại':'Tự lưu sau mỗi bước'))+
+ const flowNote=n>7?'Quy trình 4 bước: 1. Biết từ mới → 2. Hiểu cách ghép câu → 3. Nghe hội thoại thực tế → 4. Tự bật miệng nói.':'Quy trình 4 bước: làm quen từng ví dụ nhỏ (Bước 1–3), sau đó tự đọc/nói ra thành tiếng ở Bước 4.';
+ return nav(quiet('list','← Tuần '+(weekOf(n)+1)+' · 7 buổi'),`<div class="wkActions"><button type="button" class="wkGuideBtn" data-open-guide="1">📖 Cẩm nang</button>${hint(reviewing?'Đang ôn lại':'Tự lưu sau mỗi bước')}</div>`)+
  `<div class="wkPanel">${cap(dayName(n)+' · Khoảng '+l.mins+' phút')}<h2>${l.title}</h2><p>${l.goal}</p>
+ ${whyBlock(n,l)}
  <div class="wkStage">${names.map((name,i)=>`<div class="${step===i?'at':step>i?'passed':''}">${step>i?'✓':i+1} ${name}</div>`).join('')}</div>
- ${hint('Hoàn thành khi trả lời đúng 3 câu, tự nói và xác nhận ở bước 4. Có thể thử lại nhiều lần.')}</div>`
+ ${hint(flowNote+' Trả lời đúng 3 câu nhỏ và xác nhận tự nói ở bước 4 là hoàn thành.')}</div>`
 }
 function view(){
  const l=sessions[n-1],s=l.steps[step];
@@ -3236,6 +3310,7 @@ function install(){
   box.prepend(el);
   el.addEventListener('click',e=>{
     if(e.target.closest('[data-open-settings]')){openSettings();return}
+    if(e.target.closest('[data-open-guide]')){openBeginnerGuide();return}
     if(e.target.closest('[data-quick5]')){openQuick5();return}
     if(e.target.closest('[data-place-test]')){openPlacementTest();return}
     if(e.target.closest('[data-flash-speak]')){DL.mode='flash';goto('hoi-thoai');return}
@@ -3253,9 +3328,11 @@ function install(){
     anchor.addEventListener('click',()=>{selected=weekOf(current());phase='list';hosts[key].classList.remove('wkLibrary');update()});
    }
  }
- const tabs=document.getElementById('tabs'), toggle=document.createElement('button');
+ const tabs=document.getElementById('tabs'), guideBtn=document.createElement('button'), toggle=document.createElement('button');
+ guideBtn.className='wkGuideBtn';guideBtn.type='button';guideBtn.textContent='📖 Cẩm nang';guideBtn.title='Phổ cập kiến thức cho người mới bắt đầu từ số 0';
+ guideBtn.onclick=()=>openBeginnerGuide();
  toggle.className='wkToggle';toggle.type='button';toggle.textContent='Luyện thêm ＋';toggle.setAttribute('aria-expanded','false');
- tabs.querySelector('a[href="#lo-trinh"]').after(toggle);
+ tabs.querySelector('a[href="#lo-trinh"]').after(guideBtn,toggle);
  toggle.onclick=()=>{const open=tabs.classList.toggle('wkMore');toggle.textContent=open?'Thu gọn −':'Luyện thêm ＋';toggle.setAttribute('aria-expanded',String(open));};
  document.addEventListener('click',e=>{
   const dest=e.target.closest('[data-jump]')?.dataset.jump;

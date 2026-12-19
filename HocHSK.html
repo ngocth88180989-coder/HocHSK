@@ -1161,6 +1161,33 @@ button,a{-webkit-tap-highlight-color:transparent}
 .rpRecBar i{display:block;height:100%;width:0;background:var(--ok)}
 .rpSummary{border:2px solid var(--red);border-radius:18px;padding:18px 20px;background:linear-gradient(135deg,color-mix(in srgb,var(--red) 8%,var(--card)),var(--card))}
 @media(max-width:560px){.scBars>div{grid-template-columns:92px minmax(0,1fr) 30px;gap:6px}}
+
+/* Cẩm nang phổ cập kiến thức 0->HSK2 & Khối "Học để làm gì?" trong từng buổi học */
+.guideBanner{border:1.5px solid color-mix(in srgb,var(--red) 35%,var(--line));border-radius:18px;padding:18px 20px;margin-bottom:15px;background:linear-gradient(135deg,light-dark(#fff6ee,#2c1e16),var(--card) 75%)}
+.guideBanner h3{margin:4px 0 6px;font-size:19px}
+.guidePills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.guidePills>div{padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13.5px;line-height:1.4}
+.guidePills b{display:block;color:var(--red);font-size:14px;margin-bottom:2px}
+.whyBox{margin:12px 0 4px;border:1px solid color-mix(in srgb,var(--red) 28%,var(--line));border-radius:14px;background:light-dark(#fff9f2,#251d18);padding:10px 14px}
+.whyBox summary{cursor:pointer;font-weight:700;color:var(--red);font-size:14.5px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.whyBox summary::-webkit-details-marker{display:none}
+.whyBox summary::after{content:'▾';font-size:14px;opacity:.75}
+.whyBox[open] summary::after{content:'▴'}
+.whyGrid{display:grid;gap:7px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55}
+.whyGrid>div{margin:0}
+.whyGrid b{color:var(--ink)}
+.wkMeta{display:grid;gap:6px;margin:10px 0 14px;padding:12px 14px;border-radius:14px;background:var(--soft);border-left:4px solid var(--red);font-size:14.5px;line-height:1.5}
+.bgGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.bgCard{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:13px 15px;display:grid;gap:6px;align-content:start}
+.bgCardHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bgCardNum{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;flex:none}
+.bgRoad{display:grid;gap:8px;margin:10px 0}
+.bgRoadRow{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.bgRoadRow>b{color:var(--red);font-size:13.5px}
+.wkGuideBtn{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:14px;font-weight:700;color:var(--red);white-space:nowrap;background:none;border:0;cursor:pointer;padding:6px 4px}
+.wkGuideBtn:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.guidePills{grid-template-columns:repeat(2,minmax(0,1fr))}.bgGrid{grid-template-columns:1fr}}
+@media(max-width:480px){.bgRoadRow{grid-template-columns:1fr;gap:3px}}
 </style>
 <script>
 // Render and check a stroke against its bundled median in character coordinates.
@@ -2734,6 +2761,100 @@ window.HSKPedagogyV2 = (function () {
     return { h, p, v, ez, ep, ev };
   });
 
+  // 9. Cẩm nang phổ cập kiến thức cho người bắt đầu từ con số 0 (Học gì? Để làm gì? Học thế nào?)
+  const BEGINNER_GUIDE = {
+    pillars: [
+      {
+        num: '1', tag: 'Đọc được mọi từ ngay ngày đầu', title: 'Pinyin (Phiên âm Latin)',
+        exZh: '你好', exPy: 'nǐ hǎo',
+        what: 'Là dòng chữ cái Latin ghi cách phát âm tiếng Trung (giống bảng chữ cái đánh vần). Chữ Hán không đánh vần được trực tiếp, nên Pinyin chính là “chìa khóa” giúp bạn đọc được và gõ tiếng Trung trên điện thoại/máy tính.',
+        why: 'Học chắc Pinyin trong Tuần 1 giúp bạn tự tra từ điển, tự đọc mọi câu mới và gõ tin nhắn tiếng Trung với người bản xứ.'
+      },
+      {
+        num: '2', tag: 'Tránh nói nhầm ý dở khóc dở cười', title: '4 Thanh điệu + Thanh nhẹ',
+        exZh: '妈 · 马', exPy: 'mā (mẹ) · mǎ (ngựa)',
+        what: 'Giống 6 dấu thanh của tiếng Việt (ngang, sắc, huyền, hỏi, ngã, nặng). Tiếng Trung có 4 đường giọng chính (1 ngang cao, 2 đi lên, 3 hạ thấp rồi nhấc, 4 rơi nhanh) và 1 thanh nhẹ.',
+        why: 'Cùng âm “ma”, sai dấu là gọi “mẹ” thành “ngựa” hay “mắng”; sai dấu ở “qǐngwèn” (xin hỏi) dễ nghe thành “qǐngwěn” (xin hôn). Vì vậy phải luyện tai & đường giọng trước tiên!'
+      },
+      {
+        num: '3', tag: 'Nhìn biển hiệu, thực đơn & tin nhắn', title: 'Chữ Hán & Bộ thủ',
+        exZh: '你 · 他', exPy: 'cùng có 亻 (người)',
+        what: 'Chữ Hán không phải nét vẽ ngẫu nhiên mà ghép từ các “mảnh lắp ghép” lặp lại gọi là Bộ thủ (ví dụ 亻 chỉ người, 氵 chỉ nước, 口 chỉ miệng). Ngoài ra nhiều chữ có âm Hán Việt gần tiếng Việt (như 学生 = học sinh).',
+        why: 'Bạn KHÔNG cần viết đẹp ngay tuần đầu — chỉ cần quen mắt nhận diện từng mảnh quen để đọc được menu, bảng chỉ dẫn, tin nhắn WeChat và đề thi HSK.'
+      },
+      {
+        num: '4', tag: 'Nói được câu hoàn chỉnh ngay', title: 'Từ vựng & Mẫu câu (Ngữ pháp)',
+        exZh: '我喝茶', exPy: 'Tôi + uống + trà',
+        what: 'Tin vui cho người Việt: ngữ pháp tiếng Trung HSK 1–2 rất dễ — KHÔNG chia động từ theo thì quá khứ/tương lai như tiếng Anh, trật tự câu cơ bản (Ai + Làm gì + Cái gì) gần giống tiếng Việt!',
+        why: 'Chỉ cần khoảng 150 từ HSK 1 là bạn đã ghép được hàng trăm câu giao tiếp sinh tồn (chào hỏi, gọi món, hỏi giá, hỏi đường); lên 300 từ HSK 2 là trò chuyện đời sống khá thoải mái.'
+      }
+    ],
+    week1Myth: {
+      title: 'Tại sao Tuần 1 có những chữ lạ như 麻 (tê), 骂 (mắng), 趴 (nằm sấp)?',
+      body: 'Nhiều người mới thấy các chữ này sẽ thắc mắc: “Học chữ mắng hay nằm sấp để làm gì?”. Thực ra Tuần 1 là tuần TẬP GYM CHO TAI VÀ CƠ MIỆNG (luyện 4 thanh điệu và hơi bật b/p). Các chữ 麻, 骂, 趴 chỉ là bộ ví dụ kinh điển toàn thế giới dùng để bạn nghe ra sự khác biệt giữa 4 dấu thanh và hơi bật — bạn CHƯA CẦN thuộc mặt chữ hay tập viết chúng! Từ Tuần 2 trở đi, 100% bài học sẽ là từ vựng và tình huống giao tiếp thực tế hàng ngày.'
+    },
+    dailySteps: [
+      { time: '10 phút', title: '1. Đi 1 buổi trong “Học theo tuần”', desc: 'Mỗi buổi chỉ có 4 bước ngắn (Nghe & hiểu → Ghép câu → Hội thoại → Tự nói). Không cần học thuộc lòng 100% trong 1 ngày, cứ đi hết 4 bước là xong nhiệm vụ.' },
+      { time: '3 phút', title: '2. Bấm “⚡ Ôn nhanh 5 phút” hoặc Thẻ nhớ SRS', desc: 'Từ nào bạn vừa học xong sẽ tự động được đưa vào Thẻ nhớ thông minh (SRS). Máy tự tính đúng lúc bạn sắp quên để nhắc lại — đây là bí quyết nhớ lâu không cần học vẹt.' },
+      { time: '2 phút', title: '3. Nói thành tiếng & Chấm phát âm', desc: 'Bấm nút Luyện phát âm (Cấp 1 miễn phí hoặc AI Giảng viên Cấp 2) hoặc vào mục Chấm hội thoại đóng vai để miệng quen phát âm tiếng Trung ngay từ tuần đầu, tránh “học câm”.' }
+    ],
+    hskSummary: [
+      { lv: 'Tuần 1', name: 'Xây nền Phát âm & Pinyin', desc: 'Biết đọc Pinyin, phân biệt 4 thanh điệu, hơi bật b/p, tròn môi ü và chào hỏi giới thiệu tên.' },
+      { lv: 'Tuần 2–4', name: 'HSK 1 (~150 từ · Sinh tồn)', desc: 'Giao tiếp các tình huống cơ bản nhất: làm quen, gia đình, hỏi giờ, mua đồ, gọi món, hỏi đường, kể chuyện đơn giản.' },
+      { lv: 'Tuần 5–7', name: 'HSK 2 (~300 từ · Đời sống)', desc: 'Mở rộng diễn đạt tự nhiên: gọi điện, du lịch, so sánh giá, hẹn gặp, kể trải nghiệm đã từng làm, đọc hiểu đoạn văn ngắn.' },
+      { lv: 'Tuần 8', name: 'Tổng ôn & Thi thử HSK 1–2', desc: 'Ghép toàn bộ 6 nhóm chủ đề, đóng vai hội thoại hoàn chỉnh và làm đề thi thử chấm điểm chuẩn HSK.' }
+    ]
+  };
+
+  const WEEK_GUIDES = [
+    { stage: 'Giai đoạn 1 · Xây nền phát âm (Chưa cần thuộc nhiều chữ Hán)', outcome: 'Tự đọc được Pinyin, kiểm soát 4 thanh điệu, không nhầm hơi bật b/p và tự giới thiệu tên bằng tiếng Trung.', tip: 'Đừng cố nhớ hết mặt chữ ở Tuần 1 — hãy ưu tiên nghe nhiều, nhại theo thành tiếng và quen tai với 4 thanh điệu.' },
+    { stage: 'Giai đoạn 2 · HSK 1 (Giao tiếp sinh tồn · Phần 1/3)', outcome: 'Tự tin chào hỏi người mới gặp, hỏi tên, quốc tịch, giới thiệu thành viên gia đình và nói ngày tháng năm sinh.', tip: 'Mỗi buổi có 6 từ thực tế — hoàn thành buổi học là từ tự vào Thẻ nhớ SRS để ôn lại sau 1 ngày.' },
+    { stage: 'Giai đoạn 2 · HSK 1 (Giao tiếp sinh tồn · Phần 2/3)', outcome: 'Hỏi đồ vật ở đâu, hẹn giờ gặp mặt, gọi trà/đồ uống và trò chuyện tự nhiên ở lớp học hoặc ở nhà.', tip: 'Chú ý mẫu câu có chữ 在 (ở đâu) và cách nói giờ — đây là 2 mẫu câu xuất hiện dày đặc nhất trong đề HSK 1.' },
+    { stage: 'Giai đoạn 2 · HSK 1 (Giao tiếp sinh tồn · Phần 3/3)', outcome: 'Đi mua sắm hỏi giá, hỏi đường, nói chuyện thời tiết và kể lại việc đã làm (dùng chữ 了). Đủ nền tảng thi thử HSK 1!', tip: 'Sau tuần 4, bạn đã có thể làm thử 1 đề Thi thử HSK 1 (40 câu) để kiểm tra trình độ thực tế.' },
+    { stage: 'Giai đoạn 3 · HSK 2 (Giao tiếp đời sống · Phần 1/3)', outcome: 'Nói chuyện điện thoại, mô tả hành động đang diễn ra, kể trải nghiệm đã từng đi đâu (过) và so sánh hơn kém khi mua đồ (比).', tip: 'Từ Tuần 5 trở đi, hãy kết hợp mục “Đọc ngắn (24 bài)” để quen mắt đọc đoạn văn không phụ thuộc Pinyin.' },
+    { stage: 'Giai đoạn 3 · HSK 2 (Giao tiếp đời sống · Phần 2/3)', outcome: 'Kể về thể thao/sở thích, hỏi thăm sức khỏe, giải thích nguyên nhân (因为…所以…) và thay đổi lịch hẹn lịch sự.', tip: 'Thử dùng chế độ “🎙 Chấm hội thoại” để đóng vai thật và nhận phiếu điểm /100 sau mỗi bài.' },
+    { stage: 'Giai đoạn 3 · HSK 2 (Giao tiếp đời sống · Phần 3/3)', outcome: 'Đón bạn ở sân bay/ga tàu, nhờ người khác giúp đỡ lịch sự, tặng quà và mô tả khoảng cách, thời lượng chuyến đi.', tip: 'Hãy che Pinyin ở bước Hội thoại để rèn phản xạ nhận mặt chữ Hán thật như khi thi HSK 2.' },
+    { stage: 'Giai đoạn 4 · Về đích & Kiểm định trình độ HSK 1–2', outcome: 'Tổng hợp toàn bộ 307 từ, 37 mẫu ngữ pháp, tự tin đóng vai hội thoại dài và đạt từ 120–180+/200 điểm đề thi thử HSK 2.', tip: 'Ưu tiên mở “Sổ lỗi” và làm 2–3 đề Thi thử HSK 2 ở chế độ chuẩn để quen áp lực thời gian.' }
+  ];
+
+  const WEEK1_WHY = [
+    {
+      why: 'Giúp bạn hiểu cấu trúc của MỘT từ tiếng Trung (gồm 3 tầng: Chữ Hán để nhìn · Pinyin để đọc · Hán Việt để liên tưởng nghĩa) và bật miệng nói được lời chào đầu tiên chuẩn biến điệu.',
+      focus: 'Biết nhìn dòng Pinyin (nǐ hǎo) để đọc, và nhớ mẹo: gặp hai thanh 3 đi liền như 你好 thì đọc thành ní hǎo.',
+      skip: 'Chưa cần tập viết chữ 你, 好 trên giấy hôm nay.'
+    },
+    {
+      why: 'Tiếng Trung phân biệt nghĩa bằng 4 thanh điệu — giống 6 dấu tiếng Việt. Nếu đọc sai thanh, bạn định gọi “mẹ” (mā) có thể bị nghe thành “ngựa” (mǎ) hoặc “mắng” (mà)! Buổi này giúp tai bạn nghe ra và miệng điều khiển chuẩn cả 4 đường giọng.',
+      focus: 'CHỈ CẦN nghe phân biệt và đọc chuẩn 4 đường giọng: 1 ngang cao (→), 2 đi lên (↗), 3 hạ thấp rồi nhấc (↘↗), 4 rơi nhanh dứt khoát (↘).',
+      skip: 'KHÔNG CẦN nhớ mặt chữ hay cách viết 麻 (tê), 骂 (mắng) — chúng chỉ là bộ ví dụ luyện tai kinh điển để làm nổi bật 4 thanh!'
+    },
+    {
+      why: 'Người Việt hay đọc nhầm các cặp bật hơi của tiếng Trung (b/p, d/t, g/k), khiến người Trung nghe nhầm từ (ví dụ “bố” bàba nghe thành “sợ” pà). Buổi này dùng mẹo tờ giấy trước miệng để bạn làm chủ hơi bật và thanh nhẹ ngay từ đầu.',
+      focus: 'Cảm nhận sự khác nhau giữa b (không bật hơi) và p (luồng hơi đẩy mạnh làm rung giấy), đồng thời đọc nhẹ âm thứ hai trong 爸爸 (bàba).',
+      skip: 'Chữ 趴 (nằm sấp) chỉ để luyện hơi bật — bạn KHÔNG cần học thuộc mặt chữ này.'
+    },
+    {
+      why: 'Âm ü (tròn môi như u nhưng lưỡi ở vị trí i) là âm tiếng Việt không có, nhưng xuất hiện liên tục trong các từ siêu phổ biến như 女 (nữ), 去 (đi), 鱼 (cá), 学习 (học tập). Học đúng hôm nay sẽ tránh ngọng cả trăm từ về sau.',
+      focus: 'Tập ghép phụ âm đầu + vần, giữ lưỡi ở chữ “i” rồi chu tròn môi để phát chuẩn nǚ, và hiểu dấu nháy trong nǚ’ér để tách 2 nhịp rõ ràng.',
+      skip: 'Chưa cần nhớ hết toàn bộ bảng vần hôm nay — bạn có thể tra lại bất cứ lúc nào ở mục Phát âm.'
+    },
+    {
+      why: 'Áp dụng ngay Pinyin và thanh điệu vừa học vào câu giao tiếp thực tế ĐẦU TIÊN ngoài đời: chào hỏi, tự giới thiệu tên của chính bạn và hỏi lại tên đối phương lịch sự.',
+      focus: 'Thuộc miệng khung câu “我叫 + [Tên bạn]。你呢？” (Mình tên là… Còn bạn?) để dùng được ngay lập tức.',
+      skip: 'Nếu quên tên mẫu “小明 (Tiểu Minh)” không sao — hãy thay thẳng bằng tên thật của bạn!'
+    },
+    {
+      why: 'Giải tỏa nỗi sợ “chữ Hán khó nhớ như vẽ tranh”. Bạn sẽ thấy chữ Hán ghép từ các mảnh lặp lại gọi là Bộ thủ (như bộ 亻 xuất hiện trong hàng chục chữ chỉ người: 你 bạn, 他 anh ấy, 们 các…).',
+      focus: 'Hiểu khái niệm “nét” và nhận ra mảnh 亻 (người) bên trái để phân biệt nhanh 你 (bạn) với 他 (anh ấy).',
+      skip: 'Chưa cần học thuộc 34 bộ thủ trong 1 ngày — các bộ thủ khác sẽ xuất hiện dần tự nhiên từ Tuần 2.'
+    },
+    {
+      why: 'Chốt lại toàn bộ Tuần 1 bằng một cuộc đối thoại làm quen 3 lượt hoàn chỉnh — biến kiến thức phát âm rời rạc thành phản xạ giao tiếp thực sự trước khi bước sang HSK 1 ở Tuần 2.',
+      focus: 'Tự nói trôi chảy cả 3 câu: Chào (你好) → Giới thiệu tên (我叫…) → Hỏi lại (你呢？) mà không cần nhìn chữ.',
+      skip: 'Đừng lo nếu tốc độ còn chậm — nói đúng thanh điệu và tự tin là bạn đã vượt qua cửa ải khó nhất của tiếng Trung!'
+    }
+  ];
+
   // Gộp thẳng dữ liệu V2 vào HSKPedagogy nếu đã nạp
   if (window.HSKPedagogy) {
     Object.assign(window.HSKPedagogy.MNEMONICS, MNEMONICS_V2);
@@ -2745,7 +2866,8 @@ window.HSKPedagogyV2 = (function () {
   return {
     MNEMONICS_V2, MOUTH_SVG, PIC_SVG_V2, PIC_BANK_V2,
     WORD_BANK_BLOCKS, READERS_V2, MEASURES, PREPS,
-    MEASURE_QUIZ, PLACEMENT_QS, HSK30_BRIDGE
+    MEASURE_QUIZ, PLACEMENT_QS, HSK30_BRIDGE,
+    BEGINNER_GUIDE, WEEK_GUIDES, WEEK1_WHY
   };
 })();
 
@@ -4884,6 +5006,45 @@ if (isIOS() && !isStandalone() && !S.iosBarDismissed) {
 $('#iosBarOpen').onclick = () => openIosInstallGuide();
 $('#iosBarClose').onclick = () => { S.iosBarDismissed = true; save(); $('#iosBar').classList.add('hide'); };
 
+/* ---------- cẩm nang phổ cập kiến thức 0 -> HSK 2 ---------- */
+function openBeginnerGuide() {
+  const bg = Ped2 && Ped2.BEGINNER_GUIDE;
+  if (!bg) return;
+  S.readGuide = true; save();
+  openSheet(`<span class="hskBadge">Phổ cập kiến thức · Đọc 3 phút trước khi học</span>
+    <h2 style="margin-top:8px">Bắt đầu tiếng Trung từ con số 0: Học gì, để làm gì, học thế nào?</h2>
+    <p class="mut" style="margin-top:0">Nếu bạn nhìn vào chữ Hán hay các bài thanh điệu mà chưa hiểu học chúng để làm gì, hãy đọc nhanh 4 phần dưới đây — mọi mảnh ghép sẽ khớp lại ngay.</p>
+
+    <h3 style="margin:14px 0 6px">1. Tiếng Trung thực chất chỉ gồm 4 mảnh ghép</h3>
+    <div class="bgGrid">${bg.pillars.map(p => `<div class="bgCard">
+      <div class="bgCardHead"><div class="row" style="gap:8px"><span class="bgCardNum">${p.num}</span><b>${esc(p.title)}</b></div><span class="hskBadge" style="font-size:11.5px">${esc(p.tag)}</span></div>
+      <div style="padding:6px 10px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:space-between;gap:8px"><span><b class="zh" style="font-size:20px">${esc(p.exZh)}</b> <span style="color:var(--red);font-size:13.5px">${esc(p.exPy)}</span></span>${sayBtn(p.exZh.replace(/ · /g, '，'))}</div>
+      <p style="margin:0;font-size:13.5px;line-height:1.5"><b>Là gì:</b> ${esc(p.what)}</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--mut)"><b style="color:var(--ok)">Để làm gì:</b> ${esc(p.why)}</p>
+    </div>`).join('')}</div>
+
+    <div class="trapNote"><b>💡 Giải đáp thắc mắc phổ biến nhất: ${esc(bg.week1Myth.title)}</b>
+      <p style="margin:6px 0 0;font-size:14px">${esc(bg.week1Myth.body)}</p>
+    </div>
+
+    <h3 style="margin:16px 0 6px">2. Học xong 8 tuần (HSK 1–2) bạn làm được gì ngoài đời thực?</h3>
+    <div class="bgRoad">${bg.hskSummary.map(r => `<div class="bgRoadRow"><b>${esc(r.lv)}</b><div><b>${esc(r.name)}</b><div class="mut" style="font-size:13.5px;margin-top:2px">${esc(r.desc)}</div></div></div>`).join('')}</div>
+
+    <h3 style="margin:16px 0 6px">3. Phải học thế nào mỗi ngày để nhớ lâu và nói được? (15 phút/ngày)</h3>
+    <div class="bgRoad">${bg.dailySteps.map(s => `<div class="bgRoadRow"><b>${esc(s.time)}</b><div><b>${esc(s.title)}</b><div class="mut" style="font-size:13.5px;margin-top:2px">${esc(s.desc)}</div></div></div>`).join('')}</div>
+
+    <div class="pedNote"><b>Lưu ý tâm lý học cho người mới:</b> Bạn <b>KHÔNG cần</b> thuộc lòng 100% từ mới ngay trong ngày đầu, cũng <b>chưa cần</b> viết tay đẹp ngay Tuần 1. Cứ nghe → nhại thành tiếng → làm hết 4 bước mỗi buổi, hệ thống Thẻ nhớ SRS sẽ tự lặp lại giúp bạn nhớ tự nhiên!</div>
+
+    <div class="row" style="margin-top:14px">
+      <button class="btn p" id="bgGoWeek">Bắt đầu / Tiếp tục Học theo tuần →</button>
+      <button class="btn sm" id="bgGoIntro">Thử bài trải nghiệm 5 bước đầu tiên</button>
+      <button class="btn sm" id="bgGoTerms">Tra 21 khái niệm tiếng Trung</button>
+    </div>`);
+  $('#bgGoWeek').onclick = () => { closeSheet(); goto('lo-trinh'); };
+  $('#bgGoIntro').onclick = () => { closeSheet(); goto('nhap-mon', () => $('#firstSteps')?.scrollIntoView({ block: 'start' })); };
+  $('#bgGoTerms').onclick = () => { closeSheet(); goto('nhap-mon', () => $('#nm-terms')?.scrollIntoView({ block: 'start' })); };
+}
+
 /* ---------- onboarding 30 giây, kiểm tra xếp lớp 2 phút & ôn nhanh 5 phút ---------- */
 function openOnboarding() {
   pickVoice();
@@ -6931,7 +7092,16 @@ function heatmapHTML(){
 }
 function home(){
  const due=dueList().length, errN=Object.keys((S.course&&S.course.mistakes)||{}).length+Object.keys(S.wrongWords||{}).length;
- return hero()+`<div class="wkPanel"><div class="wkFlex" style="margin-bottom:8px"><h3 style="margin:0">Tổng quan học tập hôm nay</h3><span class="hskBadge">Chuẩn HSK 2.0 · 307 từ</span></div>
+ const guideBox=`<div class="guideBanner"><div class="wkFlex"><div><span class="wkLabel">Phổ cập kiến thức · Dành cho người từ con số 0</span><h3>Mới học tiếng Trung? Hiểu rõ học gì, để làm gì trong 3 phút</h3></div><button type="button" class="btn p sm" data-open-guide="1">📖 Đọc Cẩm nang 3 phút →</button></div>
+  <p class="wkSub" style="margin-bottom:8px">Trước khi vào bài, nắm nhanh 4 mảnh ghép của tiếng Trung để không thấy bỡ ngỡ với Pinyin, thanh điệu hay các ví dụ luyện tai ở Tuần 1:</p>
+  <div class="guidePills">
+   <div><b>1. Pinyin</b>“Bảng chữ cái” giúp bạn đọc &amp; gõ mọi từ ngay ngày đầu.</div>
+   <div><b>2. 4 Thanh điệu</b>Giống 6 dấu tiếng Việt — luyện đúng để không nói nhầm nghĩa.</div>
+   <div><b>3. Chữ Hán &amp; Bộ thủ</b>Ghép từ mảnh quen (như 亻 chỉ người), học dần từ Tuần 2.</div>
+   <div><b>4. HSK 1–2 (8 tuần)</b>307 từ + 37 mẫu câu đủ giao tiếp đời sống &amp; thi chứng chỉ.</div>
+  </div>
+  <div class="wkActions"><button type="button" class="btn sm" data-open-guide="1">Xem bản đồ 8 tuần &amp; cách học 15 phút/ngày</button><button type="button" class="guideLink" data-jump="nm-terms">Tra 21 khái niệm cơ bản →</button><button type="button" class="guideLink" data-jump="firstSteps">Thử 5 bước làm quen đầu tiên →</button></div></div>`;
+ return (!S.readGuide?guideBox:'')+hero()+(S.readGuide?guideBox:'')+`<div class="wkPanel"><div class="wkFlex" style="margin-bottom:8px"><h3 style="margin:0">Tổng quan học tập hôm nay</h3><span class="hskBadge">Chuẩn HSK 2.0 · 307 từ</span></div>
  <div class="stats" style="margin:10px 0 14px">
   <div class="stat"><b>${streak()}</b><span>ngày liên tiếp</span></div>
   <div class="stat"><b>${total()}/56</b><span>buổi đã xong</span></div>
@@ -6953,11 +7123,14 @@ function home(){
 }
 function list(){
  const [name,goal]=weeks[selected],count=weekCount(selected);
- return `${nav('<h2>Học theo tuần</h2>',act('learn:'+current(),total()===56?'Ôn buổi cuối':'Học tiếp · '+dayName(current()),'btn'))}
- <p class="wkSub">Mỗi tuần gồm 7 buổi. Mở một buổi để học từng bước. Khi hoàn thành, bạn có thể nghỉ. Nếu cần tra từ hay luyện viết, chọn “Luyện thêm” trên thanh menu.</p>
+ const wg=Ped2&&Ped2.WEEK_GUIDES?Ped2.WEEK_GUIDES[selected]:null;
+ return `${nav('<h2>Học theo tuần</h2>',`<div class="wkActions"><button type="button" class="btn sm" data-open-guide="1">📖 Cẩm nang: Học để làm gì?</button>${act('learn:'+current(),total()===56?'Ôn buổi cuối':'Học tiếp · '+dayName(current()),'btn')}</div>`)}
+ <p class="wkSub">Lộ trình 8 tuần (56 buổi, mỗi buổi 8–15 phút): <b>Tuần 1</b> luyện phát âm nền → <b>Tuần 2–4</b> giao tiếp HSK 1 → <b>Tuần 5–7</b> giao tiếp HSK 2 → <b>Tuần 8</b> tổng ôn &amp; thi thử.</p>
  <div class="wkWeeks">${weeks.map((w,i)=>act('week:'+i,'Tuần '+(i+1)+'<small>'+weekCount(i)+'/7 buổi</small>','wkChoice'+(i===selected?' wkPicked':''))).join('')}</div>
- <div class="wkPanel">${nav(cap('Tuần '+(selected+1)+' · '+(selected===0?'Từ số 0':selected<4?'HSK 1':selected<7?'HSK 2':'Ôn tập')),hint(count+'/7 buổi hoàn thành'))}
- <h2>${name}</h2><p>${goal}</p>${pct(count,7)}
+ <div class="wkPanel">${nav(cap('Tuần '+(selected+1)+' · '+(selected===0?'Từ số 0 · Luyện tai & miệng':selected<4?'HSK 1 · Sinh tồn':selected<7?'HSK 2 · Đời sống':'Tổng ôn & Thi thử')),hint(count+'/7 buổi hoàn thành'))}
+ <h2>${name}</h2><p>${goal}</p>
+ ${wg?`<div class="wkMeta"><div><b>🎯 Học xong Tuần ${selected+1} bạn làm được gì?</b> ${esc(wg.outcome)}</div><div><b>💡 Cách học tuần này:</b> ${esc(wg.tip)}</div></div>`:''}
+ ${pct(count,7)}
  ${sessions.slice(selected*7,selected*7+7).map((l,i)=>{
  const k=selected*7+i+1,done=completed(k),a=state.at[k]||0,here=!done&&current()===k;
  return act('learn:'+k,`<span class="wkNumber">${done?'✓':i+1}</span><span><strong>Buổi ${i+1} · ${l.title}</strong><span class="wkSub">${l.mins} phút · ${l.goal}</span></span><span class="${done?'wkGood':''}">${done?'Đã xong · Ôn lại':a?'Tiếp bước '+(a+1):here?'Bắt đầu tại đây →':'Mở buổi →'}</span>`,'wkLesson'+(here?' wkPicked':''))
@@ -6979,12 +7152,35 @@ function more(s){
  return ''
 }
 
+function whyBlock(num,l){
+ let why='',focus='',skip='';
+ if(num<=7 && Ped2 && Ped2.WEEK1_WHY && Ped2.WEEK1_WHY[num-1]){
+  ({why,focus,skip}=Ped2.WEEK1_WHY[num-1]);
+ }else{
+  const us=(l.units||[]).map(i=>unitsList[i]).filter(Boolean);
+  const gNames=[...new Set(us.map(u=>Guide.grammarTips[u.g]?.[0]).filter(Boolean))].slice(0,2);
+  const sampleWords=[...new Set(us.flatMap(u=>u.words||[]))].slice(0,6).join(' · ');
+  why=`Giúp bạn giao tiếp trực tiếp trong tình huống “${l.title}” (${l.goal})${gNames.length?` bằng cấu trúc: ${gNames.join(' và ')}.`:'.'}`;
+  focus=`Nắm nghĩa & cách đọc các từ khóa${sampleWords?' ('+sampleWords+')':''}, ghép thành mẫu câu ở Bước 2 rồi tự bật miệng nói lại ở Bước 4.`;
+  skip='Chưa cần thuộc lòng 100% hay viết thuộc từng nét ngay hôm nay — học xong buổi này, các từ mới sẽ tự động vào Thẻ nhớ SRS để nhắc bạn ôn đúng lúc sắp quên.';
+ }
+ const openAttr=(num<=7||step===0)?' open':'';
+ return `<details class="whyBox"${openAttr}><summary>💡 Vì sao học buổi này? · Cần nhớ gì &amp; chưa cần lo gì?</summary>
+  <div class="whyGrid">
+   <div><b>🎯 Học để làm gì:</b> ${esc(why)}</div>
+   <div><b>📌 Cần tập trung:</b> ${esc(focus)}</div>
+   <div><b>😌 Chưa cần lo:</b> ${esc(skip)}</div>
+   <div><button type="button" class="guideLink" data-open-guide="1" style="padding:2px 0;min-height:28px;font-size:13.5px">📖 Xem Cẩm nang nhập môn 3 phút (Bức tranh toàn cảnh 0 → HSK 2) →</button></div>
+  </div></details>`;
+}
 function header(l){
  const names=n>7?['Từ vựng','Mẫu câu','Hội thoại','Tự nói']:['Ví dụ 1','Ví dụ 2','Ví dụ 3','Tự nói'];
- return nav(quiet('list','← Tuần '+(weekOf(n)+1)+' · 7 buổi'),hint(reviewing?'Đang ôn lại':'Tự lưu sau mỗi bước'))+
+ const flowNote=n>7?'Quy trình 4 bước: 1. Biết từ mới → 2. Hiểu cách ghép câu → 3. Nghe hội thoại thực tế → 4. Tự bật miệng nói.':'Quy trình 4 bước: làm quen từng ví dụ nhỏ (Bước 1–3), sau đó tự đọc/nói ra thành tiếng ở Bước 4.';
+ return nav(quiet('list','← Tuần '+(weekOf(n)+1)+' · 7 buổi'),`<div class="wkActions"><button type="button" class="wkGuideBtn" data-open-guide="1">📖 Cẩm nang</button>${hint(reviewing?'Đang ôn lại':'Tự lưu sau mỗi bước')}</div>`)+
  `<div class="wkPanel">${cap(dayName(n)+' · Khoảng '+l.mins+' phút')}<h2>${l.title}</h2><p>${l.goal}</p>
+ ${whyBlock(n,l)}
  <div class="wkStage">${names.map((name,i)=>`<div class="${step===i?'at':step>i?'passed':''}">${step>i?'✓':i+1} ${name}</div>`).join('')}</div>
- ${hint('Hoàn thành khi trả lời đúng 3 câu, tự nói và xác nhận ở bước 4. Có thể thử lại nhiều lần.')}</div>`
+ ${hint(flowNote+' Trả lời đúng 3 câu nhỏ và xác nhận tự nói ở bước 4 là hoàn thành.')}</div>`
 }
 function view(){
  const l=sessions[n-1],s=l.steps[step];
@@ -7100,6 +7296,7 @@ function install(){
   box.prepend(el);
   el.addEventListener('click',e=>{
     if(e.target.closest('[data-open-settings]')){openSettings();return}
+    if(e.target.closest('[data-open-guide]')){openBeginnerGuide();return}
     if(e.target.closest('[data-quick5]')){openQuick5();return}
     if(e.target.closest('[data-place-test]')){openPlacementTest();return}
     if(e.target.closest('[data-flash-speak]')){DL.mode='flash';goto('hoi-thoai');return}
@@ -7117,9 +7314,11 @@ function install(){
     anchor.addEventListener('click',()=>{selected=weekOf(current());phase='list';hosts[key].classList.remove('wkLibrary');update()});
    }
  }
- const tabs=document.getElementById('tabs'), toggle=document.createElement('button');
+ const tabs=document.getElementById('tabs'), guideBtn=document.createElement('button'), toggle=document.createElement('button');
+ guideBtn.className='wkGuideBtn';guideBtn.type='button';guideBtn.textContent='📖 Cẩm nang';guideBtn.title='Phổ cập kiến thức cho người mới bắt đầu từ số 0';
+ guideBtn.onclick=()=>openBeginnerGuide();
  toggle.className='wkToggle';toggle.type='button';toggle.textContent='Luyện thêm ＋';toggle.setAttribute('aria-expanded','false');
- tabs.querySelector('a[href="#lo-trinh"]').after(toggle);
+ tabs.querySelector('a[href="#lo-trinh"]').after(guideBtn,toggle);
  toggle.onclick=()=>{const open=tabs.classList.toggle('wkMore');toggle.textContent=open?'Thu gọn −':'Luyện thêm ＋';toggle.setAttribute('aria-expanded',String(open));};
  document.addEventListener('click',e=>{
   const dest=e.target.closest('[data-jump]')?.dataset.jump;

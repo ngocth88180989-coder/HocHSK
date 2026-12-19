@@ -448,3 +448,30 @@ button,a{-webkit-tap-highlight-color:transparent}
 .rpRecBar i{display:block;height:100%;width:0;background:var(--ok)}
 .rpSummary{border:2px solid var(--red);border-radius:18px;padding:18px 20px;background:linear-gradient(135deg,color-mix(in srgb,var(--red) 8%,var(--card)),var(--card))}
 @media(max-width:560px){.scBars>div{grid-template-columns:92px minmax(0,1fr) 30px;gap:6px}}
+
+/* Cẩm nang phổ cập kiến thức 0->HSK2 & Khối "Học để làm gì?" trong từng buổi học */
+.guideBanner{border:1.5px solid color-mix(in srgb,var(--red) 35%,var(--line));border-radius:18px;padding:18px 20px;margin-bottom:15px;background:linear-gradient(135deg,light-dark(#fff6ee,#2c1e16),var(--card) 75%)}
+.guideBanner h3{margin:4px 0 6px;font-size:19px}
+.guidePills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.guidePills>div{padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13.5px;line-height:1.4}
+.guidePills b{display:block;color:var(--red);font-size:14px;margin-bottom:2px}
+.whyBox{margin:12px 0 4px;border:1px solid color-mix(in srgb,var(--red) 28%,var(--line));border-radius:14px;background:light-dark(#fff9f2,#251d18);padding:10px 14px}
+.whyBox summary{cursor:pointer;font-weight:700;color:var(--red);font-size:14.5px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.whyBox summary::-webkit-details-marker{display:none}
+.whyBox summary::after{content:'▾';font-size:14px;opacity:.75}
+.whyBox[open] summary::after{content:'▴'}
+.whyGrid{display:grid;gap:7px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55}
+.whyGrid>div{margin:0}
+.whyGrid b{color:var(--ink)}
+.wkMeta{display:grid;gap:6px;margin:10px 0 14px;padding:12px 14px;border-radius:14px;background:var(--soft);border-left:4px solid var(--red);font-size:14.5px;line-height:1.5}
+.bgGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.bgCard{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:13px 15px;display:grid;gap:6px;align-content:start}
+.bgCardHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bgCardNum{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;flex:none}
+.bgRoad{display:grid;gap:8px;margin:10px 0}
+.bgRoadRow{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.bgRoadRow>b{color:var(--red);font-size:13.5px}
+.wkGuideBtn{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:14px;font-weight:700;color:var(--red);white-space:nowrap;background:none;border:0;cursor:pointer;padding:6px 4px}
+.wkGuideBtn:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.guidePills{grid-template-columns:repeat(2,minmax(0,1fr))}.bgGrid{grid-template-columns:1fr}}
+@media(max-width:480px){.bgRoadRow{grid-template-columns:1fr;gap:3px}}
