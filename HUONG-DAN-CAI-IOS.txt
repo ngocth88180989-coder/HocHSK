@@ -1,0 +1,58 @@
+HƯỚNG DẪN ĐƯA WEB HỌC HSK 1–2 THÀNH APP TRÊN IPHONE / IPAD (IOS NỘI BỘ · PWA)
+================================================================================
+
+Dự án đã được nâng cấp hoàn chỉnh thành ứng dụng PWA chuẩn iOS:
+- Biểu tượng App ấn triện 汉 (icons/apple-touch-icon.png, icon-192.png, icon-512.png)
+- Chạy toàn màn hình (standalone), hỗ trợ tai thỏ / Dynamic Island / thanh Home Indicator
+- Service Worker (sw.js) tự lưu toàn bộ dữ liệu để học 100% OFFLINE (kể cả khi bật Chế độ máy bay)
+- Hỗ trợ Thu âm phân tích thanh điệu (nhờ chạy qua HTTPS) & giọng đọc Quan thoại trên iOS
+- Không cần máy Mac, không cần tài khoản Apple Developer $99/năm, không bao giờ hết hạn 7 ngày!
+
+--------------------------------------------------------------------------------
+PHẦN 1: ĐƯA THƯ MỤC LÊN LINK HTTPS NỘI BỘ (CHỈ MẤT 1–2 PHÚT, MIỄN PHÍ)
+--------------------------------------------------------------------------------
+iOS chỉ cho phép cài App toàn màn hình và bật Micro khi trang web mở qua HTTPS.
+Bạn chỉ cần upload các tệp sau (KHÔNG cần upload MaNguonHSK.zip hay strokes.json):
+  - index.html
+  - manifest.webmanifest
+  - sw.js
+  - Course.css, Course.js, Guide.js, Ink.js, Lessons.js, Pedagogy.js, PedagogyV2.js, Strokes.js, data.js, data2.js
+  - Lake.svg
+  - Thư mục icons/ (gồm apple-touch-icon.png, icon-192.png, icon-512.png)
+
+Chọn 1 trong 3 cách host miễn phí / nội bộ nhanh nhất:
+
+Cách A — Cloudflare Pages hoặc Netlify Drop (Nhanh nhất, kéo thả 1 phút):
+  1. Vào https://app.netlify.com/drop (hoặc Cloudflare Pages → Create a project → Direct Upload).
+  2. Kéo thả cả thư mục d:\HocHSK vào trình duyệt.
+  3. Nhận ngay 1 đường link HTTPS (vd: https://hochsk-noibo.pages.dev).
+  (Nếu muốn giới hạn nội bộ: có thể bật Cloudflare Access miễn phí cho tối đa 50 người dùng, hoặc chỉ gửi link cho nhân sự/học viên nội bộ).
+
+Cách B — GitHub Pages (Miễn phí, dễ cập nhật về sau):
+  1. Đẩy thư mục dự án lên 1 repository GitHub.
+  2. Vào Settings → Pages → chọn nhánh main, thư mục / (root) → Save.
+  3. Nhận link HTTPS dạng https://<ten-tai-khoan>.github.io/<ten-repo>/.
+
+Cách C — Máy chủ HTTPS nội bộ của công ty / trường học:
+  - Copy toàn bộ các tệp trên vào thư mục web tĩnh (Nginx / Caddy / IIS) có chứng chỉ SSL (HTTPS).
+
+--------------------------------------------------------------------------------
+PHẦN 2: CÀI LÊN IPHONE / IPAD CỦA NGƯỜI HỌC (3 CHẠM TRONG 15 GIÂY)
+--------------------------------------------------------------------------------
+1. Mở đường link HTTPS bằng trình duyệt SAFARI trên iPhone / iPad.
+   (Lưu ý: Không mở bằng trình duyệt tích hợp trong Zalo/Messenger — nếu lỡ bấm từ Zalo, chọn "Mở bằng Safari").
+2. Bấm biểu tượng CHIA SẺ (hình ô vuông có mũi tên hướng lên) ở thanh dưới cùng của Safari (trên iPad ở góc trên phải).
+3. Cuộn xuống chọn "Thêm vào Màn hình chính" (Add to Home Screen) → bấm "Thêm" (Add).
+
+Từ lúc đó trở đi:
+- Mở ứng dụng "Học HSK 1–2" ngay từ biểu tượng ấn triện 汉 trên Màn hình chính.
+- Ứng dụng chạy toàn màn hình như App tải từ App Store và tự lưu toàn bộ nội dung để học 100% OFFLINE.
+- Khi bạn cập nhật bài học mới trên server, máy có mạng mở lại ứng dụng là tự cập nhật.
+
+--------------------------------------------------------------------------------
+PHẦN 3: CÀI GIỌNG ĐỌC QUAN THOẠI MƯỢT NHẤT TRÊN IPHONE / IPAD
+--------------------------------------------------------------------------------
+1. Vào Cài đặt (Settings) → Trợ năng (Accessibility) → Nội dung được đọc (Spoken Content) → Giọng nói (Voices).
+2. Chọn Tiếng Trung (Chinese) → Tiếng Trung (Trung Quốc đại lục).
+3. Tải giọng Tingting (hoặc Tingting Nâng cao / Enhanced) để giọng đọc rõ ràng và tự nhiên nhất ngay cả khi học offline.
+4. Vào nút ⚙ trên góc phải ứng dụng để bấm "Nghe thử" và "Xuất tiến độ (.json)" định kỳ khi muốn sao lưu.

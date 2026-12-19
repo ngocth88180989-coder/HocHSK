@@ -1,0 +1,33 @@
+HỌC HSK 1–2
+
+Cách mở
+Mở HocHSK.html bằng Chrome hoặc Edge. Tệp này đã chứa giao diện, dữ liệu bài học và nét viết. Nếu trình xem tệp chỉ hiển thị mã, hãy tải tệp về rồi mở trong trình duyệt. Khi dùng bộ mã nguồn, có thể mở index.html bên cạnh các tệp còn lại.
+
+Buổi đầu tiên
+Chọn Học từ đầu trên trang chủ hoặc vào Nhập môn. Học cách đọc 你, so sánh bốn thanh, tập chào, tìm phần giống nhau trong các chữ rồi tự giới thiệu. Thử trả lời trước khi mở gợi ý. Bạn có thể quay lại bất kỳ bước nào.
+• Trong thẻ từ, xem Đọc thế nào? rồi nghe chậm và lặp lại. Nút ♫ chỉ mô phỏng cao độ. Những âm gần tiếng Việt dùng để gợi vị trí môi và lưỡi. Đọc theo pinyin và nghe mẫu để kiểm tra.
+• Mở Cách đọc từng tiếng dưới câu mẫu và chạm vào một tiếng khó. Mục Học từ này ở đâu? dẫn sang lịch ôn và bài có từ trọng tâm. Bài theo chủ đề có thể giới thiệu từ sớm hơn lịch 56 ngày.
+• Vào Nhập môn, chọn Khái niệm để xem cách dùng và tìm bài học. Với Bộ thủ, bắt đầu bằng ba hình, xem phần tô màu trong chữ, đoán nghĩa rồi mở ví dụ. Ôn theo nhóm vào ngày 8, 15 và 22.
+
+Học theo chủ đề
+• Nếu mới bắt đầu, vào Nhập môn rồi học Phát âm theo tuần đầu của Lộ trình.
+• Chọn HSK 1 hoặc HSK 2. Mỗi cấp có 12 bài theo chủ đề. Chọn Cả hai để tìm kiếm trong toàn bộ 24 bài.
+• Mỗi bài bắt đầu bằng 6 từ. Chạm vào chữ để xem nét, nghĩa và ví dụ. Dùng Che phiên âm và nghĩa để tự nhớ trước khi lật thẻ. Nút thêm từ chỉ đưa các từ mới vào lịch ôn.
+• Nghe và đọc từng lượt thoại. Tắt pinyin và nghĩa khi đã quen. Mở Luyện nhại và đóng vai để nghe liền mạch hoặc nhận vai A hay B.
+• Ở Mẫu câu, đọc từng cụm từ trái sang phải rồi ghép lại. Thử đọc đoạn mới, trả lời câu hỏi và xem lời giải. Sang Tự nói, nói câu của mình trước khi mở gợi ý.
+• Bài kiểm tra có 5 câu. Đúng từ 4/5 là đạt trong ứng dụng. Sổ lỗi lưu câu sai ở cuối bài theo cấp đang chọn. Trả lời đúng để đưa từng câu ra khỏi sổ. Câu đọc hiểu riêng là phần thực hành, không tính vào điểm.
+• Ở Luyện viết, chọn Xem mẫu, Từng nét hoặc Tự viết. Sau hai lần sai cùng một nét, ô viết hiện gợi ý. Đánh giá nét dựa trên hình dạng, vị trí và hướng tương đối.
+• Lộ trình 56 ngày có thêm các đường dẫn thực hành theo chủ đề. Hoàn thành mỗi buổi học theo tuần hoặc đạt bài theo chủ đề sẽ tự động nạp từ mới vào Thẻ nhớ SRS và cộng điểm chuỗi ngày.
+• Tab Đọc ngắn cung cấp 24 đoạn đọc phân cấp khớp 24 chủ đề (tin nhắn WeChat, nhật ký, du lịch, quán ăn, vé tàu...) hỗ trợ chạm vào từng chữ Hán để tra nghĩa, mẹo nhớ và thêm ngay vào Thẻ nhớ.
+• Tab Phát âm bổ sung 6 sơ đồ vị trí lưỡi–môi trực quan và Luyện tai cặp âm tối thiểu (bật hơi, j/z/zh, -n/-ng, u/ü, nửa thanh 3). Tab Ngữ pháp bổ sung sơ đồ STPVO, 37 điểm ngữ pháp, bảng Lượng từ & Giới từ kèm mini-quiz, Chữ giống nhau (形近字) và Chữ đa âm (多音字).
+• Tab Luyện tập có thêm Nghe chép chính tả (听写) và Gõ Pinyin chấm thanh điệu (ni3 hao3). Tab Hội thoại có thêm chế độ Phản xạ nói nhanh 5 giây. Tab Luyện viết hỗ trợ Ôn viết SRS, Viết trí nhớ và In phiếu tập viết A4 (田字格).
+• Tab Thi thử hỗ trợ chế độ Chuẩn HSK (100% tiếng Trung + 48 tranh minh họa SVG không trùng lặp + Ngân hàng 5 từ A–E + hội thoại Nam–Nữ + câu suy luận ★ + tùy chọn phòng thi tách chặng Nghe → Đọc) kèm Báo cáo chẩn đoán điểm yếu sau thi.
+• Trang chủ có hướng dẫn thiết lập 30 giây lần đầu, bài kiểm tra xếp lớp 2 phút, nút Ôn nhanh 5 phút và Biểu đồ nhịp học 56 ngày. Tab Nhập môn có thêm mục Cầu nối HSK 2.0 → HSK 3.0.
+
+Âm thanh và dữ liệu
+Giọng đọc do trình duyệt và thiết bị cung cấp. Bấm biểu tượng ⚙ trên thanh công cụ để kiểm tra loa, xem hướng dẫn cài giọng Quan thoại (Windows, macOS, iOS, Android), nhập hồ sơ cá nhân hóa luyện nói và Xuất / Nhập tệp sao lưu tiến độ (.json).
+Kho từ vựng hiện bám sát chuẩn HSK 2.0 (307 mục từ: 155 HSK 1 và 152 HSK 2).
+
+Mã nguồn
+index.html điều phối các phần học. data.js và data2.js chứa dữ liệu nền. Pedagogy.js và PedagogyV2.js chứa dữ liệu sư phạm mở rộng (352/352 mẹo nhớ chữ, 6 sơ đồ khẩu hình, cặp âm tối thiểu, chữ giống nhau, chữ đa âm, bẫy Hán Việt, lượng từ & giới từ, kho câu/hỏi đáp mở rộng, 48 tranh SVG, ngân hàng từ A–E, 24 góc văn hóa, 24 bài đọc ngắn, bài xếp lớp và cầu nối HSK 3.0). Lessons.js chứa 24 bài. Guide.js chứa hướng dẫn phát âm, khái niệm, buổi đầu và bài tập nhận diện bộ thủ. Course.js và Course.css điều khiển giao diện học. Lake.svg là minh họa trang chủ. Ink.js thực hiện hoạt hình và luyện nét với dữ liệu strokes.json của dự án.
+Sau khi thay đổi mã nguồn, chạy node Build.js bằng Node.js hiện đại để tạo lại Strokes.js, kiểm tra dữ liệu và đóng gói HocHSK.html.

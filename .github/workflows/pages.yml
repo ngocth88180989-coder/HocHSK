@@ -1,0 +1,43 @@
+name: Triển khai Học HSK 1-2 lên GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tải mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Chuẩn bị gói PWA gọn nhẹ
+        run: |
+          mkdir -p _site/icons
+          cp index.html manifest.webmanifest sw.js Course.css Course.js Guide.js Ink.js Lessons.js Pedagogy.js PedagogyV2.js Strokes.js data.js data2.js Lake.svg .nojekyll _site/
+          cp icons/*.png _site/icons/
+
+      - name: Cấu hình GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Tải lên gói phát hành
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Phát hành lên GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

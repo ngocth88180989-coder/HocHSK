@@ -1,0 +1,6 @@
+# Không đẩy gói nén cũ và tệp tạm hệ điều hành lên GitHub
+MaNguonHSK.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
