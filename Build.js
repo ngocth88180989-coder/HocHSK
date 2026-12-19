@@ -4,9 +4,9 @@ const get=file=>fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'');
 const put=(name,text)=>fs.writeFileSync(name,text,'utf8');
 const strokes=JSON.parse(get('strokes.json'));
 put('Strokes.js','window.strokeData='+get('strokes.json')+';');
-const ctx=vm.createContext({window:{}});
-for(const file of ['data.js','data2.js','Ink.js','Pedagogy.js','PedagogyV2.js','Lessons.js','Guide.js','Course.js'])vm.runInContext(get(file),ctx);
-const {course,HSKDATA:D,Ink,HSKPedagogy:Ped,HSKPedagogyV2:Ped2}=ctx.window;
+const ctx=vm.createContext({window:{},btoa});
+for(const file of ['data.js','data2.js','Ink.js','Pedagogy.js','PedagogyV2.js','SpeechCoach.js','Lessons.js','Guide.js','Course.js'])vm.runInContext(get(file),ctx);
+const {course,HSKDATA:D,Ink,HSKPedagogy:Ped,HSKPedagogyV2:Ped2,HSKSpeechCoach:SC}=ctx.window;
 ctx.window.strokeData=strokes;
 // Đối chiếu hướng dẫn với bộ phân tích âm tiết và lịch học mà ứng dụng sử dụng.
 const src=get('index.html'),guide=ctx.window.HSKGuide,X=ctx.window.HSKDATA2;
@@ -89,6 +89,19 @@ for(const b of course){
  }
  check.equal(S.course.scores[b.i],5);
 }
+// Kiểm tra module chấm phát âm Cấp 1 & Cấp 2 (SpeechCoach.js)
+check(SC && typeof SC.evaluateText==='function' && typeof SC.gradeWithGemini==='function','Missing SpeechCoach');
+const scCtx={D,X,Guide:guide,api};
+const rExact=SC.evaluateText('你好！','Nǐ hǎo!','你好',scCtx);
+check.equal(rExact.score,100,'Exact match should score 100');
+const rHomo=SC.evaluateText('他是老师。','Tā shì lǎoshī.','她是老师',scCtx);
+check(rHomo.score>=95 && rHomo.items[0].status==='near','Homophone 他/她 should be near');
+const rShS=SC.evaluateText('我是学生。','Wǒ shì xuésheng.','我四学生',scCtx);
+check(rShS.items[1].status==='warn' && rShS.advice.some(a=>a.includes('sh')&&a.includes('s')),'Should detect sh/s confusion');
+const rMiss=SC.evaluateText('你叫什么名字？','Nǐ jiào shénme míngzi?','你叫名字',scCtx);
+check(rMiss.items.filter(x=>x.status==='miss').length===2,'Should detect 2 missing chars');
+const wavSample=SC.pcmToWavBase64(new Float32Array(1600),16000);
+check(wavSample.startsWith('UklGR'),'WAV base64 must start with RIFF header');
 // Kiểm tra cấu hình iOS PWA (manifest, Service Worker, icons PNG)
 const manifest=JSON.parse(get('manifest.webmanifest'));
 check.equal(manifest.display,'standalone');

@@ -1,5 +1,5 @@
 /* Service Worker cho ứng dụng PWA Học HSK 1–2 (hỗ trợ chạy 100% offline trên iOS/Android/Desktop) */
-const CACHE_NAME = 'hochsk-pwa-v2.1';
+const CACHE_NAME = 'hochsk-pwa-v2.2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   './Lessons.js',
   './Pedagogy.js',
   './PedagogyV2.js',
+  './SpeechCoach.js',
   './Strokes.js',
   './data.js',
   './data2.js',

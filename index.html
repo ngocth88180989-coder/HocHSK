@@ -674,9 +674,10 @@ details.wkd .dl2 button{display:grid;grid-template-columns:5.5em minmax(0,1fr);g
 </style>
 <section id="v-hoi-thoai" class="view hide">
   <div class="wrap" style="padding-block:28px 56px">
-    <div class="spread" style="margin-bottom:8px"><h2 style="margin:0">Hội thoại và luyện phản xạ nói</h2><div class="seg" id="dModeSeg"><button data-dm="dlg" aria-pressed="true">Hội thoại &amp; Nhại</button><button data-dm="flash">⚡ Phản xạ nói 5 giây</button></div></div>
+    <div class="spread" style="margin-bottom:8px"><h2 style="margin:0">Hội thoại và luyện phản xạ nói</h2><div class="seg" id="dModeSeg"><button data-dm="dlg" aria-pressed="true">Hội thoại &amp; Nhại</button><button data-dm="grade">🎙 Chấm hội thoại</button><button data-dm="flash">⚡ Phản xạ nói 5 giây</button></div></div>
     <p class="mut" id="dModeHelp" style="max-width:72ch;margin-top:0">Nghe cả bài, sau đó bật “Luyện nhại”: máy đọc từng câu rồi dừng cho bạn nói lại đúng ngữ điệu. Khi đã quen, ẩn một vai để tự đóng vai đó.</p>
     <div class="dl" id="dWrap"><div class="dlist" id="dList"></div><div id="dBody"></div></div>
+    <div id="rpWrap" class="hide"></div>
     <div id="flashWrap" class="hide"></div>
   </div>
 </section>
@@ -716,6 +717,7 @@ details.wkd .dl2 button{display:grid;grid-template-columns:5.5em minmax(0,1fr);g
 <script src="Strokes.js"></script>
 <script src="Pedagogy.js"></script>
 <script src="PedagogyV2.js"></script>
+<script src="SpeechCoach.js"></script>
 <script src="Lessons.js"></script>
 <script src="Guide.js"></script>
 <script src="Course.js"></script>
@@ -723,7 +725,7 @@ details.wkd .dl2 button{display:grid;grid-template-columns:5.5em minmax(0,1fr);g
 <script src="data2.js"></script>
 <script>
 {
-const D = window.HSKDATA, X = window.HSKDATA2, Guide=window.HSKGuide, Ped=window.HSKPedagogy, Ped2=window.HSKPedagogyV2;
+const D = window.HSKDATA, X = window.HSKDATA2, Guide=window.HSKGuide, Ped=window.HSKPedagogy, Ped2=window.HSKPedagogyV2, SC=window.HSKSpeechCoach;
 if(Ped){
   for(const item of Ped.EXTRA_GRAMMAR){D.grammar.push(item.g);X.GX.push(item.gx)}
   D.sentences.push(...Ped.EXTRA_SENTENCES);
@@ -746,7 +748,7 @@ const sayBtn = (t, label = 'Nghe') => `<button class="say" data-say="${esc(t)}" 
 const KEY = 'hsk12-v1';
 let S = {};
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
-S = Object.assign({ srs: {}, days: {}, lv: '1', rate: 0.8, goal: 50, newPerDay: 10, newToday: {}, road: {}, gram: {}, wr: {}, wrSrs: {}, tests: [], fcMode: 'auto', wrongWords: {}, profile: { name: '', job: '' }, pracPy: true, ttPy: true, ttStd: true, ttStrict: false, onboarded: false }, S);
+S = Object.assign({ srs: {}, days: {}, lv: '1', rate: 0.8, goal: 50, newPerDay: 10, newToday: {}, road: {}, gram: {}, wr: {}, wrSrs: {}, tests: [], fcMode: 'auto', wrongWords: {}, profile: { name: '', job: '' }, pracPy: true, ttPy: true, ttStd: true, ttStrict: false, onboarded: false, geminiKey: '', geminiModel: 'gemini-2.5-flash' }, S);
 if (!S.wrongWords) S.wrongWords = {};
 if (!S.profile) S.profile = { name: '', job: '' };
 if (!S.wrSrs) S.wrSrs = {};
@@ -900,11 +902,37 @@ function openSettings(tab = 'voice') {
       <p class="mut" style="margin:0 0 10px;font-size:14px">Kho từ vựng hiện tại bám sát chuẩn <b>HSK 2.0 (307 mục từ: 155 HSK 1 + 152 HSK 2)</b>, 37 chủ điểm ngữ pháp, 24 bài tình huống, 24 bài đọc ngắn và đề thi thử chuẩn HSK 1–2.</p>
       <div class="row"><button class="btn sm" id="setReOnb">Mở lại hướng dẫn bắt đầu</button><button class="btn sm" id="setPlace">Làm bài kiểm tra xếp lớp (2 phút)</button><button class="guideLink" data-jump="nm-bridge">Xem cầu nối HSK 3.0 →</button></div>
     </div>
-    <div class="panel">
+    <div class="panel" style="margin-bottom:14px">
       <h3>5. Cài làm App trên iPhone / iPad (iOS nội bộ · Offline)</h3>
       <p class="mut" style="margin:0 0 8px;font-size:14px">${isStandalone() ? '<b style="color:var(--ok)">✓ Đang chạy ở chế độ App độc lập trên màn hình chính!</b>' : 'Cài trực tiếp từ Safari lên Màn hình chính iPhone/iPad — không cần App Store, không hết hạn 7 ngày, chạy 100% offline.'}</p>
       <p class="mut" style="margin:0 0 8px;font-size:13px">Trạng thái bộ nhớ Offline (Service Worker): <b>${PWA_STATUS}</b></p>
       <div class="row"><button class="btn sm p" id="setIosInstall">📱 Xem hướng dẫn cài lên iPhone / iPad →</button></div>
+    </div>
+    <div class="panel" id="setAiPanel">
+      <div class="spread" style="margin-bottom:6px"><h3 style="margin:0">6. AI Giảng viên chấm phát âm (Gemini API · Tùy chọn)</h3><span class="hskBadge" style="${S.geminiKey ? 'background:color-mix(in srgb,var(--ok) 15%,var(--card));color:var(--ok)' : ''}">${S.geminiKey ? '✓ Đã kết nối Key' : 'Chưa cài Key'}</span></div>
+      <p class="mut" style="margin:0 0 10px;font-size:14px">Mặc định ứng dụng đã có <b>Cấp 1 miễn phí không cần Key</b> (đo đường thanh điệu + chấm từng chữ Hán). Nếu muốn <b>AI Giảng viên nghe trực tiếp file thu âm</b> để bắt lỗi bật hơi, cong lưỡi, thanh điệu và chấm hội thoại chuyên sâu (Cấp 2), hãy dán Gemini API Key miễn phí của riêng bạn vào đây:</p>
+      <div style="display:grid;gap:8px;margin-bottom:8px">
+        <input type="password" id="gemKey" placeholder="Dán Gemini API Key (bắt đầu bằng AIza...)" value="${esc(S.geminiKey || '')}" autocomplete="off" style="width:100%">
+        <div class="row">
+          <select id="gemModel" aria-label="Chọn mô hình Gemini" style="flex:1;min-width:200px">
+            <option value="gemini-2.5-flash" ${(S.geminiModel || 'gemini-2.5-flash') === 'gemini-2.5-flash' ? 'selected' : ''}>Gemini 2.5 Flash (Khuyên dùng · nghe chuẩn)</option>
+            <option value="gemini-2.5-flash-lite" ${S.geminiModel === 'gemini-2.5-flash-lite' ? 'selected' : ''}>Gemini 2.5 Flash-Lite (Nhẹ, nhiều lượt miễn phí)</option>
+            <option value="gemini-2.0-flash" ${S.geminiModel === 'gemini-2.0-flash' ? 'selected' : ''}>Gemini 2.0 Flash (Dự phòng)</option>
+          </select>
+          <button class="btn sm p" id="gemSave">Lưu Key</button>
+          <button class="btn sm" id="gemTest">Kiểm tra kết nối</button>
+          ${S.geminiKey ? '<button class="btn sm" id="gemClear">Xóa Key</button>' : ''}
+        </div>
+      </div>
+      <p id="gemMsg" class="mut" style="font-size:13.5px;margin:4px 0 8px"></p>
+      <details><summary>Cách lấy Gemini API Key miễn phí (30 giây · không cần thẻ tín dụng)</summary>
+        <ol style="margin:8px 0;padding-left:20px;font-size:13.5px;line-height:1.55">
+          <li>Mở trang <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--red);font-weight:600">aistudio.google.com/apikey</a> và đăng nhập tài khoản Google của bạn.</li>
+          <li>Bấm <b>Create API Key</b> → sao chép chuỗi bắt đầu bằng <code>AIza...</code></li>
+          <li>Dán vào ô phía trên rồi bấm <b>Lưu Key</b> và <b>Kiểm tra kết nối</b>.</li>
+        </ol>
+        <p class="mut" style="font-size:12.5px;margin:4px 0 0"><b>Bảo mật &amp; lưu ý gói miễn phí:</b> Key chỉ lưu cục bộ trong trình duyệt máy bạn (<code>localStorage</code>) và <b>tự động ẩn khi xuất file sao lưu (.json)</b>. Gói Free của Google AI Studio giới hạn tần suất (khoảng 10–15 lượt/phút) và Google có thể dùng mẫu âm thanh gói Free để cải thiện mô hình — tránh nói thông tin cá nhân nhạy cảm khi thu âm.</p>
+      </details>
     </div>`);
   $('#setTestZh').onclick = () => speak('你好，欢迎学习汉语！');
   $('#setTestDlg').onclick = () => speakTurns([['你好！你叫什么名字？', 0], ['你好！我叫小美。', 1]]);
@@ -915,11 +943,36 @@ function openSettings(tab = 'voice') {
     S.profile = { name: $('#profName').value.trim(), job: $('#profJob').value.trim() };
     save(); $('#profMsg').textContent = 'Đã lưu hồ sơ luyện nói của bạn.';
   };
+  $('#gemSave').onclick = () => {
+    S.geminiKey = $('#gemKey').value.trim();
+    S.geminiModel = $('#gemModel').value || 'gemini-2.5-flash';
+    save();
+    $('#gemMsg').innerHTML = S.geminiKey ? '<b style="color:var(--ok)">✓ Đã lưu API Key vào thiết bị này.</b> Bạn có thể bấm “Kiểm tra kết nối” hoặc vào mục Luyện phát âm / Chấm hội thoại để dùng ngay!' : 'Đã xóa API Key trống.';
+  };
+  $('#gemTest').onclick = async () => {
+    const key = $('#gemKey').value.trim(), model = $('#gemModel').value || 'gemini-2.5-flash';
+    if (!key) { $('#gemMsg').innerHTML = '<b style="color:var(--bad)">Hãy dán Gemini API Key trước khi kiểm tra.</b>'; return; }
+    $('#gemMsg').textContent = 'Đang kiểm tra kết nối tới Gemini API…';
+    try {
+      await SC.testGeminiKey(key, model);
+      S.geminiKey = key; S.geminiModel = model; save();
+      $('#gemMsg').innerHTML = '<b style="color:var(--ok)">✓ Kết nối thành công &amp; đã lưu Key!</b> AI Giảng viên đã sẵn sàng chấm phát âm và hội thoại của bạn.';
+    } catch (err) {
+      $('#gemMsg').innerHTML = '<b style="color:var(--bad)">Không kết nối được:</b> ' + esc(err.message || err);
+    }
+  };
+  if ($('#gemClear')) $('#gemClear').onclick = () => {
+    S.geminiKey = ''; save();
+    $('#gemKey').value = '';
+    $('#gemMsg').textContent = 'Đã xóa API Key khỏi thiết bị này.';
+  };
+  if (tab === 'ai') setTimeout(() => { const p = $('#setAiPanel'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
   $('#expData').onclick = () => {
-    const blob = new Blob([JSON.stringify({ app: 'HocHSK12', exportedAt: new Date().toISOString(), state: S }, null, 2)], { type: 'application/json' });
+    const safeState = Object.assign({}, S, { geminiKey: '' });
+    const blob = new Blob([JSON.stringify({ app: 'HocHSK12', exportedAt: new Date().toISOString(), state: safeState }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hsk-tien-do-' + dk() + '.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-    $('#bakMsg').textContent = 'Đã tải xuống tệp sao lưu hsk-tien-do-' + dk() + '.json.';
+    $('#bakMsg').textContent = 'Đã tải xuống tệp sao lưu hsk-tien-do-' + dk() + '.json (đã tự động ẩn API Key để bảo mật).';
   };
   $('#impData').onchange = async e => {
     const file = e.target.files?.[0]; if (!file) return;
@@ -927,7 +980,10 @@ function openSettings(tab = 'voice') {
       const parsed = JSON.parse(await file.text());
       const st = parsed && parsed.state ? parsed.state : parsed;
       if (!st || typeof st !== 'object' || (!st.srs && !st.weekLessons && !st.plan)) throw Error('invalid');
-      Object.assign(S, st); save();
+      const keepKey = S.geminiKey || '';
+      Object.assign(S, st);
+      if (!S.geminiKey && keepKey) S.geminiKey = keepKey;
+      save();
       $('#bakMsg').innerHTML = '<b style="color:var(--ok)">Khôi phục thành công!</b> Đang tải lại giao diện…';
       setTimeout(() => location.reload(), 650);
     } catch {
@@ -1898,21 +1954,241 @@ function renderFlash() {
     $('#flSlow').onclick = () => { FL.slow++; addXP(1); FL.i++; FL.stage = 'ready'; renderFlash(); };
   }
 }
+const RP = { i: 0, role: '', py: true, vi: true, mask: false, cur: -1, results: {}, recObj: null, srObj: null, recording: -1, grading: -1, status: '', urls: [] };
+function rpClearUrls() { for (const u of RP.urls) try { URL.revokeObjectURL(u); } catch {} RP.urls = []; }
+function rpStop() {
+  if (RP.recObj) { try { RP.recObj.stop(true); } catch {} RP.recObj = null; }
+  if (RP.srObj) { try { RP.srObj.abort(); } catch {} RP.srObj = null; }
+  RP.recording = -1; RP.grading = -1; RP.status = '';
+  if (hasTTS) speechSynthesis.cancel();
+}
+function rpReset(keepRole) {
+  rpStop(); rpClearUrls();
+  RP.results = {}; RP.cur = -1;
+  if (!keepRole) RP.role = '';
+}
+function renderRoleplayGrade() {
+  const box = $('#rpWrap');
+  const list = D.dialogues.map((d, i) => ({ d, i })).filter(x => lvOk(x.d.lv));
+  if (!list.some(x => x.i === RP.i)) { RP.i = list[0].i; rpReset(false); }
+  const d = D.dialogues[RP.i], roles = [...new Set(d.l.map(l => l[0]))];
+  if (!RP.role || !roles.includes(RP.role)) RP.role = roles[1] || roles[0];
+  const myIdxs = d.l.map((l, k) => l[0] === RP.role ? k : -1).filter(k => k >= 0);
+  const doneCount = myIdxs.filter(k => RP.results[k]).length;
+  const hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+
+  let summaryHTML = '';
+  if (doneCount > 0) {
+    const scored = myIdxs.filter(k => RP.results[k]).map(k => ({ k, line: d.l[k], res: RP.results[k] }));
+    const avg = Math.round(scored.reduce((s, x) => s + x.res.score, 0) / scored.length);
+    const weakest = scored.slice().sort((a, b) => a.res.score - b.res.score)[0];
+    const allTips = scored.flatMap(x => x.res.tips || []).slice(0, 6);
+    const nextIdx = list.findIndex(x => x.i === RP.i);
+    const nextDlg = list[(nextIdx + 1) % list.length];
+    summaryHTML = `<div class="rpSummary">
+      <div class="spread"><div><span class="hskBadge">${doneCount === myIdxs.length ? '✓ Hoàn thành cuộc hội thoại' : `Đã chấm ${doneCount}/${myIdxs.length} lượt của bạn`}</span><h3 style="margin:6px 0 2px">Phiếu điểm Hội thoại · ${esc(d.t)}</h3></div><span class="scScore ${avg >= 80 ? 'good' : ''}" style="font-size:22px;padding:7px 15px">${avg}/100</span></div>
+      <p class="mut" style="margin:4px 0 10px">${avg >= 85 ? 'Xuất sắc! Bạn phản hồi rõ ràng và sát ngữ cảnh hội thoại.' : avg >= 70 ? 'Khá tốt! Hãy sửa nhẹ các điểm dưới đây để nói tự nhiên như người bản xứ.' : 'Nên luyện chậm lại câu điểm thấp nhất rồi đóng vai thêm một lượt.'}</p>
+      <div style="display:grid;gap:6px;margin-bottom:10px">${scored.map(x => `<div class="spread" style="font-size:14px;border-top:1px solid var(--line);padding-top:6px"><span><b class="zh" style="font-size:17px">${esc(x.line[1])}</b> <span class="mut">(${x.res.mode === 'ai' ? 'AI Cấp 2' : 'Cấp 1'})</span></span><b style="color:${x.res.score >= 80 ? 'var(--ok)' : 'var(--red)'}">${x.res.score}/100</b></div>`).join('')}</div>
+      ${allTips.length ? `<div class="scTips" style="margin-bottom:10px"><b>Tổng hợp điểm cần cải thiện:</b><ul>${allTips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
+      <div class="row">
+        ${weakest && weakest.res.score < 95 ? micButton(weakest.line[1], weakest.line[2], `Luyện kỹ câu yếu nhất (${weakest.res.score}đ)`) : ''}
+        <button class="btn sm" id="rpSwapRole">Đổi sang đóng vai ${esc(roles.find(r => r !== RP.role) || roles[0])}</button>
+        <button class="btn sm" id="rpAgain">Chấm lại bài này</button>
+        ${nextDlg && nextDlg.i !== RP.i ? `<button class="btn sm p" id="rpNextDlg">Bài tiếp: ${esc(nextDlg.d.t)} →</button>` : ''}
+      </div>
+    </div>`;
+  }
+
+  box.innerHTML = `<div class="rpWrap">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <div class="row">
+          <select id="rpDlgSel" aria-label="Chọn bài hội thoại" style="min-height:42px;max-width:100%">${list.map(({ d: item, i }) => `<option value="${i}" ${i === RP.i ? 'selected' : ''}>${i + 1}. ${esc(item.t)} (HSK ${item.lv})</option>`).join('')}</select>
+          <select id="rpRoleSel" aria-label="Chọn vai của bạn" style="min-height:42px">${roles.map(r => `<option value="${esc(r)}" ${r === RP.role ? 'selected' : ''}>Tôi đóng vai ${esc(r)}</option>`).join('')}</select>
+        </div>
+        <div class="row">
+          <button class="btn sm p" id="rpStartFlow">▶ Bắt đầu đối thoại</button>
+          <button class="btn sm" id="rpOpenAi">⚙ ${S.geminiKey ? 'AI Giảng viên: Đã bật ✓' : 'Bật AI Giảng viên (Cấp 2)'}</button>
+        </div>
+      </div>
+      <div class="row" style="font-size:14px">
+        <label class="row" style="gap:5px;cursor:pointer"><input type="checkbox" id="rpPy" ${RP.py ? 'checked' : ''} style="width:17px;height:17px;accent-color:var(--red)">Pinyin</label>
+        <label class="row" style="gap:5px;cursor:pointer"><input type="checkbox" id="rpVi" ${RP.vi ? 'checked' : ''} style="width:17px;height:17px;accent-color:var(--red)">Nghĩa</label>
+        <label class="row" style="gap:5px;cursor:pointer"><input type="checkbox" id="rpMask" ${RP.mask ? 'checked' : ''} style="width:17px;height:17px;accent-color:var(--red)">Ẩn chữ vai tôi (Thử thách)</label>
+        <span class="mut" style="margin-left:auto">Tiến độ: <b>${doneCount}/${myIdxs.length}</b> lượt đã chấm</span>
+      </div>
+      ${RP.status ? `<p class="pedNote" style="margin:10px 0 0" role="status">${esc(RP.status)}</p>` : ''}
+    </div>
+
+    ${d.l.map((l, k) => {
+      const mine = l[0] === RP.role, r = RP.results[k];
+      const active = RP.cur === k;
+      const isRec = RP.recording === k, isGr = RP.grading === k;
+      const nextMyIdx = d.l.findIndex((x, j) => j > k && x[0] === RP.role);
+      return `<div class="rpTurn ${mine ? 'rpMe' : ''} ${active ? 'rpActive' : ''} ${r ? 'rpDone' : ''}" data-rpk="${k}">
+        <div class="spread">
+          <div><span class="who zh">${esc(l[0])}</span> ${mine ? '<span class="hskBadge">Lượt của bạn</span>' : '<span class="mut" style="font-size:13px">Máy đóng vai này</span>'}</div>
+          <div class="row" style="gap:6px">${r ? `<span class="scScore ${r.score >= 80 ? 'good' : ''}">${r.score}/100</span>` : ''}${sayBtn(l[1], 'Nghe câu này')}</div>
+        </div>
+        <div class="${mine && RP.mask ? 'masked' : ''}" ${mine && RP.mask ? 'data-unmask="1" title="Chạm để xem gợi ý"' : ''}>
+          <div class="zh" style="font-size:23px">${esc(l[1])}</div>
+          ${RP.py ? `<div style="color:var(--red);font-size:15px">${py(l[2])}</div>` : ''}
+          ${RP.vi ? `<div class="mut" style="font-size:14.5px">${esc(l[3])}</div>` : ''}
+        </div>
+        ${mine ? `<div class="row">
+          ${hasSR ? `<button class="btn sm p" data-rpc1="${k}" ${isRec || isGr ? 'disabled' : ''}>🎙 Chấm từng chữ (Cấp 1 · Miễn phí)</button>` : ''}
+          ${isRec ? `<button class="btn sm p" data-rpstop="${k}">■ Dừng &amp; Chấm AI ngay</button><button class="btn sm" data-rpcancel="${k}">Hủy</button>` : `<button class="btn sm ${hasSR ? '' : 'p'}" data-rpai="${k}" ${RP.recording >= 0 || isGr ? 'disabled' : ''}>🎓 ${isGr ? 'AI đang nghe &amp; chấm…' : 'Thu âm &amp; AI chấm (Cấp 2)'}</button>`}
+          ${micButton(l[1], l[2], 'Đo thanh điệu')}
+          ${r && nextMyIdx >= 0 ? `<button class="btn sm" data-rpnext="${k}">▶ Nghe tiếp &amp; sang lượt sau →</button>` : ''}
+        </div>` : ''}
+        ${isRec ? `<div class="rpRecLive"><b>● Đang thu âm lượt này…</b><div class="rpRecBar"><i id="rpVol"></i></div><span class="mut" id="rpSec" style="font-size:13px">0.0s</span></div>` : ''}
+        ${r && r.audioUrl ? `<audio controls preload="metadata" src="${r.audioUrl}" style="width:100%;height:34px"></audio>` : ''}
+        ${r ? (r.mode === 'ai' ? SC.renderAIHTML(r.ai, esc) : SC.renderC1HTML(r.c1, esc)) : ''}
+      </div>`;
+    }).join('')}
+
+    ${summaryHTML}
+  </div>`;
+
+  $('#rpDlgSel').onchange = e => { RP.i = +e.target.value; rpReset(false); renderRoleplayGrade(); };
+  $('#rpRoleSel').onchange = e => { RP.role = e.target.value; rpReset(true); renderRoleplayGrade(); };
+  $('#rpPy').onchange = e => { RP.py = e.target.checked; renderRoleplayGrade(); };
+  $('#rpVi').onchange = e => { RP.vi = e.target.checked; renderRoleplayGrade(); };
+  $('#rpMask').onchange = e => { RP.mask = e.target.checked; renderRoleplayGrade(); };
+  $('#rpOpenAi').onclick = () => openSettings('ai');
+  if ($('#rpSwapRole')) $('#rpSwapRole').onclick = () => { RP.role = roles.find(r => r !== RP.role) || roles[0]; rpReset(true); renderRoleplayGrade(); };
+  if ($('#rpAgain')) $('#rpAgain').onclick = () => { rpReset(true); renderRoleplayGrade(); };
+  if ($('#rpNextDlg')) $('#rpNextDlg').onclick = () => {
+    const nextIdx = list.findIndex(x => x.i === RP.i);
+    RP.i = list[(nextIdx + 1) % list.length].i;
+    rpReset(false); renderRoleplayGrade();
+  };
+
+  async function playUpToMyTurn(fromIdx) {
+    rpStop();
+    const firstMine = d.l.findIndex((l, k) => k >= fromIdx && l[0] === RP.role);
+    if (firstMine < 0) return;
+    RP.cur = firstMine;
+    for (let k = fromIdx; k < firstMine; k++) {
+      RP.status = `Đối phương (${d.l[k][0]}) đang nói: “${d.l[k][1]}”…`;
+      renderRoleplayGrade();
+      await speak(d.l[k][1]);
+      if (CUR !== 'hoi-thoai' || DL.mode !== 'grade') return;
+    }
+    RP.status = `Đến lượt bạn (vai ${RP.role})! Hãy bấm “Chấm từng chữ (Cấp 1)” hoặc “Thu âm & AI chấm (Cấp 2)” ở khung đang sáng viền đỏ.`;
+    renderRoleplayGrade();
+    const card = box.querySelector(`.rpTurn[data-rpk="${firstMine}"]`);
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  $('#rpStartFlow').onclick = () => playUpToMyTurn(0);
+
+  box.onclick = async e => {
+    const unm = e.target.closest('[data-unmask]');
+    if (unm) { unm.classList.remove('masked'); return; }
+    const nx = e.target.closest('[data-rpnext]');
+    if (nx) { playUpToMyTurn(+nx.dataset.rpnext + 1); return; }
+    const stp = e.target.closest('[data-rpstop]');
+    if (stp && RP.recObj) { RP.recObj.stop(false); return; }
+    const cnc = e.target.closest('[data-rpcancel]');
+    if (cnc) { rpStop(); renderRoleplayGrade(); return; }
+
+    const b1 = e.target.closest('[data-rpc1]');
+    if (b1) {
+      const k = +b1.dataset.rpc1, line = d.l[k];
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { RP.status = 'Trình duyệt này không hỗ trợ nhận diện giọng nói Cấp 1. Hãy dùng nút AI Giảng viên (Cấp 2) hoặc mở trên Chrome/Edge/Safari.'; renderRoleplayGrade(); return; }
+      rpStop(); RP.cur = k; RP.status = `🎙 Đang nghe lượt của bạn: “${line[1]}”… hãy nói rõ bằng tiếng Trung!`;
+      renderRoleplayGrade();
+      const sr = new SR(); RP.srObj = sr;
+      sr.lang = 'zh-CN'; sr.interimResults = false; sr.maxAlternatives = 1;
+      sr.onresult = ev => {
+        const heard = ev.results[0][0].transcript || '';
+        const res = SC.evaluateText(line[1], line[2], heard, { D, X, Guide, api: guideApi });
+        RP.results[k] = { mode: 'c1', score: res.score, c1: res, tips: res.advice };
+        RP.srObj = null; RP.status = `Đã chấm xong lượt ${k + 1} (${res.score}/100).`;
+        addXP(res.score >= 70 ? 3 : 1);
+        renderRoleplayGrade();
+      };
+      sr.onerror = ev => {
+        RP.srObj = null;
+        RP.status = `Không nhận diện được (${ev.error}). Cần kết nối mạng và quyền micro (nên mở web qua link HTTPS thay vì mở tệp trực tiếp).`;
+        renderRoleplayGrade();
+      };
+      try { sr.start(); } catch { RP.srObj = null; RP.status = 'Không khởi động được micro nhận diện giọng nói.'; renderRoleplayGrade(); }
+      return;
+    }
+
+    const b2 = e.target.closest('[data-rpai]');
+    if (b2) {
+      const k = +b2.dataset.rpai, line = d.l[k];
+      if (!S.geminiKey) {
+        RP.status = 'Chế độ Cấp 2 (AI Giảng viên nghe trực tiếp) cần Gemini API Key miễn phí của bạn. Đang mở bảng cài đặt mục 6…';
+        renderRoleplayGrade();
+        openSettings('ai');
+        return;
+      }
+      rpStop(); RP.cur = k; RP.recording = k; RP.status = `● Đang thu âm lượt “${line[1]}”… nói xong bấm “Dừng & Chấm AI ngay” (tối đa 10 giây).`;
+      renderRoleplayGrade();
+      const prevLine = k > 0 ? d.l[k - 1] : null;
+      const ctxPrompt = prevLine ? `Bài hội thoại "${d.t}". Đối phương (${prevLine[0]}) vừa nói: "${prevLine[1]}" (${prevLine[3]}). Học viên đóng vai ${line[0]} đáp lại.` : `Bài hội thoại "${d.t}". Học viên đóng vai ${line[0]} mở lời.`;
+      const rec = localRecorder(
+        (peak, sec, max) => {
+          const v = $('#rpVol'), sc = $('#rpSec');
+          if (v) { v.style.width = Math.min(100, Math.sqrt(peak) * 135) + '%'; v.style.background = peak > .975 ? 'var(--bad)' : 'var(--ok)'; }
+          if (sc) sc.textContent = sec.toFixed(1) + ' / ' + max + 's';
+        },
+        async (samples, sr) => {
+          RP.recObj = null; RP.recording = -1; RP.grading = k;
+          RP.status = '🎓 Đang gửi bản thu tới AI Giảng viên để nghe và nhận xét chi tiết…';
+          const audioUrl = rec.wav(samples, sr); RP.urls.push(audioUrl);
+          renderRoleplayGrade();
+          try {
+            const wavBase64 = SC.pcmToWavBase64(samples, sr);
+            const ai = await SC.gradeWithGemini({ apiKey: S.geminiKey, model: S.geminiModel || 'gemini-2.5-flash', wavBase64, targetZh: line[1], targetPy: line[2], targetVi: line[3], contextPrompt: ctxPrompt });
+            const tips = (Array.isArray(ai.issues) ? ai.issues : []).map(it => `${it.char || ''}: ${it.problem || ''} → ${it.howToFix || ''}`);
+            RP.results[k] = { mode: 'ai', score: Number(ai.overallScore) || 0, ai, tips, audioUrl };
+            RP.grading = -1; RP.status = `AI Giảng viên đã chấm lượt ${k + 1}: ${RP.results[k].score}/100.`;
+            addXP(4);
+            renderRoleplayGrade();
+          } catch (err) {
+            RP.grading = -1; RP.status = 'Lỗi AI Giảng viên: ' + (err.message || err);
+            renderRoleplayGrade();
+          }
+        },
+        errMsg => {
+          RP.recObj = null; RP.recording = -1; RP.status = errMsg;
+          renderRoleplayGrade();
+        }
+      );
+      RP.recObj = rec;
+      rec.start(10);
+    }
+  };
+}
 $('#dModeSeg').addEventListener('click', e => {
   const b = e.target.closest('[data-dm]'); if (!b) return;
-  DL.mode = b.dataset.dm; dStop(); flStop();
+  DL.mode = b.dataset.dm; dStop(); flStop(); rpStop();
   $$('#dModeSeg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.dm === DL.mode));
   $('#dWrap').classList.toggle('hide', DL.mode !== 'dlg');
-  $('#flashWrap').classList.toggle('hide', DL.mode === 'dlg');
-  $('#dModeHelp').textContent = DL.mode === 'dlg' ? 'Nghe cả bài, sau đó bật “Luyện nhại”: máy đọc từng câu rồi dừng cho bạn nói lại đúng ngữ điệu. Khi đã quen, ẩn một vai để tự đóng vai đó.' : 'Phá băng “học câm”: nghe câu hỏi tiếng Trung và buộc bản thân bật miệng trả lời trong 5 giây trước khi xem gợi ý.';
-  if (DL.mode === 'flash') renderFlash(); else renderDlg();
+  $('#rpWrap').classList.toggle('hide', DL.mode !== 'grade');
+  $('#flashWrap').classList.toggle('hide', DL.mode !== 'flash');
+  $('#dModeHelp').textContent = DL.mode === 'dlg'
+    ? 'Nghe cả bài, sau đó bật “Luyện nhại”: máy đọc từng câu rồi dừng cho bạn nói lại đúng ngữ điệu. Khi đã quen, ẩn một vai để tự đóng vai đó.'
+    : DL.mode === 'grade'
+    ? 'Đóng vai trò chuyện từng lượt với máy và nhận phiếu điểm tổng kết (/100): dùng Cấp 1 miễn phí chấm từng chữ Hán, hoặc Cấp 2 để AI Giảng viên nghe trực tiếp file thu âm và sửa khẩu hình.'
+    : 'Phá băng “học câm”: nghe câu hỏi tiếng Trung và buộc bản thân bật miệng trả lời trong 5 giây trước khi xem gợi ý.';
+  if (DL.mode === 'flash') renderFlash();
+  else if (DL.mode === 'grade') renderRoleplayGrade();
+  else renderDlg();
 });
 function renderDlg() {
-  flStop();
+  flStop(); rpStop();
   $$('#dModeSeg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.dm === DL.mode));
   $('#dWrap').classList.toggle('hide', DL.mode !== 'dlg');
-  $('#flashWrap').classList.toggle('hide', DL.mode === 'dlg');
+  $('#rpWrap').classList.toggle('hide', DL.mode !== 'grade');
+  $('#flashWrap').classList.toggle('hide', DL.mode !== 'flash');
   if (DL.mode === 'flash') return renderFlash();
+  if (DL.mode === 'grade') return renderRoleplayGrade();
   const list = D.dialogues.map((d, i) => ({ d, i })).filter(x => lvOk(x.d.lv)); if (!list.some(x => x.i === DL.i)) DL.i = list[0].i;
   dStop();$('#dList').innerHTML = list.map(({ d, i }) => `<button data-di="${i}" aria-pressed="${i === DL.i}"><b>${i + 1}. ${esc(d.t)}</b><br><small>HSK ${d.lv} · ${d.l.length} câu</small></button>`).join('');
   const d = D.dialogues[DL.i], roles = [...new Set(d.l.map(l => l[0]))];
@@ -2488,14 +2764,14 @@ function micCoach(){
    ${all.length>1?sub('Chọn một tiếng để luyện riêng. '+(all.length>14?'Câu dài được chia nhỏ để dễ luyện.':''))+`<div class="mTags">${(all.length<=14?[[null,-1]]:[]).concat(all.map((x,k)=>[x,k])).map(([x,k])=>`<button data-m="focus:${k}" aria-pressed="${k===idx}">${x?x.ch+'<br>'+x.text:'Đọc cả cụm'}</button>`).join('')}</div>`:''}
    <div>${explain}</div>${note?sub(note):''}
    ${one?`<details><summary>Môi và lưỡi đặt thế nào?</summary>${mouth(a)}</details>`:''}
-   <div class="mBox"><b>Thu và kiểm tra thanh điệu</b>
-   <p>${one?'Bấm thu, chờ hiện “Đang thu”, đọc một tiếng rồi dừng.':set.length>2?'<b>Mẹo sư phạm:</b> Đo đường cao độ hiệu quả nhất cho 1–2 tiếng. Với câu dài, hãy ưu tiên nghe lại và so sánh liền mạch với giọng mẫu (hoặc dùng nhận diện câu nói bên dưới) thay vì đọc ngắt quãng quá lâu.':'Đọc chậm hai tiếng (nghỉ nhẹ khoảng 0,25 giây) để máy tách từng đường giọng, rồi tập ghép liền mạch cho tự nhiên.'}</p>
-   <div class="mTools" id="mStart">${button('record','● Bắt đầu thu','btn p')}${(window.SpeechRecognition||window.webkitSpeechRecognition)?button('asr','🎙 Nhận diện câu nói (zh-CN)'):''}<label class="btn sm mFile">Chọn tệp âm thanh<input type="file" aria-label="Chọn tệp âm thanh để phân tích" accept="audio/*,.wav,.mp3,.m4a,.webm"></label></div>
+   <div class="mBox"><b>Thu âm, đo thanh điệu &amp; chấm phát âm (Cấp 1 + Cấp 2)</b>
+   <p>${one?'Bấm thu, chờ hiện “Đang thu”, đọc một tiếng rồi dừng. Hoặc bấm “Chấm từng chữ (Cấp 1)” để kiểm tra đúng từ, đúng âm.':set.length>2?'<b>Mẹo sư phạm:</b> Bấm <b>Chấm từng chữ (Cấp 1 · Miễn phí)</b> để máy soi từng chữ Hán bạn đọc sai; hoặc bấm <b>Bắt đầu thu</b> rồi nhờ <b>🎓 AI Giảng viên (Cấp 2)</b> nghe trực tiếp để sửa bật hơi, cong lưỡi và thanh điệu!':'Bấm <b>Bắt đầu thu</b> (đọc chậm hai tiếng cách nhau ~0,25s để đo đường thanh điệu, sau đó có thể bấm AI Giảng viên nghe trực tiếp) hoặc bấm <b>Chấm từng chữ (Cấp 1)</b> để kiểm tra độ chính xác ngay lập tức.'}</p>
+   <div class="mTools" id="mStart">${button('record','● Bắt đầu thu','btn p')}${(window.SpeechRecognition||window.webkitSpeechRecognition)?button('asr','🎙 Chấm từng chữ (Cấp 1 · Miễn phí)'):''}<label class="btn sm mFile">Chọn tệp âm thanh<input type="file" aria-label="Chọn tệp âm thanh để phân tích" accept="audio/*,.wav,.mp3,.m4a,.webm"></label></div>
    <div id="mLive" hidden><div class="mStrip"><i></i></div><div class="mRow">${button('stop','Dừng và phân tích','btn p')}${button('cancel','Hủy')}<span class="mSub" id="mTime"></span></div></div>
-   <div id="mMsg" role="status"></div>${sub('Tự dừng sau '+limit+' giây. Chỉ đo đường giọng, chưa nhận diện đúng sai của từ. Âm thanh được phân tích trên máy, xóa khi đóng cửa sổ luyện.')}</div>
+   <div id="mMsg" role="status"></div><div id="mCoachFeed" aria-live="polite"></div>${sub('Tự dừng sau '+limit+' giây. Đo đường giọng chạy 100% offline trên máy; Cấp 1 chấm từng chữ miễn phí qua giọng nói trình duyệt; Cấp 2 gửi WAV tới Gemini API chỉ khi bạn chủ động bấm nút AI Giảng viên.')}</div>
    <div id="mFeed" aria-live="polite"></div>
    <details><summary>Đổi từ luyện · Tìm trong 307 từ</summary><input class="mSearch" placeholder="Tìm 你, ni hoặc bạn" aria-label="Tìm từ để luyện"><div id="mHits" class="mRow"></div></details>
-   <details><summary>Ứng dụng đánh giá được gì?</summary><p>Ứng dụng ước lượng đường cao độ ở phần có giọng, so với hướng lên xuống cần luyện. Chỉ so hình dáng tương đối, không so độ cao tự nhiên giữa các giọng. Mẫu là đường minh họa.</p><p>Ứng dụng chưa kiểm tra bạn có đọc đúng chữ, phụ âm, vần hay không. Một tiếng khác cùng hướng giọng cũng có thể được nhận xét gần mẫu. Với câu, kết quả giả định mỗi đoạn có giọng là một tiếng theo đúng thứ tự. Thanh nhẹ và biến điệu trong lời nói tự nhiên cần nghe thêm cả câu.</p><p>Chỉ giữ tối đa hai lượt gần nhất cho mỗi mục đang luyện trong cửa sổ này. Tệp âm thanh nhập vào vẫn nằm trên máy của bạn.</p></details>`;
+   <details><summary>3 lớp chấm phát âm hoạt động thế nào?</summary><p><b>1. Đo đường thanh điệu (Offline):</b> Ước lượng đường cao độ tại thiết bị, không cần mạng, giúp nhìn ngay hướng lên xuống 4 thanh.</p><p><b>2. Chấm từng chữ (Cấp 1 · Miễn phí):</b> Nhận diện câu nói tiếng Trung và căn chỉnh từng chữ Hán, tô màu xanh/vàng/cam/đỏ và chỉ rõ lỗi đặc thù của người Việt (bật hơi b/p, d/t, g/k; cong lưỡi zh/ch/sh; vần -n/-ng; tròn môi ü).</p><p><b>3. AI Giảng viên nghe trực tiếp (Cấp 2 · Tùy chọn):</b> Sau khi thu âm, bấm nút AI Giảng viên để gửi file WAV trực tiếp cho Gemini Audio chấm 3 tiêu chí (Thanh điệu, Phụ âm &amp; Vần, Độ tự nhiên) và hướng dẫn sửa khẩu hình chi tiết.</p></details>`;
    el('.mSearch').oninput=search;search();renderResult();dlg.scrollTop=0;
    const tab=el('[aria-pressed=true]');if(tab)tab.parentNode.scrollLeft=tab.offsetLeft-tab.parentNode.offsetLeft-48;
  }
@@ -2540,7 +2816,8 @@ function micCoach(){
     if(!dlg.open||seq!==version)return;
     try{
      const set=focusSet(),result=lab.analyze(x,sr,set.map(a=>a.aim));
-     const row={key:key(),result,url:rec.wav(x,sr),num:(same()[0]?.num||0)+1};
+     const wavB64=SC?SC.pcmToWavBase64(x,sr):'';
+     const row={key:key(),result,url:rec.wav(x,sr),wavB64,aiRes:null,num:(same()[0]?.num||0)+1};
      history.unshift(row);const old=same()[2];
      if(old){URL.revokeObjectURL(old.url);history.splice(history.indexOf(old),1)}
      if(history.length>12)URL.revokeObjectURL(history.pop().url);
@@ -2579,8 +2856,9 @@ function micCoach(){
    ${lead>=0&&set.length>1?'<p>Ưu tiên tập lại tiếng thứ '+(lead+1)+' <b>'+set[lead].ch+'</b>.</p>':''}
    ${wave}${sub('Âm lượng · Nghe lại lượt này')}<audio controls preload="metadata" src="${cur.url}" aria-label="Nghe giọng của bạn"></audio>
    ${prev?`<details><summary>So với lượt trước</summary><audio controls src="${prev.url}" aria-label="Nghe lượt trước"></audio></details>`:''}
-   <div class="mTools">${button('again','Thu lại','btn p')}${button('compareAB','Nghe mẫu → Giọng bạn')}${button('clear','Xóa bản thu mục này')}</div>
-   ${sub('Kết quả chỉ phản ánh hình dáng đường giọng. Hãy tự nghe lại phụ âm và vần.')}</div>
+   <div class="mTools">${button('again','Thu lại','btn p')}${button('aiGrade',S.geminiKey?'🎓 AI Giảng viên nhận xét (Cấp 2)':'🎓 AI Giảng viên nhận xét (Cài Key)','btn sm')}${button('compareAB','Nghe mẫu → Giọng bạn')}${button('clear','Xóa bản thu mục này')}</div>
+   <div id="mAiBox" aria-live="polite">${cur.aiRes&&SC?SC.renderAIHTML(cur.aiRes,esc):''}</div>
+   ${sub('Đường giọng đo 100% offline. Bấm “AI Giảng viên nhận xét” để AI nghe trực tiếp bản thu và chấm cả thanh điệu, bật hơi, cong lưỡi.')}</div>
    ${r.results.map((x,i)=>card(x,set[i],prev?.result.results[i])).join('')}
    ${idx>=0&&idx+1<all.length?button('focus:'+(idx+1),'Luyện tiếp '+all[idx+1].ch+' →','btn p'):idx>=0&&all.length<=14?button('focus:-1','Ghép lại cả cụm →','btn p'):''}`
   el('#mStart [data-m=record]').textContent='● Thu lại'
@@ -2608,19 +2886,46 @@ function micCoach(){
     halt();const cur=same()[0];if(!cur)return;
     speak(idx===-1?source:all[idx].ch).then(()=>{const au=dlg.querySelector('#mFeed audio');if(au){au.currentTime=0;au.play().catch(()=>{})}});
    }
+   if(k==='openAiSet'){dlg.close();openSettings('ai');return}
+   if(k==='aiGrade'){
+    const cur=same()[0], box=el('#mAiBox');
+    if(!cur||!box)return;
+    if(!S.geminiKey){
+     box.innerHTML=`<div class="scCard"><b>Cần Gemini API Key miễn phí để bật AI Giảng viên (Cấp 2)</b><p class="mut" style="margin:6px 0">Key lưu riêng trên máy bạn, miễn phí lấy trong 30 giây tại Google AI Studio. Trong khi chưa cài Key, bạn vẫn có thể dùng nút <b>🎙 Chấm từng chữ (Cấp 1 · Miễn phí)</b> ở trên!</p><button type="button" class="btn sm p" data-m="openAiSet">⚙ Mở Cài đặt nhập Gemini API Key →</button></div>`;
+     return;
+    }
+    const targetZh=idx===-1?source:all[idx].ch, targetPy=idx===-1?pyText:all[idx].text;
+    const wHit=D.words.find(w=>w.h===targetZh), sHit=D.sentences.find(s=>s.z===targetZh);
+    const targetVi=wHit?.v||sHit?.v||'';
+    b.disabled=true;
+    box.innerHTML='<div class="scCard"><b>🎓 AI Giảng viên đang nghe trực tiếp bản thu của bạn…</b><p class="mut" style="margin:4px 0 0">Chờ khoảng 2–4 giây để phân tích thanh điệu, phụ âm đầu, vần và độ tự nhiên.</p></div>';
+    SC.gradeWithGemini({apiKey:S.geminiKey,model:S.geminiModel||'gemini-2.5-flash',wavBase64:cur.wavB64,targetZh,targetPy,targetVi}).then(ai=>{
+     cur.aiRes=ai;
+     if(dlg.open&&el('#mAiBox'))el('#mAiBox').innerHTML=SC.renderAIHTML(ai,esc);
+     addXP(3);
+    }).catch(err=>{
+     if(dlg.open&&el('#mAiBox'))el('#mAiBox').innerHTML=`<div class="scCard"><b style="color:var(--bad)">Không chấm được bằng AI:</b> ${esc(err.message||err)}</div>`;
+    }).finally(()=>{b.disabled=false});
+    return;
+   }
    if(k==='asr'){
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
     halt();const rec2=new SR();rec2.lang='zh-CN';rec2.interimResults=false;rec2.maxAlternatives=1;
-    el('#mMsg').textContent='Đang lắng nghe cả câu tự nhiên bằng tiếng Trung… hãy nói liền mạch.';
+    el('#mMsg').textContent='🎙 Đang lắng nghe cả câu tự nhiên bằng tiếng Trung… hãy nói liền mạch.';
+    const cf=el('#mCoachFeed');if(cf)cf.innerHTML='';
     rec2.onresult=ev=>{
      const heard=ev.results[0][0].transcript||'';
-     const clean=s=>s.replace(/[^\p{Script=Han}]/gu,'');
-     const target=clean(idx===-1?source:all[idx].ch), got=clean(heard);
-     let hits=0;for(const ch of target)if(got.includes(ch))hits++;
-     const pct=target.length?Math.round(hits*100/target.length):0;
-     el('#mMsg').innerHTML=`Máy nghe được: <b class="zh" style="font-size:20px">${esc(heard)}</b> · Khớp <b>${pct}%</b> ký tự mục tiêu.`;
+     const targetZh=idx===-1?source:all[idx].ch, targetPy=idx===-1?pyText:all[idx].text;
+     if(SC){
+      const c1=SC.evaluateText(targetZh,targetPy,heard,{D,X,Guide,api:guideApi});
+      el('#mMsg').textContent='';
+      if(cf)cf.innerHTML=SC.renderC1HTML(c1,esc);
+      if(c1.score>=70)addXP(2);
+     }else{
+      el('#mMsg').innerHTML=`Máy nghe được: <b class="zh" style="font-size:20px">${esc(heard)}</b>`;
+     }
     };
-    rec2.onerror=ev=>{el('#mMsg').textContent='Không nhận diện được ('+ev.error+'). Cần Internet và quyền micro (Chrome/Edge).'};
+    rec2.onerror=ev=>{el('#mMsg').textContent='Không nhận diện được ('+ev.error+'). Cần Internet, quyền micro và mở trang qua link HTTPS (Chrome/Edge/Safari).'};
     try{rec2.start()}catch{el('#mMsg').textContent='Không khởi động được nhận diện giọng nói.'}
    }
    if(k==='clear'){
@@ -2648,7 +2953,7 @@ function micCoach(){
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-micz]');if(!b||dlg.open)return;
   if(!dlg.showModal){alert('Trình duyệt này chưa hỗ trợ cửa sổ luyện phát âm. Hãy mở tệp trong Chrome hoặc Edge mới.');return}
-  dStop();dlg.showModal();load(b.dataset.micz,b.dataset.micp)
+  dStop();rpStop();dlg.showModal();load(b.dataset.micz,b.dataset.micp)
  });
 }
 micCoach();
@@ -2780,7 +3085,7 @@ function home(){
  </div>
  ${heatmapHTML()}
  <p class="wkSub" style="margin-top:10px">Hoàn thành mỗi buổi sẽ tự động nạp từ mới vào Thẻ nhớ SRS và cộng điểm chuỗi ngày. ${quiet('library','Xem thống kê chi tiết &amp; công cụ luyện thêm ↓')}</p></div>
- <div class="wkPanel"><h3>Luyện phát âm, khẩu hình &amp; phản xạ</h3><p>So sánh đường thanh điệu, xem 6 sơ đồ vị trí lưỡi–môi, luyện tai 5 nhóm cặp âm người Việt hay nhầm hoặc tập phản xạ nói 5 giây.</p><div class="wkActions">${micButton("你","nǐ","Mở phòng luyện phát âm")}<button type="button" class="btn sm" data-jump="pa-mouth">Sơ đồ khẩu hình →</button><button type="button" class="btn sm" data-jump="pa-minpair">Luyện cặp âm tối thiểu →</button><button type="button" class="btn sm" data-flash-speak="1">⚡ Phản xạ nói 5s →</button></div></div>`
+ <div class="wkPanel"><h3>Luyện phát âm, chấm hội thoại &amp; phản xạ</h3><p>Chấm phát âm từng chữ miễn phí (Cấp 1), AI Giảng viên nghe trực tiếp bản thu (Cấp 2), đóng vai chấm điểm hội thoại (/100), xem 6 sơ đồ khẩu hình hoặc luyện phản xạ nói 5 giây.</p><div class="wkActions">${micButton("你好","nǐ hǎo","Mở phòng chấm phát âm")}<button type="button" class="btn sm p" data-roleplay-grade="1">🎙 Chấm hội thoại (Đóng vai) →</button><button type="button" class="btn sm" data-jump="pa-mouth">Sơ đồ khẩu hình →</button><button type="button" class="btn sm" data-jump="pa-minpair">Luyện cặp âm tối thiểu →</button><button type="button" class="btn sm" data-flash-speak="1">⚡ Phản xạ nói 5s →</button></div></div>`
 }
 function list(){
  const [name,goal]=weeks[selected],count=weekCount(selected);
@@ -2934,6 +3239,7 @@ function install(){
     if(e.target.closest('[data-quick5]')){openQuick5();return}
     if(e.target.closest('[data-place-test]')){openPlacementTest();return}
     if(e.target.closest('[data-flash-speak]')){DL.mode='flash';goto('hoi-thoai');return}
+    if(e.target.closest('[data-roleplay-grade]')){DL.mode='grade';goto('hoi-thoai');return}
     const b=e.target.closest('[data-weekly]');if(b)apply(b.dataset.weekly,key);
   });
  }
@@ -2975,7 +3281,7 @@ function go() {
   const h = location.hash.slice(1); CUR = Object.hasOwn(VIEWS,h) ? h : 'home';closeSheet();
   for (const k in VIEWS) $('#v-' + k).classList.toggle('hide', k !== CUR);
   $$('#tabs a').forEach(a => { const on = a.getAttribute('href') === '#' + CUR; on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); if (on) a.scrollIntoView({ inline: 'nearest', block: 'nearest' }); });
-  if (CUR !== 'hoi-thoai') { dStop(); flStop(); }
+  if (CUR !== 'hoi-thoai') { dStop(); flStop(); rpStop(); }
   if (CUR !== 'luyen-viet') WR.stepTok=null;
   VIEWS[CUR](); window.scrollTo(0, 0);
   if (PEND) { const f = PEND; PEND = null; setTimeout(f, 60); }

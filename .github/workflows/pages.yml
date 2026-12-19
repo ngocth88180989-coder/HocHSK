@@ -27,7 +27,7 @@ jobs:
       - name: Chuẩn bị gói PWA gọn nhẹ
         run: |
           mkdir -p _site/icons
-          cp index.html manifest.webmanifest sw.js Course.css Course.js Guide.js Ink.js Lessons.js Pedagogy.js PedagogyV2.js Strokes.js data.js data2.js Lake.svg .nojekyll _site/
+          cp index.html manifest.webmanifest sw.js Course.css Course.js Guide.js Ink.js Lessons.js Pedagogy.js PedagogyV2.js SpeechCoach.js Strokes.js data.js data2.js Lake.svg .nojekyll _site/
           cp icons/*.png _site/icons/
 
       - name: Cấu hình GitHub Pages
