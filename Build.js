@@ -5,14 +5,15 @@ const put=(name,text)=>fs.writeFileSync(name,text,'utf8');
 const strokes=JSON.parse(get('strokes.json'));
 put('Strokes.js','window.strokeData='+get('strokes.json')+';');
 const ctx=vm.createContext({window:{},btoa});
-for(const file of ['data.js','data2.js','Ink.js','Pedagogy.js','PedagogyV2.js','SpeechCoach.js','Lessons.js','Guide.js','Course.js'])vm.runInContext(get(file),ctx);
-const {course,HSKDATA:D,Ink,HSKPedagogy:Ped,HSKPedagogyV2:Ped2,HSKSpeechCoach:SC}=ctx.window;
+for(const file of ['data.js','data2.js','Ink.js','Pedagogy.js','PedagogyV2.js','ContentPro.js','SpeechCoach.js','Lessons.js','Guide.js','Course.js'])vm.runInContext(get(file),ctx);
+const {course,HSKDATA:D,Ink,HSKPedagogy:Ped,HSKPedagogyV2:Ped2,HSKPro:Pro,HSKSpeechCoach:SC}=ctx.window;
 ctx.window.strokeData=strokes;
 // Đối chiếu hướng dẫn với bộ phân tích âm tiết và lịch học mà ứng dụng sử dụng.
 const src=get('index.html'),guide=ctx.window.HSKGuide,X=ctx.window.HSKDATA2;
 for(const item of Ped.EXTRA_GRAMMAR){D.grammar.push(item.g);X.GX.push(item.gx)}
 D.sentences.push(...Ped.EXTRA_SENTENCES);
 D.qa.push(...Ped.EXTRA_QA);
+if(Pro && Pro.EXTRA_LONG_DIALOGUES)D.dialogues.push(...Pro.EXTRA_LONG_DIALOGUES);
 const api=new Function('X',src.slice(src.indexOf('const TONES ='),src.indexOf('const PYC ='))+src.slice(src.indexOf('const INI ='),src.indexOf('function markTone('))+';return {segWord,parseSyl,baseCh,RE_TOK,RE_L,sayBtn:()=>""}')(X);
 const days = new Function('D','byId','MODES',src.slice(src.indexOf('const TOP ='),src.indexOf('const WEEKS ='))+';return PLAN56')(D,Object.fromEntries(D.words.map(w=>[w.id,w])),[]);
 check.equal(days.length,56);
@@ -20,7 +21,7 @@ for(const w of D.words){
  check(!/undefined|NaN/.test(guide.wordGuide(w,api)),w.h);
  check(guide.wordPath(w,days).includes('data-jump="d'),w.h);
 }
-const all=[...D.words.map(w=>[w.h,w.p]),...course.flatMap(b=>[b.reading,b.model,...b.l.map(a=>a.slice(1))]),...D.grammar.flatMap(g=>g.ex),...D.sentences.map(s=>[s.z,s.p]),...D.qa.flatMap(q=>[[q.q,q.qp],[q.a,q.ap]]),...X.EXTRA,...Ped.PIC_BANK.map(x=>[x.z,x.p]),...Ped.STAR_BANK.flatMap(x=>[[x.s,x.sp],[x.star,x.starp]]),...Ped.READERS.flatMap(r=>r.lines.map(l=>[l[0],l[1]])),...Ped2.WORD_BANK_BLOCKS.flatMap(b=>b.items.map(it=>[it.full,it.fp])),...Ped2.HSK30_BRIDGE.flatMap(w=>[[w.h,w.p],[w.ez,w.ep]])];
+const all=[...D.words.map(w=>[w.h,w.p]),...course.flatMap(b=>[b.reading,b.model,...b.l.map(a=>a.slice(1))]),...D.grammar.flatMap(g=>g.ex),...D.sentences.map(s=>[s.z,s.p]),...D.qa.flatMap(q=>[[q.q,q.qp],[q.a,q.ap]]),...X.EXTRA,...Ped.PIC_BANK.map(x=>[x.z,x.p]),...Ped.STAR_BANK.flatMap(x=>[[x.s,x.sp],[x.star,x.starp]]),...Ped.READERS.flatMap(r=>r.lines.map(l=>[l[0],l[1]])),...Ped2.WORD_BANK_BLOCKS.flatMap(b=>b.items.map(it=>[it.full,it.fp])),...Ped2.HSK30_BRIDGE.flatMap(w=>[[w.h,w.p],[w.ez,w.ep]]),...Pro.EXTRA_LONG_DIALOGUES.flatMap(d=>d.l.map(l=>[l[1],l[2]])),...Pro.TRANSLATION_TASKS.map(t=>[t.zh,t.py]),...Pro.SANDHI_SENTENCES.map(s=>[s.z,s.py]),...Pro.SURVIVAL_PHRASES.flatMap(c=>c.items.map(it=>[it[0],it[1]]))];
 for(const [z,p] of all){
  const bits=guide.segment(p,api);
  check.equal(bits.length+bits.filter(x=>x.r).length,z.replace(/[^\p{Script=Han}]/gu,'').length,z+' | '+p);
@@ -30,8 +31,17 @@ check.equal(Ped.CULTURE_NOTES.length,24);
 check(Ped.MINIMAL_PAIRS.length>=5);
 check(Ped.CONFUSABLE_CHARS.length>=16);
 check(Ped.POLYPHONES.length>=8);
-check.equal(Ped.READERS.length,24);
+check.equal(Ped.READERS.length,36);
 check.equal(Ped.PIC_BANK.length,48);
+check(Ped.LISTEN_DIALOG_BANK.length>=52 && Ped.STAR_BANK.length>=45 && Ped2.WORD_BANK_BLOCKS.length>=12,'Expanded mock banks');
+check(Pro.PHONETIC_FAMILIES.length===20 && Pro.TRANSLATION_TASKS.length===36 && Pro.SURVIVAL_PHRASES.length===8 && Pro.FREE_TALK_SCENES.length===10,'ContentPro G2-G3 datasets');
+const extraPacks=Pro.buildExtraWordPacks(D,course);
+const cov=new Set(course.flatMap(b=>b.words));
+for(const arr of Object.values(extraPacks))for(const w of arr)cov.add(w.h);
+check.equal(cov.size,D.words.length,'100% 307/307 word coverage in weekly path');
+for(let gi=0;gi<D.grammar.length;gi++)check(Pro.buildGrammarDrill(gi,D,X).length>=5,'Grammar drill '+gi);
+const rdCheck=Pro.computeReadiness({srs:{},gram:{},gramDrill:{},wr:{},tests:[]},D,Ped);
+check(rdCheck.hsk1.pillars.length===6 && rdCheck.hsk2.pillars.length===6,'6-pillar readiness');
 check(Object.keys(strokes).every(ch=>Ped.MNEMONICS[ch]),'Missing character mnemonic');
 check(Ped2.MOUTH_SVG.length===6 && Ped2.WORD_BANK_BLOCKS.length>=4 && Ped2.PLACEMENT_QS.length===10);
 check(Ped2.BEGINNER_GUIDE && Ped2.BEGINNER_GUIDE.pillars.length===4 && Ped2.WEEK_GUIDES.length===8 && Ped2.WEEK1_WHY.length===7,'Missing beginner guide data');

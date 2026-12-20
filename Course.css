@@ -500,3 +500,24 @@ button,a{-webkit-tap-highlight-color:transparent}
 .apBox .apPy{font-size:20px;color:var(--red);font-weight:600;margin:4px 0}
 .apBox .apVi{font-size:17px;margin:4px 0 0}
 @media(max-width:760px){.wkMoreGrid,.mChoiceGrid{grid-template-columns:1fr}}
+
+/* Giai đoạn 1-2-3: Phủ 100% từ, Grammar Drill, Hình thanh, Dịch câu, Cloze 3 tốc độ, AI Chat tự do, Sinh tồn & Bảng Năng lực */
+.extraPackBox{margin-top:14px;padding:12px 14px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--red) 35%,var(--line));background:var(--soft)}
+.sandhiGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:12px}
+.sandhiCard{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);display:grid;gap:5px}
+.ftWrap{display:grid;gap:12px}
+.ftLog{display:grid;gap:10px;max-height:420px;overflow:auto;padding:12px;border-radius:15px;border:1.5px solid var(--line);background:var(--bg)}
+.ftMsg{max-width:86%;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.ftMsg.me{justify-self:end;background:var(--soft);border-color:color-mix(in srgb,var(--red) 35%,var(--line))}
+.ftFb{margin-top:6px;padding:7px 10px;border-radius:10px;background:light-dark(#eef6f0,#192c22);font-size:13.5px;border-left:3px solid var(--ok)}
+.trBox{display:grid;gap:10px}
+.trChips{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-radius:12px;border:1.5px dashed var(--line);min-height:54px;align-items:center}
+.trChips button{min-height:40px;padding:4px 11px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:19px}
+.trChips button:hover{border-color:var(--red);background:var(--soft)}
+.clBlank{display:inline-block;min-width:2.6em;padding:0 6px;border-bottom:3px solid var(--red);color:var(--red);font-weight:700;text-align:center}
+.survRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.readyGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.readyCard{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card);display:grid;gap:8px}
+.skillRow{display:grid;grid-template-columns:105px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px}
+.skillRow .bar{height:8px;margin:0}
+@media(max-width:700px){.readyGrid{grid-template-columns:1fr}.skillRow{grid-template-columns:92px minmax(0,1fr) auto}}
