@@ -13,8 +13,9 @@ button:disabled{cursor:default}
 .seg button[aria-pressed=true]{background:var(--soft);color:var(--red)}
 #tcBtn[aria-pressed=true]{background:linear-gradient(90deg,#ffdcd2,#ffefba,#d5ecff,#e3d6ff);color:#30302f}
 nav.tabs{max-width:100%;width:100%;justify-content:space-between;padding:0;gap:13px}
-nav.tabs a{font-size:14px;padding:10px 0 12px;border-radius:0;border-bottom:3px solid transparent}
-nav.tabs a[aria-current=page],nav.tabs a:hover{color:var(--red);background:transparent;border-color:var(--red)}
+nav.tabs a{font-size:14px;padding:10px 6px 12px;border-radius:8px 8px 0 0;border-bottom:3px solid transparent}
+nav.tabs a:hover{color:var(--ink);background:var(--soft);border-color:transparent}
+nav.tabs a[aria-current=page]{color:var(--red);background:transparent;border-color:var(--red);font-weight:700}
 .vnote{background:var(--soft);color:var(--ink);font-size:14px}
 .vnote summary{cursor:pointer}
 .lake{background:#faf2e4 url('Lake.svg') right bottom/auto 100% no-repeat;color:#242b2a;position:relative;isolation:isolate;border-radius:22px;overflow:hidden;box-shadow:inset 0 0 0 1px #8d542515;display:flex;align-items:center;min-height:300px}
@@ -475,3 +476,27 @@ button,a{-webkit-tap-highlight-color:transparent}
 .wkGuideBtn:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.guidePills{grid-template-columns:repeat(2,minmax(0,1fr))}.bgGrid{grid-template-columns:1fr}}
 @media(max-width:480px){.bgRoadRow{grid-template-columns:1fr;gap:3px}}
+
+/* P0-P1-P2: Menu thả xuống 3 nhóm, Thẻ nhớ/Luyện viết gọn, 2 lựa chọn phòng phát âm, Che nghĩa, Audio Playlist */
+.wkMorePanel{border-top:1px solid var(--line);background:var(--card);padding:12px 0 14px;box-shadow:0 12px 28px rgb(0 0 0/.12)}
+.wkMoreGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wkMoreGrp h4{margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wkMoreLinks{display:flex;flex-wrap:wrap;gap:6px}
+.wkMoreLinks a,.wkMoreLinks button{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;cursor:pointer}
+.wkMoreLinks a:hover,.wkMoreLinks button:hover{border-color:var(--red);color:var(--red);background:var(--soft)}
+.wkMoreLinks a[aria-current=page]{border-color:var(--red);background:var(--soft);color:var(--red)}
+.whyBox{margin:10px 0 6px;padding:8px 13px}
+.whyBox summary{font-size:14px;font-weight:650;line-height:1.45}
+.mChoiceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.mChoiceCard{border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;background:var(--bg);display:grid;gap:6px;align-content:space-between}
+.mChoiceCard.hi{border-color:color-mix(in srgb,var(--red) 45%,var(--line));background:color-mix(in srgb,var(--red) 4%,var(--bg))}
+.mChoiceCard small{font-size:12.5px;color:var(--mut);line-height:1.4}
+.wkHideMean .wkCard span{filter:blur(5px);user-select:none;transition:filter .15s}
+.wkHideMean .wkCard:hover span,.wkHideMean .wkCard:focus span{filter:none}
+.wlist button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 7px;line-height:1.15;min-width:54px;min-height:52px}
+.wlist button small{font-family:system-ui,sans-serif;font-size:11px;color:var(--mut);margin-top:2px;font-weight:500}
+.apBox{text-align:center;padding:18px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--soft);margin:12px 0}
+.apBox .zh{font-size:clamp(34px,7vw,56px);line-height:1.25}
+.apBox .apPy{font-size:20px;color:var(--red);font-weight:600;margin:4px 0}
+.apBox .apVi{font-size:17px;margin:4px 0 0}
+@media(max-width:760px){.wkMoreGrid,.mChoiceGrid{grid-template-columns:1fr}}

@@ -740,36 +740,43 @@ window.HSKPedagogyV2 = (function () {
 
   const WEEK1_WHY = [
     {
-      why: 'Giúp bạn hiểu cấu trúc của MỘT từ tiếng Trung (gồm 3 tầng: Chữ Hán để nhìn · Pinyin để đọc · Hán Việt để liên tưởng nghĩa) và bật miệng nói được lời chào đầu tiên chuẩn biến điệu.',
-      focus: 'Biết nhìn dòng Pinyin (nǐ hǎo) để đọc, và nhớ mẹo: gặp hai thanh 3 đi liền như 你好 thì đọc thành ní hǎo.',
+      short: 'Biết cách nhìn dòng Pinyin để đọc chữ đầu tiên và chào “你好” tự nhiên · Chưa cần viết tay',
+      why: 'Giúp bạn hiểu cấu trúc của MỘT từ tiếng Trung (Chữ Hán để nhìn · Pinyin để đọc · Hán Việt để liên tưởng nghĩa) và bật miệng nói được lời chào đầu tiên.',
+      focus: 'Biết nhìn dòng Pinyin (nǐ hǎo) để đọc. Mẹo nhỏ: khi chào 你好, tiếng đầu đọc hơi đi lên giống dấu sắc (ní hǎo) cho thuận miệng — bạn sẽ học kỹ 4 dấu thanh ở Buổi 2.',
       skip: 'Chưa cần tập viết chữ 你, 好 trên giấy hôm nay.'
     },
     {
+      short: 'Luyện tai & miệng phân biệt 4 dấu thanh (tránh gọi “mẹ” thành “ngựa”) · Chưa cần thuộc chữ 麻, 骂',
       why: 'Tiếng Trung phân biệt nghĩa bằng 4 thanh điệu — giống 6 dấu tiếng Việt. Nếu đọc sai thanh, bạn định gọi “mẹ” (mā) có thể bị nghe thành “ngựa” (mǎ) hoặc “mắng” (mà)! Buổi này giúp tai bạn nghe ra và miệng điều khiển chuẩn cả 4 đường giọng.',
       focus: 'CHỈ CẦN nghe phân biệt và đọc chuẩn 4 đường giọng: 1 ngang cao (→), 2 đi lên (↗), 3 hạ thấp rồi nhấc (↘↗), 4 rơi nhanh dứt khoát (↘).',
       skip: 'KHÔNG CẦN nhớ mặt chữ hay cách viết 麻 (tê), 骂 (mắng) — chúng chỉ là bộ ví dụ luyện tai kinh điển để làm nổi bật 4 thanh!'
     },
     {
+      short: 'Phân biệt hơi bật b / p (mẹo tờ giấy trước miệng) và thanh nhẹ · Chưa cần thuộc chữ 趴',
       why: 'Người Việt hay đọc nhầm các cặp bật hơi của tiếng Trung (b/p, d/t, g/k), khiến người Trung nghe nhầm từ (ví dụ “bố” bàba nghe thành “sợ” pà). Buổi này dùng mẹo tờ giấy trước miệng để bạn làm chủ hơi bật và thanh nhẹ ngay từ đầu.',
       focus: 'Cảm nhận sự khác nhau giữa b (không bật hơi) và p (luồng hơi đẩy mạnh làm rung giấy), đồng thời đọc nhẹ âm thứ hai trong 爸爸 (bàba).',
       skip: 'Chữ 趴 (nằm sấp) chỉ để luyện hơi bật — bạn KHÔNG cần học thuộc mặt chữ này.'
     },
     {
+      short: 'Đọc đúng âm tròn môi ü (dùng rất nhiều trong 女, 去, 鱼, 学习) · Chưa cần thuộc hết bảng vần',
       why: 'Âm ü (tròn môi như u nhưng lưỡi ở vị trí i) là âm tiếng Việt không có, nhưng xuất hiện liên tục trong các từ siêu phổ biến như 女 (nữ), 去 (đi), 鱼 (cá), 学习 (học tập). Học đúng hôm nay sẽ tránh ngọng cả trăm từ về sau.',
       focus: 'Tập ghép phụ âm đầu + vần, giữ lưỡi ở chữ “i” rồi chu tròn môi để phát chuẩn nǚ, và hiểu dấu nháy trong nǚ’ér để tách 2 nhịp rõ ràng.',
       skip: 'Chưa cần nhớ hết toàn bộ bảng vần hôm nay — bạn có thể tra lại bất cứ lúc nào ở mục Phát âm.'
     },
     {
+      short: 'Nói câu giao tiếp thực tế đầu tiên: tự giới thiệu tên của bạn và hỏi lại “Còn bạn?”',
       why: 'Áp dụng ngay Pinyin và thanh điệu vừa học vào câu giao tiếp thực tế ĐẦU TIÊN ngoài đời: chào hỏi, tự giới thiệu tên của chính bạn và hỏi lại tên đối phương lịch sự.',
       focus: 'Thuộc miệng khung câu “我叫 + [Tên bạn]。你呢？” (Mình tên là… Còn bạn?) để dùng được ngay lập tức.',
       skip: 'Nếu quên tên mẫu “小明 (Tiểu Minh)” không sao — hãy thay thẳng bằng tên thật của bạn!'
     },
     {
+      short: 'Hiểu chữ Hán ghép từ mảnh quen (bộ 亻 chỉ người trong 你, 他) · Chưa cần nhớ 34 bộ thủ',
       why: 'Giải tỏa nỗi sợ “chữ Hán khó nhớ như vẽ tranh”. Bạn sẽ thấy chữ Hán ghép từ các mảnh lặp lại gọi là Bộ thủ (như bộ 亻 xuất hiện trong hàng chục chữ chỉ người: 你 bạn, 他 anh ấy, 们 các…).',
       focus: 'Hiểu khái niệm “nét” và nhận ra mảnh 亻 (người) bên trái để phân biệt nhanh 你 (bạn) với 他 (anh ấy).',
       skip: 'Chưa cần học thuộc 34 bộ thủ trong 1 ngày — các bộ thủ khác sẽ xuất hiện dần tự nhiên từ Tuần 2.'
     },
     {
+      short: 'Ghép toàn bộ Tuần 1 thành đoạn chào hỏi & làm quen 3 lượt trôi chảy',
       why: 'Chốt lại toàn bộ Tuần 1 bằng một cuộc đối thoại làm quen 3 lượt hoàn chỉnh — biến kiến thức phát âm rời rạc thành phản xạ giao tiếp thực sự trước khi bước sang HSK 1 ở Tuần 2.',
       focus: 'Tự nói trôi chảy cả 3 câu: Chào (你好) → Giới thiệu tên (我叫…) → Hỏi lại (你呢？) mà không cần nhìn chữ.',
       skip: 'Đừng lo nếu tốc độ còn chậm — nói đúng thanh điệu và tự tin là bạn đã vượt qua cửa ải khó nhất của tiếng Trung!'

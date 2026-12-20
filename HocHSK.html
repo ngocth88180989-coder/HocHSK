@@ -554,9 +554,9 @@ details.wkd .dl2 button{display:grid;grid-template-columns:5.5em minmax(0,1fr);g
 <!-- ============ THẺ NHỚ ============ -->
 <style>
 .fc{max-width:620px;margin:0 auto}
-.card{border:1.5px solid var(--line);border-radius:22px;background:var(--card);min-height:330px;display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;position:relative}
-.card .zh{font-size:clamp(64px,12vw,104px);line-height:1.1}
-.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.card{border:1.5px solid var(--line);border-radius:22px;background:var(--card);min-height:230px;display:grid;place-items:center;text-align:center;padding:18px 22px;cursor:pointer;position:relative}
+.card .zh{font-size:clamp(54px,10vw,86px);line-height:1.1}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .grades button{min-height:58px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
 .grades button small{display:block;font-weight:500;color:var(--mut);font-size:12px}
 .grades button:nth-child(1){border-color:var(--bad)}.grades button:nth-child(3){border-color:var(--ok)}
@@ -573,10 +573,10 @@ details.wkd .dl2 button{display:grid;grid-template-columns:5.5em minmax(0,1fr);g
 
 <!-- ============ LUYỆN VIẾT ============ -->
 <style>
-.wr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
-.wbox{max-width:360px}
-.wlist{display:flex;flex-wrap:wrap;gap:6px;max-height:420px;overflow:auto;padding:2px}
-.wlist button{min-width:48px;min-height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:20px}
+.wr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.wbox{max-width:280px}
+.wlist{display:flex;flex-wrap:wrap;gap:6px;max-height:390px;overflow:auto;padding:2px}
+.wlist button{border:1.5px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:20px}
 .wlist button[aria-pressed=true]{border-color:var(--red);background:var(--soft)}
 .wlist button.done{box-shadow:inset 0 -4px 0 var(--ok)}
 .ctab{display:flex;gap:6px;margin-bottom:10px}
@@ -598,8 +598,8 @@ details.wkd .dl2 button{display:grid;grid-template-columns:5.5em minmax(0,1fr);g
         <div id="wMnem"></div>
       </div>
       <div>
-        <div class="row" style="margin-bottom:10px"><input type="text" id="wIn" placeholder="Gõ chữ Hán, vd. 学" maxlength="4" style="width:180px" aria-label="Chữ muốn luyện"><button class="btn sm" id="wGo">Luyện chữ này</button><button class="guideLink" data-jump="nm-ime">Chưa biết gõ chữ Hán?</button></div>
-        <p class="mut" style="margin:0 0 8px;font-size:14px">Từ trong cấp độ đang chọn (gạch xanh: đã viết đúng ít nhất một lần)</p>
+        <div class="row" style="margin-bottom:8px"><input type="text" id="wIn" placeholder="Gõ chữ Hán, vd. 学" maxlength="4" style="width:165px" aria-label="Chữ muốn luyện"><button class="btn sm" id="wGo">Luyện chữ này</button><select id="wSort" aria-label="Sắp xếp danh sách chữ" style="min-height:36px;font-size:13.5px"><option value="strokes">Dễ → Khó (ít nét trước)</option><option value="learned">Từ đã học trước</option><option value="az">Theo A–Z (Pinyin)</option></select><button class="guideLink" data-jump="nm-ime">Chưa biết gõ chữ Hán?</button></div>
+        <p class="mut" style="margin:0 0 8px;font-size:13.5px">Mặc định xếp từ ít nét (一, 二, 人, 你…) đến nhiều nét · Gạch xanh: đã viết đúng</p>
         <div class="wlist" id="wList"></div>
       </div>
     </div>
@@ -726,8 +726,9 @@ button:disabled{cursor:default}
 .seg button[aria-pressed=true]{background:var(--soft);color:var(--red)}
 #tcBtn[aria-pressed=true]{background:linear-gradient(90deg,#ffdcd2,#ffefba,#d5ecff,#e3d6ff);color:#30302f}
 nav.tabs{max-width:100%;width:100%;justify-content:space-between;padding:0;gap:13px}
-nav.tabs a{font-size:14px;padding:10px 0 12px;border-radius:0;border-bottom:3px solid transparent}
-nav.tabs a[aria-current=page],nav.tabs a:hover{color:var(--red);background:transparent;border-color:var(--red)}
+nav.tabs a{font-size:14px;padding:10px 6px 12px;border-radius:8px 8px 0 0;border-bottom:3px solid transparent}
+nav.tabs a:hover{color:var(--ink);background:var(--soft);border-color:transparent}
+nav.tabs a[aria-current=page]{color:var(--red);background:transparent;border-color:var(--red);font-weight:700}
 .vnote{background:var(--soft);color:var(--ink);font-size:14px}
 .vnote summary{cursor:pointer}
 .lake{background:#faf2e4 url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMzQwIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9Im1pc3QiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg2YWJhNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y5ZWZkZCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9InN1biIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjI3NTUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZjMzg5Ii8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0ibGFrZSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZlZGNmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWNjN2JhIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iZmFkZSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZhZjJlNCIvPjxzdG9wIG9mZnNldD0iLjI4IiBzdG9wLWNvbG9yPSIjZmFmMmU0IiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PgogPGcgaWQ9InBpbmUiIGZpbGw9IiMxNjQ3NDQiPjxwYXRoIGQ9Ik0wIDBsMi01NiAyIDU2TTItNzBRLTItNTQtMTAtNTBsNi0xLTExIDExIDEyLTMtMTYgMTUgMTItMy0xNyAxMiAxMy0yLTE1IDExUS01LTEwIDItMTZxOCA3IDI3IDZMMTItMjJsMTEgMkw5LTMxbDEwIDJMNy00M2wxMCAzTDctNTFsNyAxWiIvPjwvZz4KIDxnIGlkPSJmbG9vciI+CiA8cGF0aCBmaWxsPSIjYzY0MjI4IiBkPSJNLTQwIDBINDBWMjdILTQwWiIvPjxwYXRoIGZpbGw9IiM1ZTM1MmIiIGQ9Ik0tMzUgMEgzNVYyNEgtMzVaIi8+PHBhdGggZmlsbD0iI2ZmY2I3OSIgZD0iTS0zMCA2aDl2MTRoLTl6bTE5IDBoN3YxNGgtN3pNNCA2aDd2MTRINHptMTcgMGg5djE0aC05eiIvPgogPHBhdGggZmlsbD0iI2UxNGIyYiIgZD0iTS02OC0xMFEtMzMgMSAwLTI5UTMzIDEgNjgtMTBMNTAgNUgtNTBaIi8+PHBhdGggZmlsbD0iIzE5NDMzZSIgZD0iTS03My0xNlEtNDUtMy04LTI1TDAtMzIgOC0yNVE0NS0zIDczLTE2TDU1LTJRMCA0LTU1LTJaIi8+CiA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmOGIwNWUiIHN0cm9rZS13aWR0aD0iMS40IiBkPSJNLTczLTE2US00NS0zLTgtMjVMMC0zMiA4LTI1UTQ1LTMgNzMtMTYiLz4KIDxwYXRoIGZpbGw9IiM4MTNiMmMiIGQ9Ik0tNTAgMTZoMTAwdjNILTUwek0tNDggMjNoOTZ2NGgtOTZ6Ii8+PHBhdGggc3Ryb2tlPSIjOTEzZTI0IiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0tNDYgMTV2OW05Mi05djlNLTE2IDE1djltMzItOXY5Ii8+CiA8L2c+CiA8ZyBpZD0iYm9hdCI+PHBhdGggZmlsbD0iIzI3NDk0NSIgZD0iTS00LTRRMzAgMyA4My01TDcwIDNIN1oiLz48cGF0aCBzdHJva2U9IiM3NDQxMjkiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTM1LTc1VjAiLz48cGF0aCBmaWxsPSIjY2I0NDI5IiBkPSJNMzQtNzJRMTItNTYgOS0xM0wzNC04Wk0zOC02MVE2MS00OSA2Ny0xNEwzOC05WiIvPjxwYXRoIHN0cm9rZT0iIzc4MmYyMyIgZmlsbD0ibm9uZSIgZD0iTTIwLTUzbDE0IDNtLTIxIDEyIDIxIDRtLTI0IDggMjQgNW00LTIyIDE5LTVNMzgtMzBsMjUtNU0zOC0xOWwyOC00Ii8+PC9nPgogPGZpbHRlciBpZD0iZ3JhaW4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIuNjUiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj4KPC9kZWZzPgo8cGF0aCBmaWxsPSIjZmFmMmU0IiBkPSJNMCAwSDY0MFYzNDBIMFoiLz4KPGNpcmNsZSBjeD0iMzI5IiBjeT0iMTE5IiByPSI3NSIgZmlsbD0idXJsKCNzdW4pIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjhlZCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNTcgODhoMTUwbS04Ny0xMmg1M00zNjEgMTMwaDc2bS01MCAxMWg3M001MTMgMzloMTAzbS03Mi0xMWg1MCIvPjwvZz4KPHBhdGggZmlsbD0iI2Y5ZDJhYyIgZD0iTTAgMjA2TDg1IDE2NGwyMCAzIDYwLTM4IDE0IDUgMzctMTUgNTYgNDAgMjEtMTAgMjggMjAgOTYtNTggNzkgNzdMNjI0IDUwbDE2IDY4djEzMUgwWiIvPgo8cGF0aCBmaWxsPSJ1cmwoI21pc3QpIiBkPSJNMCAxODNsMjktMTYgMzIgOCAzNC00IDI2LTExIDMyLTQzIDI4LTE0IDE4IDYgMjIgMTggMjMgMTEgMjQgMjUgNDcgMjMgNDIgNiAyOC0xNCAzNy00MSA2MC0xMCAyNi0xOCAyMyAzIDQ2LTMxIDE2IDEgNDctNDF2MjA1SDBaIi8+CjxwYXRoIGZpbGw9IiM2ZTljOTEiIGQ9Ik0wIDE5MWwyNS0xOCAzMi00IDE0LTEzIDI2LTYgMTUgOCAxMiAxMCAzNyA3IDI2IDIxIDczIDI1IDQxIDggODgtMjcgNDMtMjcgMjMgMTMgNTQtMTUgNTAtMzcgMzEtNCAzMS0yNiAxOSAzdjEzNkgwWiIvPgo8cGF0aCBmaWxsPSJ1cmwoI2xha2UpIiBkPSJNMCAyMjJINjQwVjM0MEgwWiIvPgo8cGF0aCBmaWxsPSIjM2M3MDY4IiBkPSJNMCAxNjZsNjEtNiA2NSAyNSAzNyA5IDI5IDI0IDQ3IDEwSDBaTTMxMSAyMjlsMzUtMTAgMTktMTIgMzItMyAzOS0xOCA4Ny00IDcyLTMyIDQ1LTd2OTJaIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjFjZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMiPjxwYXRoIGQ9Ik0xMjggMjQ2aDEwMm02NC0zaDEyNU0zOTggMjcyaDExNU0xOTMgMjkxaDUzbTUxLTM3aDUwbS02NSA1MGgxMTdtLTc3IDloNzdNNyAyNjRoOTBtNDEgNDZoNTZtMjQ1LTIwaDg5Ii8+PC9nPgo8ZyBmaWxsPSIjMjc0OTQ1Ij48cGF0aCBkPSJNMjYzIDY3cTEyLTMgMjIgNiA2LTEyIDE4LTEyLTEyIDQtMTcgMTctOS05LTIzLTExbS0zMi0xM3E4LTEgMTQgNCA1LTkgMTMtOS04IDQtMTIgMTMtNy02LTE1LThtMTUgMzZxNyAwIDEyIDQgNC03IDExLTctNyAzLTEwIDEwLTYtNS0xMy03Ii8+PC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NjcgMCkiPjxwYXRoIGZpbGw9IiMyMTNjMzciIGQ9Ik0wIDIwbDMgNDVoLTZ6Ii8+PGNpcmNsZSBjeT0iNDAiIHI9IjQiIGZpbGw9IiM5NjU4M2MiLz4KPHVzZSBocmVmPSIjZmxvb3IiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNzMpIHNjYWxlKC43IC43OSkiLz48dXNlIGhyZWY9IiNmbG9vciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAxMDIpIHNjYWxlKC44NiAuODUpIi8+PHVzZSBocmVmPSIjZmxvb3IiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTM0KSBzY2FsZSgxIC45KSIvPjx1c2UgaHJlZj0iI2Zsb29yIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDE2OSkgc2NhbGUoMS4yIDEuMjUpIi8+CjxwYXRoIGZpbGw9IiM2NjQzMzMiIGQ9Ik0tNjkgMTk3SDY5djhILTY5eiIvPjwvZz4KPGc+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDA3IDIxOCkgc2NhbGUoMS4xNSkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzYgMjIzKSBzY2FsZSguOCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzAgMjE5KSBzY2FsZSgxLjI1KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU2NiAyMTEpIHNjYWxlKDEuOCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MDQgMTkyKSBzY2FsZSgxLjYpIi8+PC9nPgo8cGF0aCBmaWxsPSIjMWQ0ZTRhIiBkPSJNMzQ5IDIzM2w1OC0yMSAzNS02IDU3LTMgNzgtMjcgNjMtNDl2MTM5bC00NS01LTQ0LTE4LTY3LTlaIi8+Cjx1c2UgaHJlZj0iI2JvYXQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzMCAyNzYpIHNjYWxlKC44NCkiLz48cGF0aCBkPSJNMjI1IDI4Mmg3M20tNjQgNWgzNSIgc3Ryb2tlPSIjNzQ5ZTkwIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZmlsbD0iIzEyM2IzYSIgZD0iTTY0MCAyMDlxLTMwIDU0LTg1IDY2bC00NiAyOC04OSAyNi02NiAxMWgyODZaIi8+CjxnIGZpbGw9IiNkOTU3MzEiPjxjaXJjbGUgY3g9IjU3NCIgY3k9IjI3NiIgcj0iMjEiLz48Y2lyY2xlIGN4PSI2MDUiIGN5PSIyNjMiIHI9IjMzIi8+PGNpcmNsZSBjeD0iNTQ4IiBjeT0iMjkwIiByPSIxNiIvPjwvZz4KPHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjM3IDMxOCkgc2NhbGUoMi43KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyNCAzMzQpIHNjYWxlKDEuMTUpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDgzIDM0Mikgc2NhbGUoLjg4KSIvPgo8cGF0aCBmaWx0ZXI9InVybCgjZ3JhaW4pIiBvcGFjaXR5PSIuMTA1IiBkPSJNMCAwSDY0MFYzNDBIMFoiLz48cGF0aCBmaWxsPSJ1cmwoI2ZhZGUpIiBkPSJNMCAwSDY0MFYzNDBIMFoiLz4KPC9zdmc+DQo=') right bottom/auto 100% no-repeat;color:#242b2a;position:relative;isolation:isolate;border-radius:22px;overflow:hidden;box-shadow:inset 0 0 0 1px #8d542515;display:flex;align-items:center;min-height:300px}
@@ -1188,6 +1189,30 @@ button,a{-webkit-tap-highlight-color:transparent}
 .wkGuideBtn:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.guidePills{grid-template-columns:repeat(2,minmax(0,1fr))}.bgGrid{grid-template-columns:1fr}}
 @media(max-width:480px){.bgRoadRow{grid-template-columns:1fr;gap:3px}}
+
+/* P0-P1-P2: Menu thả xuống 3 nhóm, Thẻ nhớ/Luyện viết gọn, 2 lựa chọn phòng phát âm, Che nghĩa, Audio Playlist */
+.wkMorePanel{border-top:1px solid var(--line);background:var(--card);padding:12px 0 14px;box-shadow:0 12px 28px rgb(0 0 0/.12)}
+.wkMoreGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wkMoreGrp h4{margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wkMoreLinks{display:flex;flex-wrap:wrap;gap:6px}
+.wkMoreLinks a,.wkMoreLinks button{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;cursor:pointer}
+.wkMoreLinks a:hover,.wkMoreLinks button:hover{border-color:var(--red);color:var(--red);background:var(--soft)}
+.wkMoreLinks a[aria-current=page]{border-color:var(--red);background:var(--soft);color:var(--red)}
+.whyBox{margin:10px 0 6px;padding:8px 13px}
+.whyBox summary{font-size:14px;font-weight:650;line-height:1.45}
+.mChoiceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.mChoiceCard{border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;background:var(--bg);display:grid;gap:6px;align-content:space-between}
+.mChoiceCard.hi{border-color:color-mix(in srgb,var(--red) 45%,var(--line));background:color-mix(in srgb,var(--red) 4%,var(--bg))}
+.mChoiceCard small{font-size:12.5px;color:var(--mut);line-height:1.4}
+.wkHideMean .wkCard span{filter:blur(5px);user-select:none;transition:filter .15s}
+.wkHideMean .wkCard:hover span,.wkHideMean .wkCard:focus span{filter:none}
+.wlist button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 7px;line-height:1.15;min-width:54px;min-height:52px}
+.wlist button small{font-family:system-ui,sans-serif;font-size:11px;color:var(--mut);margin-top:2px;font-weight:500}
+.apBox{text-align:center;padding:18px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--soft);margin:12px 0}
+.apBox .zh{font-size:clamp(34px,7vw,56px);line-height:1.25}
+.apBox .apPy{font-size:20px;color:var(--red);font-weight:600;margin:4px 0}
+.apBox .apVi{font-size:17px;margin:4px 0 0}
+@media(max-width:760px){.wkMoreGrid,.mChoiceGrid{grid-template-columns:1fr}}
 </style>
 <script>
 // Render and check a stroke against its bundled median in character coordinates.
@@ -2819,36 +2844,43 @@ window.HSKPedagogyV2 = (function () {
 
   const WEEK1_WHY = [
     {
-      why: 'Giúp bạn hiểu cấu trúc của MỘT từ tiếng Trung (gồm 3 tầng: Chữ Hán để nhìn · Pinyin để đọc · Hán Việt để liên tưởng nghĩa) và bật miệng nói được lời chào đầu tiên chuẩn biến điệu.',
-      focus: 'Biết nhìn dòng Pinyin (nǐ hǎo) để đọc, và nhớ mẹo: gặp hai thanh 3 đi liền như 你好 thì đọc thành ní hǎo.',
+      short: 'Biết cách nhìn dòng Pinyin để đọc chữ đầu tiên và chào “你好” tự nhiên · Chưa cần viết tay',
+      why: 'Giúp bạn hiểu cấu trúc của MỘT từ tiếng Trung (Chữ Hán để nhìn · Pinyin để đọc · Hán Việt để liên tưởng nghĩa) và bật miệng nói được lời chào đầu tiên.',
+      focus: 'Biết nhìn dòng Pinyin (nǐ hǎo) để đọc. Mẹo nhỏ: khi chào 你好, tiếng đầu đọc hơi đi lên giống dấu sắc (ní hǎo) cho thuận miệng — bạn sẽ học kỹ 4 dấu thanh ở Buổi 2.',
       skip: 'Chưa cần tập viết chữ 你, 好 trên giấy hôm nay.'
     },
     {
+      short: 'Luyện tai & miệng phân biệt 4 dấu thanh (tránh gọi “mẹ” thành “ngựa”) · Chưa cần thuộc chữ 麻, 骂',
       why: 'Tiếng Trung phân biệt nghĩa bằng 4 thanh điệu — giống 6 dấu tiếng Việt. Nếu đọc sai thanh, bạn định gọi “mẹ” (mā) có thể bị nghe thành “ngựa” (mǎ) hoặc “mắng” (mà)! Buổi này giúp tai bạn nghe ra và miệng điều khiển chuẩn cả 4 đường giọng.',
       focus: 'CHỈ CẦN nghe phân biệt và đọc chuẩn 4 đường giọng: 1 ngang cao (→), 2 đi lên (↗), 3 hạ thấp rồi nhấc (↘↗), 4 rơi nhanh dứt khoát (↘).',
       skip: 'KHÔNG CẦN nhớ mặt chữ hay cách viết 麻 (tê), 骂 (mắng) — chúng chỉ là bộ ví dụ luyện tai kinh điển để làm nổi bật 4 thanh!'
     },
     {
+      short: 'Phân biệt hơi bật b / p (mẹo tờ giấy trước miệng) và thanh nhẹ · Chưa cần thuộc chữ 趴',
       why: 'Người Việt hay đọc nhầm các cặp bật hơi của tiếng Trung (b/p, d/t, g/k), khiến người Trung nghe nhầm từ (ví dụ “bố” bàba nghe thành “sợ” pà). Buổi này dùng mẹo tờ giấy trước miệng để bạn làm chủ hơi bật và thanh nhẹ ngay từ đầu.',
       focus: 'Cảm nhận sự khác nhau giữa b (không bật hơi) và p (luồng hơi đẩy mạnh làm rung giấy), đồng thời đọc nhẹ âm thứ hai trong 爸爸 (bàba).',
       skip: 'Chữ 趴 (nằm sấp) chỉ để luyện hơi bật — bạn KHÔNG cần học thuộc mặt chữ này.'
     },
     {
+      short: 'Đọc đúng âm tròn môi ü (dùng rất nhiều trong 女, 去, 鱼, 学习) · Chưa cần thuộc hết bảng vần',
       why: 'Âm ü (tròn môi như u nhưng lưỡi ở vị trí i) là âm tiếng Việt không có, nhưng xuất hiện liên tục trong các từ siêu phổ biến như 女 (nữ), 去 (đi), 鱼 (cá), 学习 (học tập). Học đúng hôm nay sẽ tránh ngọng cả trăm từ về sau.',
       focus: 'Tập ghép phụ âm đầu + vần, giữ lưỡi ở chữ “i” rồi chu tròn môi để phát chuẩn nǚ, và hiểu dấu nháy trong nǚ’ér để tách 2 nhịp rõ ràng.',
       skip: 'Chưa cần nhớ hết toàn bộ bảng vần hôm nay — bạn có thể tra lại bất cứ lúc nào ở mục Phát âm.'
     },
     {
+      short: 'Nói câu giao tiếp thực tế đầu tiên: tự giới thiệu tên của bạn và hỏi lại “Còn bạn?”',
       why: 'Áp dụng ngay Pinyin và thanh điệu vừa học vào câu giao tiếp thực tế ĐẦU TIÊN ngoài đời: chào hỏi, tự giới thiệu tên của chính bạn và hỏi lại tên đối phương lịch sự.',
       focus: 'Thuộc miệng khung câu “我叫 + [Tên bạn]。你呢？” (Mình tên là… Còn bạn?) để dùng được ngay lập tức.',
       skip: 'Nếu quên tên mẫu “小明 (Tiểu Minh)” không sao — hãy thay thẳng bằng tên thật của bạn!'
     },
     {
+      short: 'Hiểu chữ Hán ghép từ mảnh quen (bộ 亻 chỉ người trong 你, 他) · Chưa cần nhớ 34 bộ thủ',
       why: 'Giải tỏa nỗi sợ “chữ Hán khó nhớ như vẽ tranh”. Bạn sẽ thấy chữ Hán ghép từ các mảnh lặp lại gọi là Bộ thủ (như bộ 亻 xuất hiện trong hàng chục chữ chỉ người: 你 bạn, 他 anh ấy, 们 các…).',
       focus: 'Hiểu khái niệm “nét” và nhận ra mảnh 亻 (người) bên trái để phân biệt nhanh 你 (bạn) với 他 (anh ấy).',
       skip: 'Chưa cần học thuộc 34 bộ thủ trong 1 ngày — các bộ thủ khác sẽ xuất hiện dần tự nhiên từ Tuần 2.'
     },
     {
+      short: 'Ghép toàn bộ Tuần 1 thành đoạn chào hỏi & làm quen 3 lượt trôi chảy',
       why: 'Chốt lại toàn bộ Tuần 1 bằng một cuộc đối thoại làm quen 3 lượt hoàn chỉnh — biến kiến thức phát âm rời rạc thành phản xạ giao tiếp thực sự trước khi bước sang HSK 1 ở Tuần 2.',
       focus: 'Tự nói trôi chảy cả 3 câu: Chào (你好) → Giới thiệu tên (我叫…) → Hỏi lại (你呢？) mà không cần nhìn chữ.',
       skip: 'Đừng lo nếu tốc độ còn chậm — nói đúng thanh điệu và tự tin là bạn đã vượt qua cửa ải khó nhất của tiếng Trung!'
@@ -5013,7 +5045,7 @@ function openBeginnerGuide() {
   S.readGuide = true; save();
   openSheet(`<span class="hskBadge">Phổ cập kiến thức · Đọc 3 phút trước khi học</span>
     <h2 style="margin-top:8px">Bắt đầu tiếng Trung từ con số 0: Học gì, để làm gì, học thế nào?</h2>
-    <p class="mut" style="margin-top:0">Nếu bạn nhìn vào chữ Hán hay các bài thanh điệu mà chưa hiểu học chúng để làm gì, hãy đọc nhanh 4 phần dưới đây — mọi mảnh ghép sẽ khớp lại ngay.</p>
+    <p class="mut" style="margin-top:0">Nếu bạn nhìn vào chữ Hán hay các bài thanh điệu mà chưa hiểu học chúng để làm gì, hãy đọc nhanh 3 phần dưới đây — mọi mảnh ghép sẽ khớp lại ngay.</p>
 
     <h3 style="margin:14px 0 6px">1. Tiếng Trung thực chất chỉ gồm 4 mảnh ghép</h3>
     <div class="bgGrid">${bg.pillars.map(p => `<div class="bgCard">
@@ -5054,12 +5086,20 @@ function openOnboarding() {
     <p class="mut" style="margin-top:0">3 bước nhỏ giúp âm thanh chạy mượt và cá nhân hóa bài học ngay từ buổi đầu tiên.</p>
     <div class="onbStep">
       <h3>Bước 1 · Kiểm tra loa tiếng Trung (1 chạm)</h3>
-      <p class="mut" style="margin:0 0 8px;font-size:14px">${VOICE ? `Đã nhận diện giọng <b>${esc(VOICE.name)}</b>. Bấm nghe thử bên dưới để chắc chắn loa hoạt động.` : 'Trình duyệt chưa có sẵn giọng Quan thoại (zh-CN). Bạn vẫn học được bằng Pinyin, hoặc bấm hướng dẫn cài giọng chỉ mất 1 phút.'}</p>
-      <div class="row"><button class="btn sm p" id="onbSay">🔊 Nghe thử “你好！”</button><button class="btn sm" id="onbVoiceGuide">Cách cài giọng zh-CN</button><span id="onbSayMsg" class="mut" style="font-size:13px"></span></div>
+      <p class="mut" style="margin:0 0 8px;font-size:14px">${VOICE ? `Đã nhận diện giọng <b>${esc(VOICE.name)}</b>. Bấm nghe thử bên dưới để chắc chắn loa hoạt động.` : 'Trình duyệt chưa có sẵn giọng Quan thoại (zh-CN). Bạn vẫn học được bằng Pinyin, hoặc xem nhanh cách bật giọng đọc bên dưới (chỉ mất 1 phút).'}</p>
+      <div class="row"><button class="btn sm p" id="onbSay">🔊 Nghe thử “你好！”</button><span id="onbSayMsg" class="mut" style="font-size:13px"></span></div>
+      <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--red);font-weight:600;font-size:14px">Cách cài giọng tiếng Trung (zh-CN) trên máy của bạn ▾</summary>
+        <ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5">
+          <li><b>Windows 10/11:</b> Settings → Time &amp; language → Speech / Language → Add a language → <b>Chinese (Simplified, China)</b> (tích Text-to-speech), rồi mở lại trình duyệt.</li>
+          <li><b>iPhone / iPad:</b> Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung → tải giọng <b>Tingting (Trung Quốc đại lục)</b>.</li>
+          <li><b>macOS / Android:</b> Vào Cài đặt giọng nói (Spoken Content / Text-to-speech) và tải gói <b>Chinese (China)</b>.</li>
+        </ul>
+      </details>
     </div>
     <div class="onbStep">
       <h3>Bước 2 · Cá nhân hóa luyện nói (không bắt buộc)</h3>
-      <div class="row"><input type="text" id="onbName" placeholder="Tên bạn (vd. Minh / 小明)" value="${esc(prof.name || '')}" style="flex:1;min-width:160px"><input type="text" id="onbJob" placeholder="Nghề (vd. 学生 / 老师)" value="${esc(prof.job || '')}" style="flex:1;min-width:160px"></div>
+      <p class="mut" style="margin:0 0 8px;font-size:13.5px">Nhập tên của bạn để cuối mỗi buổi học, app tự gợi ý câu tự giới thiệu thật của riêng bạn.</p>
+      <div class="row"><input type="text" id="onbName" placeholder="Tên bạn (vd. Minh / 小明 Xiǎomíng)" value="${esc(prof.name || '')}" style="flex:1;min-width:170px"><input type="text" id="onbJob" placeholder="Nghề (vd. 学生 học sinh / 老师 giáo viên)" value="${esc(prof.job || '')}" style="flex:1;min-width:170px"></div>
     </div>
     <div class="onbStep">
       <h3>Bước 3 · Bạn muốn bắt đầu từ đâu?</h3>
@@ -5072,8 +5112,7 @@ function openOnboarding() {
     S.profile = { name: ($('#onbName')?.value || '').trim(), job: ($('#onbJob')?.value || '').trim() };
     S.onboarded = true; save();
   };
-  $('#onbSay').onclick = () => { speak('你好！'); $('#onbSayMsg').textContent = VOICE ? 'Nếu nghe rõ tiếng “Ní hǎo!” là đã sẵn sàng.' : 'Chưa thấy giọng zh-CN, bấm “Cách cài giọng”.'; };
-  $('#onbVoiceGuide').onclick = () => { saveOnb(); openSettings('voice'); };
+  $('#onbSay').onclick = () => { speak('你好！'); $('#onbSayMsg').textContent = VOICE ? 'Nếu nghe rõ tiếng “Ní hǎo!” là đã sẵn sàng.' : 'Chưa thấy giọng zh-CN, mở mục “Cách cài giọng” ngay dưới đây.'; };
   $('#onbZero').onclick = () => { saveOnb(); closeSheet(); };
   $('#onbPlace').onclick = () => { saveOnb(); openPlacementTest(); };
 }
@@ -5220,8 +5259,105 @@ function examples(h, n = 3) {
 
 /* ---------- hộp thoại ---------- */
 const ov = $('#ov'), sheet = $('#sheet');
-function openSheet(html) { sheet.scrollTop=0;sheet.innerHTML = '<button class="x" aria-label="Đóng" id="xBtn">×</button>' + html; ov.classList.remove('hide'); $('#xBtn').onclick = closeSheet; }
-function closeSheet() { ov.classList.add('hide'); sheet.innerHTML = ''; }
+function openSheet(html) { sheet.innerHTML = '<button class="x" aria-label="Đóng" id="xBtn">×</button>' + html; ov.classList.remove('hide'); sheet.scrollTop = 0; requestAnimationFrame(() => { sheet.scrollTop = 0; }); $('#xBtn').onclick = closeSheet; }
+let AP_RUN = null;
+function apStop() { AP_RUN = null; if (hasTTS) speechSynthesis.cancel(); }
+function openAudioPlaylist() {
+  apStop();
+  const st = { src: 'learned', mode: 'shadow', loop: true, idx: 0, playing: false };
+  function getPool() {
+    if (st.src === 'learned') {
+      const learnedIds = Object.keys(S.srs || {});
+      const ws = learnedIds.map(id => byId[id]).filter(Boolean);
+      if (ws.length) return ws.map(w => ({ z: w.h, p: w.p, v: w.v, tag: 'Từ đã học · HSK ' + w.lv }));
+      // Nếu người mới chưa học từ nào, cho nghe 12 từ & câu chào hỏi nhập môn!
+      return ['你好', '谢谢', '不客气', '对不起', '没关系', '再见', '我', '你', '他', '老师', '学生', '中国']
+        .map(h => D.words.find(w => w.h === h)).filter(Boolean)
+        .map(w => ({ z: w.h, p: w.p, v: w.v, tag: '12 từ nhập môn đầu tiên' }));
+    }
+    if (st.src === 'hsk1') return D.words.filter(w => w.lv === 1).map(w => ({ z: w.h, p: w.p, v: w.v, tag: 'Từ vựng HSK 1' }));
+    if (st.src === 'hsk2') return D.words.filter(w => w.lv === 2).map(w => ({ z: w.h, p: w.p, v: w.v, tag: 'Từ vựng HSK 2' }));
+    return D.sentences.filter(s => lvOk(s.lv)).map(s => ({ z: s.z, p: s.p, v: s.v, tag: 'Câu giao tiếp · HSK ' + s.lv }));
+  }
+  function draw() {
+    const pool = getPool();
+    if (st.idx >= pool.length) st.idx = 0;
+    const it = pool[st.idx] || { z: '你好', p: 'nǐ hǎo', v: 'Chào bạn', tag: '' };
+    const learnedN = Object.keys(S.srs || {}).length;
+    openSheet(`<span class="hskBadge">🎧 Tắm ngôn ngữ · Nghe thụ động HSK 1–2</span>
+      <h2 style="margin-top:8px">Nghe ôn lại liên tục không cần chạm tay</h2>
+      <p class="mut" style="margin-top:0;font-size:14px">Bật lên khi đi bộ, làm việc nhà hoặc trước khi ngủ để tai quen dần với ngữ điệu và thanh điệu tiếng Trung.</p>
+      <div class="row" style="margin-bottom:8px">
+        <select id="apSrc" aria-label="Nguồn nghe" style="flex:1;min-width:190px">
+          <option value="learned" ${st.src === 'learned' ? 'selected' : ''}>${learnedN ? `Từ đã học của tôi (${learnedN} từ)` : '12 từ chào hỏi nhập môn (chưa có từ đã học)'}</option>
+          <option value="hsk1" ${st.src === 'hsk1' ? 'selected' : ''}>Toàn bộ từ vựng HSK 1 (155 từ)</option>
+          <option value="hsk2" ${st.src === 'hsk2' ? 'selected' : ''}>Toàn bộ từ vựng HSK 2 (152 từ)</option>
+          <option value="sent" ${st.src === 'sent' ? 'selected' : ''}>Câu giao tiếp thực tế HSK 1–2</option>
+        </select>
+        <select id="apMode" aria-label="Nhịp phát" style="flex:1;min-width:180px">
+          <option value="shadow" ${st.mode === 'shadow' ? 'selected' : ''}>Chậm → Thường → Nghỉ nhại theo</option>
+          <option value="fast" ${st.mode === 'fast' ? 'selected' : ''}>Đọc liền 1 lần tốc độ thường</option>
+        </select>
+      </div>
+      <div class="apBox">
+        <div class="mut" style="font-size:13px">${esc(it.tag)} · Mục ${st.idx + 1}/${pool.length}</div>
+        <div class="zh" id="apZh">${esc(it.z)}</div>
+        <div class="apPy" id="apPy">${py(it.p)}</div>
+        <div class="apVi" id="apVi">${esc(it.v)}</div>
+        <div class="mut" id="apState" style="font-size:13px;margin-top:8px">${st.playing ? '🔊 Đang phát tự động…' : 'Bấm ▶ Bắt đầu phát để nghe liên tục'}</div>
+      </div>
+      <div class="row" style="justify-content:center;margin:10px 0">
+        <button class="btn sm" id="apPrev">⏮ Trước</button>
+        <button class="btn p" id="apPlay" style="min-width:160px">${st.playing ? '⏸ Tạm dừng' : '▶ Bắt đầu phát'}</button>
+        <button class="btn sm" id="apNext">Tiếp ⏭</button>
+      </div>
+      <div class="row" style="justify-content:center;font-size:14px">
+        <label class="row mut" style="gap:6px;cursor:pointer"><input type="checkbox" id="apLoop" ${st.loop ? 'checked' : ''} style="width:17px;height:17px;accent-color:var(--red)"> Tự lặp lại từ đầu khi hết danh sách</label>
+      </div>`);
+    $('#apSrc').onchange = e => { apStop(); st.playing = false; st.src = e.target.value; st.idx = 0; draw(); };
+    $('#apMode').onchange = e => { st.mode = e.target.value; };
+    $('#apLoop').onchange = e => { st.loop = e.target.checked; };
+    $('#apPrev').onclick = () => { const was = st.playing; apStop(); st.idx = (st.idx - 1 + pool.length) % pool.length; draw(); if (was) startLoop(); };
+    $('#apNext').onclick = () => { const was = st.playing; apStop(); st.idx = (st.idx + 1) % pool.length; draw(); if (was) startLoop(); };
+    $('#apPlay').onclick = () => { if (st.playing) { apStop(); st.playing = false; draw(); } else startLoop(); };
+  }
+  async function startLoop() {
+    apStop();
+    const tok = AP_RUN = {};
+    st.playing = true;
+    while (AP_RUN === tok && !ov.classList.contains('hide')) {
+      const pool = getPool();
+      if (!pool.length) break;
+      if (st.idx >= pool.length) {
+        if (st.loop) st.idx = 0;
+        else { st.playing = false; draw(); break; }
+      }
+      const it = pool[st.idx];
+      draw();
+      if (st.mode === 'shadow') {
+        const sEl = $('#apState'); if (sEl) sEl.textContent = '🐢 Đọc chậm lần 1…';
+        await speak(it.z, 0.58);
+        if (AP_RUN !== tok) return;
+        await new Promise(r => setTimeout(r, 450));
+        if (AP_RUN !== tok) return;
+        const sEl2 = $('#apState'); if (sEl2) sEl2.textContent = '🔊 Đọc tốc độ tự nhiên…';
+        await speak(it.z, 0.92);
+        if (AP_RUN !== tok) return;
+        const sEl3 = $('#apState'); if (sEl3) sEl3.textContent = '🗣 Nhịp nghỉ 1,5 giây — bạn nhại theo thành tiếng!';
+        await new Promise(r => setTimeout(r, 1500));
+      } else {
+        await speak(it.z, S.rate);
+        if (AP_RUN !== tok) return;
+        await new Promise(r => setTimeout(r, 900));
+      }
+      if (AP_RUN !== tok) return;
+      st.idx++;
+    }
+  }
+  draw();
+}
+
+function closeSheet() { apStop(); ov.classList.add('hide'); sheet.innerHTML = ''; }
 ov.addEventListener('click', e => { if (e.target === ov) return closeSheet(); const b = e.target.closest('[data-w]'); if (b && sheet.contains(b)) { const w = byId[b.dataset.w]; if(VOICE)speak(w.h); wordSheet(w); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.classList.contains('hide')) closeSheet(); });
 function wordSheet(w) {
@@ -5245,7 +5381,7 @@ function wordSheet(w) {
     ${Guide.wordGuide(w,guideApi)}
     ${Guide.wordPath(w,PLAN56)}
     ${partsHTML(w, true)}
-    ${ex.length ? '<h3 style="margin-top:18px">Ví dụ</h3>' + ex.map(e => `<div class="row" style="padding:8px 0;border-top:1px solid var(--line);flex-wrap:nowrap;align-items:flex-start">${sayBtn(e[0])}<div><div class="zh" style="font-size:20px">${esc(e[0])}</div><div style="color:var(--red);font-size:14px">${py(e[1])}</div><div class="mut" style="font-size:14px">${esc(e[2])}</div>${Guide.phraseTools(e[0],e[1])}</div></div></div>`).join('') : ''}`);
+    ${ex.length ? '<h3 style="margin-top:18px">Ví dụ</h3>' + ex.map(e => `<div class="row" style="padding:8px 0;border-top:1px solid var(--line);flex-wrap:nowrap;align-items:flex-start">${sayBtn(e[0])}<div><div class="zh" style="font-size:20px">${esc(e[0])}</div><div style="color:var(--red);font-size:14px">${py(e[1])}</div><div class="mut" style="font-size:14px">${esc(e[2])}</div>${Guide.phraseTools(e[0],e[1])}</div></div>`).join('') : ''}`);
   let wr; const draw = ch => whenStrokes(() => { if (!$('#dwW')) return; wr = makeWriter($('#dwW'), ch, { showCharacter: false }); wr ? wr.animateCharacter() : 0; });
   requestAnimationFrame(() => draw([...w.h].find(ch => /\p{Script=Han}/u.test(ch))));
   $$('[data-ch]', sheet).forEach(b => b.onclick = () => draw(b.dataset.ch));
@@ -5467,17 +5603,36 @@ $('#vMode').addEventListener('click', e => { const b = e.target.closest('[data-v
 $('#vGrid').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) { const w = byId[b.dataset.w]; if(VOICE)speak(w.h); wordSheet(w); } });
 
 /* =================== THẺ NHỚ =================== */
-const FC = { q: [], i: 0, flip: false, seen: 0, again: 0, started: false };
+const FC = { q: [], i: 0, flip: false, seen: 0, again: 0, started: false, tryDemo: false };
 function fcBuild() {
   const due = dueList().map(w => ({ id: w.id, n: false }));
-  const fresh = FC.custom ? FC.custom.filter(id => !S.srs[id]).map(id => ({ id, n: true })) : W().filter(w => !S.srs[w.id]).slice(0, newLeft()).map(w => ({ id: w.id, n: true }));
+  const starterOrder = ['你', '好', '我', '他', '人', '一', '二', '三', '谢谢', '再见', '爸爸', '妈妈', '老师', '学生', '中国'];
+  const rank = w => { const k = starterOrder.indexOf(w.h); return k >= 0 ? k : 1000; };
+  const freshPool = W().filter(w => !S.srs[w.id]).sort((a, b) => rank(a) - rank(b));
+  const fresh = FC.custom ? FC.custom.filter(id => !S.srs[id]).map(id => ({ id, n: true })) : freshPool.slice(0, newLeft()).map(w => ({ id: w.id, n: true }));
   FC.custom = null;
   FC.q = FC.first ? fresh.concat(shuffle(due)) : shuffle(due).concat(fresh); FC.first = false; FC.i = 0; FC.flip = false; FC.seen = 0; FC.again = 0; FC.started = true;
 }
 function renderFC() {
   $('#fcMode').value = S.fcMode; $('#fcNew').value = String(S.newPerDay);
-  if (!FC.started) fcBuild();
   const box = $('#fc');
+  if (!Object.keys(S.srs || {}).length && !FC.started && !FC.custom && !FC.tryDemo) {
+    box.innerHTML = `<div class="card" style="cursor:default"><div style="max-width:46ch">
+      <div class="zh" style="font-size:60px;color:var(--red)">你好</div>
+      <h3 style="margin:6px 0">Thẻ nhớ SRS đang chờ từ mới từ buổi học của bạn</h3>
+      <p class="mut" style="font-size:14.5px">Mỗi khi bạn hoàn thành 1 buổi trong <b>Học theo tuần</b>, từ mới sẽ tự động nạp vào đây để máy nhắc ôn đúng lúc sắp quên — bạn không cần học thuộc vẹt.</p>
+      <div class="row" style="justify-content:center;margin-top:14px">
+        <a class="btn p" href="#lo-trinh">Vào Học theo tuần (Tuần 1 · Buổi 1) →</a>
+        <button class="btn" id="fcTry5">Học thử 5 từ dễ đầu tiên (你, 好, 我, 谢谢, 老师)</button>
+      </div>
+    </div></div>`;
+    $('#fcTry5').onclick = () => {
+      const picks = ['你', '好', '我', '谢谢', '老师'].map(h => D.words.find(w => w.h === h)?.id).filter(Boolean);
+      FC.tryDemo = true; FC.custom = picks; FC.first = true; FC.started = false; renderFC();
+    };
+    return;
+  }
+  if (!FC.started) fcBuild();
   if (!FC.q.length || FC.i >= FC.q.length) {
     const left = W().filter(w => !S.srs[w.id]).length;
     box.innerHTML = `<div class="card" style="cursor:default"><div><div class="zh" style="font-size:72px;color:var(--red)">好</div><h3>${FC.seen ? 'Xong buổi ôn hôm nay!' : 'Hiện không có thẻ đến hạn'}</h3><p class="mut">${FC.seen ? `Bạn đã ôn ${FC.seen} lượt, ${FC.again} lượt cần nhớ lại.` : ''} ${left ? 'Còn ' + left + ' từ chưa học ở cấp độ này.' : 'Bạn đã học hết từ của cấp độ này.'}</p>${left ? '<button class="btn p" id="fcMore">Học thêm 5 từ mới</button>' : ''}</div></div>`;
@@ -5512,14 +5667,29 @@ $('#fcMode').onchange = e => { S.fcMode = e.target.value; save(); FC.flip = fals
 $('#fcNew').onchange = e => { S.newPerDay = +e.target.value; save(); FC.started = false; renderFC(); };
 
 /* =================== LUYỆN VIẾT =================== */
-const WR = { word: null, ci: 0, writer: null, outline: true };
+const WR = { word: null, ci: 0, writer: null, outline: true, sort: 'strokes' };
+function wrStrokeScore(w) {
+  const cs = [...w.h].filter(isHan);
+  if (!cs.length) return 99;
+  const counts = cs.map(c => STROKES && STROKES[c] ? STROKES[c].strokes.length : 20);
+  return Math.min(...counts) * 100 + counts.reduce((a, b) => a + b, 0);
+}
+function wrListSorted() {
+  const ws = W().slice();
+  if (WR.sort === 'strokes') ws.sort((a, b) => wrStrokeScore(a) - wrStrokeScore(b));
+  else if (WR.sort === 'learned') ws.sort((a, b) => (S.srs[b.id] ? 1 : 0) - (S.srs[a.id] ? 1 : 0) || wrStrokeScore(a) - wrStrokeScore(b));
+  return ws;
+}
 function renderWrite() {
-  const ws = W(); if (!WR.word || !byId[WR.word] || !lvOk(byId[WR.word].lv)) { WR.word = ws[0].id; WR.ci = 0; }
+  const ws = wrListSorted();
+  if ($('#wSort')) $('#wSort').value = WR.sort;
+  if (!WR.word || !byId[WR.word] || !lvOk(byId[WR.word].lv)) { WR.word = ws[0].id; WR.ci = 0; }
   const w = byId[WR.word], chars = [...w.h].filter(c => /\p{Script=Han}/u.test(c)); if (WR.ci >= chars.length) WR.ci = 0;
-  $('#wList').innerHTML = ws.map(x => `<button class="zh ${[...x.h].every(c => !/\p{Script=Han}/u.test(c) || S.wr[c]) ? 'done' : ''}" data-wid="${esc(x.id)}" aria-pressed="${x.id === w.id}" title="${esc(x.p + ' – ' + x.v)}">${esc(x.h)}</button>`).join('');
+  $('#wList').innerHTML = ws.map(x => `<button class="zh ${[...x.h].every(c => !/\p{Script=Han}/u.test(c) || S.wr[c]) ? 'done' : ''}" data-wid="${esc(x.id)}" aria-pressed="${x.id === w.id}" title="${esc(x.p + ' – ' + x.v)}"><span>${esc(x.h)}</span><small>${esc(x.p)}</small></button>`).join('');
   $('#wTabs').innerHTML = chars.map((c, i) => `<button class="zh" data-ci="${i}" aria-pressed="${i === WR.ci}">${esc(c)}</button>`).join('') + `<div style="align-self:center;margin-left:6px"><b style="color:var(--red)">${py(w.p)}</b> ${sayBtn(w.h)}<div class="mut" style="font-size:14px">${esc(w.v)}</div></div>`;
   wDraw(chars[WR.ci]);
 }
+if ($('#wSort')) $('#wSort').onchange = e => { WR.sort = e.target.value; WR.word = null; renderWrite(); };
 function wDraw(ch) { WR.stepTok=null;
   WR.ch = ch; $('#wW').innerHTML = `<span class="mut" style="font-size:14px;padding:10px;text-align:center">${esc(strokeState)}</span>`;
   whenStrokes(() => requestAnimationFrame(() => {
@@ -6028,7 +6198,7 @@ function renderRoleplayGrade() {
     <div class="panel">
       <div class="row" style="justify-content:space-between;margin-bottom:10px">
         <div class="row">
-          <select id="rpDlgSel" aria-label="Chọn bài hội thoại" style="min-height:42px;max-width:100%">${list.map(({ d: item, i }) => `<option value="${i}" ${i === RP.i ? 'selected' : ''}>${i + 1}. ${esc(item.t)} (HSK ${item.lv})</option>`).join('')}</select>
+          <select id="rpDlgSel" aria-label="Chọn bài hội thoại" style="min-height:42px;max-width:100%">${list.map(({ d: item, i }, idx) => `<option value="${i}" ${i === RP.i ? 'selected' : ''}>${idx + 1}. ${esc(item.t)} (HSK ${item.lv})</option>`).join('')}</select>
           <select id="rpRoleSel" aria-label="Chọn vai của bạn" style="min-height:42px">${roles.map(r => `<option value="${esc(r)}" ${r === RP.role ? 'selected' : ''}>Tôi đóng vai ${esc(r)}</option>`).join('')}</select>
         </div>
         <div class="row">
@@ -6062,7 +6232,7 @@ function renderRoleplayGrade() {
         </div>
         ${mine ? `<div class="row">
           ${hasSR ? `<button class="btn sm p" data-rpc1="${k}" ${isRec || isGr ? 'disabled' : ''}>🎙 Chấm từng chữ (Cấp 1 · Miễn phí)</button>` : ''}
-          ${isRec ? `<button class="btn sm p" data-rpstop="${k}">■ Dừng &amp; Chấm AI ngay</button><button class="btn sm" data-rpcancel="${k}">Hủy</button>` : `<button class="btn sm ${hasSR ? '' : 'p'}" data-rpai="${k}" ${RP.recording >= 0 || isGr ? 'disabled' : ''}>🎓 ${isGr ? 'AI đang nghe &amp; chấm…' : 'Thu âm &amp; AI chấm (Cấp 2)'}</button>`}
+          ${isRec ? `<button class="btn sm p" data-rpstop="${k}">■ Dừng &amp; Chấm AI ngay</button><button class="btn sm" data-rpcancel="${k}">Hủy</button>` : `<button class="btn sm ${hasSR ? '' : 'p'}" data-rpai="${k}" ${RP.recording >= 0 || isGr ? 'disabled' : ''} style="${!S.geminiKey && hasSR ? 'opacity:.82' : ''}">🎓 ${isGr ? 'AI đang nghe &amp; chấm…' : S.geminiKey ? 'Thu âm &amp; AI chấm (Cấp 2)' : 'AI chấm (cần cài Key miễn phí)'}</button>`}
           ${micButton(l[1], l[2], 'Đo thanh điệu')}
           ${r && nextMyIdx >= 0 ? `<button class="btn sm" data-rpnext="${k}">▶ Nghe tiếp &amp; sang lượt sau →</button>` : ''}
         </div>` : ''}
@@ -6215,7 +6385,7 @@ function renderDlg() {
   if (DL.mode === 'flash') return renderFlash();
   if (DL.mode === 'grade') return renderRoleplayGrade();
   const list = D.dialogues.map((d, i) => ({ d, i })).filter(x => lvOk(x.d.lv)); if (!list.some(x => x.i === DL.i)) DL.i = list[0].i;
-  dStop();$('#dList').innerHTML = list.map(({ d, i }) => `<button data-di="${i}" aria-pressed="${i === DL.i}"><b>${i + 1}. ${esc(d.t)}</b><br><small>HSK ${d.lv} · ${d.l.length} câu</small></button>`).join('');
+  dStop();$('#dList').innerHTML = list.map(({ d, i }, idx) => `<button data-di="${i}" aria-pressed="${i === DL.i}"><b>${idx + 1}. ${esc(d.t)}</b><br><small>HSK ${d.lv} · ${d.l.length} câu</small></button>`).join('');
   const d = D.dialogues[DL.i], roles = [...new Set(d.l.map(l => l[0]))];
   $('#dBody').innerHTML = `<div class="spread" style="margin-bottom:12px"><h3>${esc(d.t)}</h3>${DL.i>=8?'<button class="textLink" id="dLesson">Mở bài học →</button>':''}</div><div class="row" style="margin-bottom:12px"><button class="btn p" id="dAll">Nghe cả bài</button><button class="btn" id="dSh">Luyện nhại</button><button class="btn hide" id="dStop">Dừng</button>
     <label class="row" style="gap:6px;font-size:15px;cursor:pointer"><input type="checkbox" id="dPy" ${DL.py ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--red)">Pinyin</label><label class="row" style="gap:6px;font-size:15px;cursor:pointer"><input type="checkbox" id="dVi" ${DL.vi ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--red)">Nghĩa</label>
@@ -6330,20 +6500,20 @@ function ttMake(lv) {
 function renderTT() {
   const el = $('#tt'), t = TT.t;
   if (!t) {
-    el.innerHTML = `<h2>Thi thử HSK 1–2 <span class="hskBadge">Chuẩn HSK 2.0</span></h2><p class="mut" style="max-width:74ch;margin-top:0">Chọn chế độ <b>Chuẩn HSK (100% tiếng Trung + tranh minh họa SVG + hội thoại Nam–Nữ)</b> để sát kỳ thi thật, hoặc chế độ <b>Tự luyện kèm tiếng Việt</b> để kiểm tra hiểu nghĩa. Mỗi câu nghe phát tối đa 2 lần; đạt từ 120/200.</p>
+    el.innerHTML = `<h2>Thi thử HSK 1–2 <span class="hskBadge">Chuẩn HSK 2.0</span></h2><p class="mut" style="max-width:74ch;margin-top:0">Chọn chế độ <b>Chuẩn HSK (100% tiếng Trung + tranh minh họa trực quan + hội thoại Nam–Nữ)</b> để sát kỳ thi thật, hoặc chế độ <b>Tự luyện kèm tiếng Việt</b> để kiểm tra hiểu nghĩa. Mỗi câu nghe phát tối đa 2 lần; đạt từ 120/200.</p>
     <div class="panel" style="max-width:720px;margin-bottom:16px">
       <div class="row" style="justify-content:space-between">
         <div class="seg" id="ttFormat"><button data-tf="1" aria-pressed="${S.ttStd ? 'true' : 'false'}">Chuẩn HSK (100% tiếng Trung)</button><button data-tf="0" aria-pressed="${!S.ttStd ? 'true' : 'false'}">Tự luyện kèm tiếng Việt</button></div>
         <label class="row mut" style="font-size:14px;cursor:pointer"><input type="checkbox" id="ttPyChk" ${S.ttPy ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--red)"> Hiện Pinyin (chuẩn HSK 1–2)</label>
       </div>
-      <div class="row" style="margin-top:10px;justify-content:space-between;font-size:13.5px"><label class="row mut" style="cursor:pointer"><input type="checkbox" id="ttStrictChk" ${S.ttStrict ? 'checked' : ''} style="width:17px;height:17px;accent-color:var(--red)"> Chế độ phòng thi nghiêm ngặt (tách riêng đồng hồ Nghe → Đọc)</label><button class="textLink" id="ttVoiceChk">Kiểm tra giọng đọc →</button></div>
+      <div class="row" style="margin-top:10px;justify-content:space-between;font-size:13.5px"><label class="row mut" style="cursor:pointer"><input type="checkbox" id="ttStrictChk" ${S.ttStrict ? 'checked' : ''} style="width:17px;height:17px;accent-color:var(--red)"> Chế độ phòng thi nghiêm ngặt (tách riêng đồng hồ Nghe → Đọc)</label>${VOICE ? '<button class="textLink" id="ttVoiceChk">Thử loa trước khi thi →</button>' : ''}</div>
     </div>
-    <div class="modes" style="max-width:720px"><button class="mode" data-tl="1"><b>Đề HSK 1</b><span>40 câu · 35 phút · 20 nghe + 20 đọc (0% lặp tranh)</span></button><button class="mode" data-tl="2"><b>Đề HSK 2</b><span>60 câu · 50 phút · 30 nghe + 30 đọc (0% lặp tranh)</span></button></div>
+    <div class="modes" style="max-width:720px"><button class="mode" data-tl="1"><b>Đề HSK 1</b><span>40 câu · 35 phút · 20 nghe + 20 đọc sát đề thật</span></button><button class="mode" data-tl="2"><b>Đề HSK 2</b><span>60 câu · 50 phút · 30 nghe + 30 đọc sát đề thật</span></button></div>
     <h3 style="margin-top:28px">Lịch sử làm bài</h3>${S.tests.length ? `<div style="overflow-x:auto;max-width:720px"><table class="hist"><thead><tr><th>Ngày</th><th>Đề</th><th style="text-align:right">Nghe</th><th style="text-align:right">Đọc</th><th style="text-align:right">Tổng</th><th>Kết quả</th></tr></thead><tbody>${S.tests.slice().reverse().map(x => `<tr><td>${esc(x.d)}</td><td>HSK ${x.lv}${x.std ? ' · chuẩn' : ''}</td><td class="r">${x.ng ?? ''}</td><td class="r">${x.dc ?? ''}</td><td class="r"><b>${x.sc}</b></td><td style="color:${x.sc >= 120 ? 'var(--ok)' : 'var(--bad)'}">${x.sc >= 120 ? 'Đạt' : 'Chưa đạt'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="mut">Chưa có bài thi nào.</p>'}`;
     $('#ttFormat').onclick = e => { const b = e.target.closest('[data-tf]'); if (b) { S.ttStd = b.dataset.tf === '1'; save(); renderTT(); } };
     $('#ttPyChk').onchange = e => { S.ttPy = e.target.checked; save(); };
     $('#ttStrictChk').onchange = e => { S.ttStrict = e.target.checked; save(); };
-    $('#ttVoiceChk').onclick = () => openSettings('voice');
+    if ($('#ttVoiceChk')) $('#ttVoiceChk').onclick = () => openSettings('voice');
     return;
   }
   const q = t.qs[t.cur], left = Math.max(0, t.end - Date.now()), half = t.qs.length / 2;
@@ -6742,7 +6912,7 @@ function micButton(z,p,label='Luyện phát âm'){
 window.HSKMic=micButton;
 function micCoach(){
  const lab=toneLab(),dlg=document.createElement('dialog'),style=document.createElement('style');
- style.textContent=".micBtn{display:inline-flex;gap:6px;align-items:center;justify-content:center;vertical-align:middle;background:var(--soft);border:1px solid color-mix(in srgb,var(--red) 25%,var(--line));border-radius:10px;font:600 14px/1.4 system-ui,sans-serif;color:var(--red2);padding:9px 12px;cursor:pointer;margin:5px 0}\n.micBtn:hover{border-color:var(--red)}\n.micBtn svg{width:18px;height:18px;flex-shrink:0}\n#pronLab{color:var(--ink);background:var(--bg);border:1px solid var(--line);box-shadow:0 24px 90px #0003;width:min(760px,96vw);max-height:92vh;max-height:92dvh;border-radius:20px;padding:0;font:16px/1.55 system-ui,sans-serif;overscroll-behavior:contain;--voice:var(--t3);--pad:clamp(14px,3vw,25px)}\n#pronLab::backdrop{background:#100d0fb5}\n#pronLab .mHead{position:sticky;z-index:2;top:0;border-bottom:1px solid var(--line);background:var(--bg);padding:12px var(--pad);font-size:18px}\n#pronLab :is(.mRow,.mHead){display:flex;align-items:center;gap:9px;flex-wrap:wrap}\n#pronLab .mHead{justify-content:space-between}\n#pronLab .mContent{padding:16px var(--pad) 24px}\n#pronLab button{cursor:pointer}\n#pronLab .mX{border:0;border-radius:50%;background:var(--soft);width:36px;height:36px;color:var(--red2);font-size:22px}\n#pronLab button:disabled{opacity:.55;cursor:default}\n#pronLab :focus-visible{outline:3px solid var(--voice);outline-offset:3px}\n#pronLab p{margin:7px 0 12px}\n#pronLab .mTarget{text-align:center;padding:13px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(130deg,var(--soft),var(--card));margin:0 0 12px}\n#pronLab .mTarget .zh{font-size:clamp(28px,5vw,43px);line-height:1.3;overflow-wrap:anywhere}\n#pronLab .mTarget strong{color:var(--red2);font-size:20px}\n#pronLab .mTarget .mRow{justify-content:center;margin-top:10px}\n#pronLab .mTags{display:flex;align-items:stretch;gap:6px;overflow:auto;padding:4px 1px 10px}\n#pronLab .mTags button{font-size:14px;min-width:max-content;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 12px}\n#pronLab .mTags button[aria-pressed=true]{background:var(--soft);color:var(--red2);border-color:var(--red)}\n#pronLab .mSub{font-size:14px;color:var(--mut)}\n#pronLab .mBox{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin:12px 0}\n#pronLab .mNotice{border-left:3px solid var(--red);padding:6px 12px;margin:12px 0;background:var(--soft)}\n#pronLab .mBadge{font-size:13px;font-weight:700;border-radius:9px;color:var(--red2);background:var(--soft);padding:4px 9px}\n#pronLab .mBadge.good{color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}\n#pronLab [hidden]{display:none!important}\n#pronLab .mFile{position:relative;display:inline-flex;align-items:center;cursor:pointer;overflow:hidden}\n#pronLab .mFile input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}\n#pronLab .mFile:focus-within{outline:2px solid var(--voice)}\n#pronLab summary{cursor:pointer;color:var(--red2);font-weight:600}\n#pronLab details{margin:10px 0}\n#pronLab .mStrip{display:block;height:9px;border-radius:10px;background:var(--line);overflow:hidden;margin:12px 0}\n#pronLab .mStrip i{display:block;width:0;height:100%;background:var(--ok)}\n#pronLab audio{max-width:100%;width:100%;height:38px;margin-top:6px}\n#pronLab .mLine{display:block;width:100%;margin:6px 0}\n#pronLab .mTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}\n#pronLab .mSearch{border:1px solid var(--line);color:var(--ink);background:var(--card);padding:10px;border-radius:10px;width:100%;margin:10px 0}\n#pronLab #mFeed{scroll-margin-top:76px}\n#pronLab .mResult{scroll-margin-top:76px}\n@media(max-width:520px){#pronLab{width:98vw;max-height:97dvh;border-radius:16px}#pronLab .mHead{font-size:16px}#pronLab .mBox{padding:11px}#pronLab .mTools button{flex:1}#pronLab .mContent{padding-top:10px}}";document.head.append(style);
+ style.textContent=".micBtn{display:inline-flex;gap:6px;align-items:center;justify-content:center;vertical-align:middle;background:var(--soft);border:1px solid color-mix(in srgb,var(--red) 25%,var(--line));border-radius:10px;font:600 14px/1.4 system-ui,sans-serif;color:var(--red2);padding:9px 12px;cursor:pointer;margin:5px 0}\n.micBtn:hover{border-color:var(--red)}\n.micBtn svg{width:18px;height:18px;flex-shrink:0}\n#pronLab{color:var(--ink);background:var(--bg);border:1px solid var(--line);box-shadow:0 24px 90px #0003;width:min(760px,96vw);max-height:92vh;max-height:92dvh;border-radius:20px;padding:0;font:16px/1.55 system-ui,sans-serif;overscroll-behavior:contain;scroll-padding-top:64px;--voice:var(--t3);--pad:clamp(14px,3vw,25px)}\n#pronLab::backdrop{background:#100d0fb5}\n#pronLab .mHead{position:sticky;z-index:2;top:0;border-bottom:1px solid var(--line);background:var(--bg);padding:9px var(--pad);font-size:17px}\n#pronLab :is(.mRow,.mHead){display:flex;align-items:center;gap:9px;flex-wrap:wrap}\n#pronLab .mHead{justify-content:space-between}\n#pronLab .mContent{padding:16px var(--pad) 24px}\n#pronLab button{cursor:pointer}\n#pronLab .mX{border:0;border-radius:50%;background:var(--soft);width:36px;height:36px;color:var(--red2);font-size:22px}\n#pronLab button:disabled{opacity:.55;cursor:default}\n#pronLab :focus-visible{outline:3px solid var(--voice);outline-offset:3px}\n#pronLab p{margin:7px 0 12px}\n#pronLab .mTarget{text-align:center;padding:13px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(130deg,var(--soft),var(--card));margin:0 0 12px}\n#pronLab .mTarget .zh{font-size:clamp(28px,5vw,43px);line-height:1.3;overflow-wrap:anywhere}\n#pronLab .mTarget strong{color:var(--red2);font-size:20px}\n#pronLab .mTarget .mRow{justify-content:center;margin-top:10px}\n#pronLab .mTags{display:flex;align-items:stretch;gap:6px;overflow:auto;padding:4px 1px 10px}\n#pronLab .mTags button{font-size:14px;min-width:max-content;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 12px}\n#pronLab .mTags button[aria-pressed=true]{background:var(--soft);color:var(--red2);border-color:var(--red)}\n#pronLab .mSub{font-size:14px;color:var(--mut)}\n#pronLab .mBox{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin:12px 0}\n#pronLab .mNotice{border-left:3px solid var(--red);padding:6px 12px;margin:12px 0;background:var(--soft)}\n#pronLab .mBadge{font-size:13px;font-weight:700;border-radius:9px;color:var(--red2);background:var(--soft);padding:4px 9px}\n#pronLab .mBadge.good{color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}\n#pronLab [hidden]{display:none!important}\n#pronLab .mFile{position:relative;display:inline-flex;align-items:center;cursor:pointer;overflow:hidden}\n#pronLab .mFile input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}\n#pronLab .mFile:focus-within{outline:2px solid var(--voice)}\n#pronLab summary{cursor:pointer;color:var(--red2);font-weight:600}\n#pronLab details{margin:10px 0}\n#pronLab .mStrip{display:block;height:9px;border-radius:10px;background:var(--line);overflow:hidden;margin:12px 0}\n#pronLab .mStrip i{display:block;width:0;height:100%;background:var(--ok)}\n#pronLab audio{max-width:100%;width:100%;height:38px;margin-top:6px}\n#pronLab .mLine{display:block;width:100%;margin:6px 0}\n#pronLab .mTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}\n#pronLab .mSearch{border:1px solid var(--line);color:var(--ink);background:var(--card);padding:10px;border-radius:10px;width:100%;margin:10px 0}\n#pronLab #mFeed{scroll-margin-top:76px}\n#pronLab .mResult{scroll-margin-top:76px}\n@media(max-width:520px){#pronLab{width:98vw;max-height:97dvh;border-radius:16px}#pronLab .mHead{font-size:16px}#pronLab .mBox{padding:11px}#pronLab .mTools button{flex:1}#pronLab .mContent{padding-top:10px}}";document.head.append(style);
  dlg.id='pronLab';dlg.setAttribute('aria-labelledby','mTitle');
  dlg.innerHTML=`<div class="mHead"><b id="mTitle">Luyện phát âm</b><button class="mX" aria-label="Đóng luyện phát âm" data-m="close" autofocus>×</button></div><div class="mContent"></div>`;
  document.body.append(dlg);
@@ -6789,15 +6959,17 @@ function micCoach(){
    ${all.length>1?sub('Chọn một tiếng để luyện riêng. '+(all.length>14?'Câu dài được chia nhỏ để dễ luyện.':''))+`<div class="mTags">${(all.length<=14?[[null,-1]]:[]).concat(all.map((x,k)=>[x,k])).map(([x,k])=>`<button data-m="focus:${k}" aria-pressed="${k===idx}">${x?x.ch+'<br>'+x.text:'Đọc cả cụm'}</button>`).join('')}</div>`:''}
    <div>${explain}</div>${note?sub(note):''}
    ${one?`<details><summary>Môi và lưỡi đặt thế nào?</summary>${mouth(a)}</details>`:''}
-   <div class="mBox"><b>Thu âm, đo thanh điệu &amp; chấm phát âm (Cấp 1 + Cấp 2)</b>
-   <p>${one?'Bấm thu, chờ hiện “Đang thu”, đọc một tiếng rồi dừng. Hoặc bấm “Chấm từng chữ (Cấp 1)” để kiểm tra đúng từ, đúng âm.':set.length>2?'<b>Mẹo sư phạm:</b> Bấm <b>Chấm từng chữ (Cấp 1 · Miễn phí)</b> để máy soi từng chữ Hán bạn đọc sai; hoặc bấm <b>Bắt đầu thu</b> rồi nhờ <b>🎓 AI Giảng viên (Cấp 2)</b> nghe trực tiếp để sửa bật hơi, cong lưỡi và thanh điệu!':'Bấm <b>Bắt đầu thu</b> (đọc chậm hai tiếng cách nhau ~0,25s để đo đường thanh điệu, sau đó có thể bấm AI Giảng viên nghe trực tiếp) hoặc bấm <b>Chấm từng chữ (Cấp 1)</b> để kiểm tra độ chính xác ngay lập tức.'}</p>
-   <div class="mTools" id="mStart">${button('record','● Bắt đầu thu','btn p')}${(window.SpeechRecognition||window.webkitSpeechRecognition)?button('asr','🎙 Chấm từng chữ (Cấp 1 · Miễn phí)'):''}<label class="btn sm mFile">Chọn tệp âm thanh<input type="file" aria-label="Chọn tệp âm thanh để phân tích" accept="audio/*,.wav,.mp3,.m4a,.webm"></label></div>
+   <div class="mBox"><b>Chọn cách kiểm tra phát âm của bạn</b>
+   <div class="mChoiceGrid" id="mStart">
+     ${(window.SpeechRecognition||window.webkitSpeechRecognition)?`<div class="mChoiceCard hi"><div><b>Cách 1 · Chấm nhanh từng chữ</b><small style="display:block;margin-top:3px">Miễn phí · Không cần Key. Đọc liền cả câu để máy tô màu đúng/sai từng chữ &amp; chỉ lỗi bật hơi/thanh điệu.</small></div>${button('asr','🎙 Chấm từng chữ (Cấp 1)','btn p sm')}</div>`:''}
+     <div class="mChoiceCard"><div><b>${(window.SpeechRecognition||window.webkitSpeechRecognition)?'Cách 2':'Cách 1'} · Thu âm đo thanh điệu &amp; AI chấm</b><small style="display:block;margin-top:3px">${one?'Thu 1 tiếng để vẽ đường cao độ offline':'Thu giọng để vẽ đường cao độ offline'}, sau đó có thể bấm <b>🎓 AI Giảng viên (Cấp 2)</b> nghe trực tiếp${S.geminiKey?' (đã sẵn sàng ✓)':' (cần Key miễn phí)'}.</small></div><div class="mTools" style="margin:0">${button('record','● Bắt đầu thu âm','btn sm')}<label class="btn sm mFile">Chọn tệp âm thanh<input type="file" aria-label="Chọn tệp âm thanh để phân tích" accept="audio/*,.wav,.mp3,.m4a,.webm"></label></div></div>
+   </div>
    <div id="mLive" hidden><div class="mStrip"><i></i></div><div class="mRow">${button('stop','Dừng và phân tích','btn p')}${button('cancel','Hủy')}<span class="mSub" id="mTime"></span></div></div>
-   <div id="mMsg" role="status"></div><div id="mCoachFeed" aria-live="polite"></div>${sub('Tự dừng sau '+limit+' giây. Đo đường giọng chạy 100% offline trên máy; Cấp 1 chấm từng chữ miễn phí qua giọng nói trình duyệt; Cấp 2 gửi WAV tới Gemini API chỉ khi bạn chủ động bấm nút AI Giảng viên.')}</div>
+   <div id="mMsg" role="status"></div><div id="mCoachFeed" aria-live="polite"></div>${sub('Tự dừng sau '+limit+' giây. Đo đường giọng chạy 100% offline; Cấp 2 chỉ gửi bản thu WAV tới Gemini API khi bạn bấm nút AI Giảng viên sau khi thu.')}</div>
    <div id="mFeed" aria-live="polite"></div>
    <details><summary>Đổi từ luyện · Tìm trong 307 từ</summary><input class="mSearch" placeholder="Tìm 你, ni hoặc bạn" aria-label="Tìm từ để luyện"><div id="mHits" class="mRow"></div></details>
    <details><summary>3 lớp chấm phát âm hoạt động thế nào?</summary><p><b>1. Đo đường thanh điệu (Offline):</b> Ước lượng đường cao độ tại thiết bị, không cần mạng, giúp nhìn ngay hướng lên xuống 4 thanh.</p><p><b>2. Chấm từng chữ (Cấp 1 · Miễn phí):</b> Nhận diện câu nói tiếng Trung và căn chỉnh từng chữ Hán, tô màu xanh/vàng/cam/đỏ và chỉ rõ lỗi đặc thù của người Việt (bật hơi b/p, d/t, g/k; cong lưỡi zh/ch/sh; vần -n/-ng; tròn môi ü).</p><p><b>3. AI Giảng viên nghe trực tiếp (Cấp 2 · Tùy chọn):</b> Sau khi thu âm, bấm nút AI Giảng viên để gửi file WAV trực tiếp cho Gemini Audio chấm 3 tiêu chí (Thanh điệu, Phụ âm &amp; Vần, Độ tự nhiên) và hướng dẫn sửa khẩu hình chi tiết.</p></details>`;
-   el('.mSearch').oninput=search;search();renderResult();dlg.scrollTop=0;
+   el('.mSearch').oninput=search;search();renderResult();dlg.scrollTop=0;requestAnimationFrame(()=>{dlg.scrollTop=0});
    const tab=el('[aria-pressed=true]');if(tab)tab.parentNode.scrollLeft=tab.offsetLeft-tab.parentNode.offsetLeft-48;
  }
  function search(){
@@ -7092,16 +7264,19 @@ function heatmapHTML(){
 }
 function home(){
  const due=dueList().length, errN=Object.keys((S.course&&S.course.mistakes)||{}).length+Object.keys(S.wrongWords||{}).length;
+ const freshUser=total()===0 && !Object.keys(S.days||{}).length;
  const guideBox=`<div class="guideBanner"><div class="wkFlex"><div><span class="wkLabel">Phổ cập kiến thức · Dành cho người từ con số 0</span><h3>Mới học tiếng Trung? Hiểu rõ học gì, để làm gì trong 3 phút</h3></div><button type="button" class="btn p sm" data-open-guide="1">📖 Đọc Cẩm nang 3 phút →</button></div>
-  <p class="wkSub" style="margin-bottom:8px">Trước khi vào bài, nắm nhanh 4 mảnh ghép của tiếng Trung để không thấy bỡ ngỡ với Pinyin, thanh điệu hay các ví dụ luyện tai ở Tuần 1:</p>
+  <p class="wkSub" style="margin-bottom:8px">Trước khi vào bài, nắm nhanh 4 mảnh ghép của tiếng Trung để không bỡ ngỡ với Pinyin, thanh điệu hay các ví dụ luyện tai ở Tuần 1:</p>
   <div class="guidePills">
    <div><b>1. Pinyin</b>“Bảng chữ cái” giúp bạn đọc &amp; gõ mọi từ ngay ngày đầu.</div>
    <div><b>2. 4 Thanh điệu</b>Giống 6 dấu tiếng Việt — luyện đúng để không nói nhầm nghĩa.</div>
    <div><b>3. Chữ Hán &amp; Bộ thủ</b>Ghép từ mảnh quen (như 亻 chỉ người), học dần từ Tuần 2.</div>
    <div><b>4. HSK 1–2 (8 tuần)</b>307 từ + 37 mẫu câu đủ giao tiếp đời sống &amp; thi chứng chỉ.</div>
   </div>
-  <div class="wkActions"><button type="button" class="btn sm" data-open-guide="1">Xem bản đồ 8 tuần &amp; cách học 15 phút/ngày</button><button type="button" class="guideLink" data-jump="nm-terms">Tra 21 khái niệm cơ bản →</button><button type="button" class="guideLink" data-jump="firstSteps">Thử 5 bước làm quen đầu tiên →</button></div></div>`;
- return (!S.readGuide?guideBox:'')+hero()+(S.readGuide?guideBox:'')+`<div class="wkPanel"><div class="wkFlex" style="margin-bottom:8px"><h3 style="margin:0">Tổng quan học tập hôm nay</h3><span class="hskBadge">Chuẩn HSK 2.0 · 307 từ</span></div>
+  <div class="wkActions"><button type="button" class="guideLink" data-jump="nm-terms">Tra 21 khái niệm cơ bản →</button><button type="button" class="guideLink" data-jump="firstSteps">Thử 5 bước làm quen đầu tiên →</button></div></div>`;
+ const progressCard=freshUser
+  ? `<div class="wkPanel"><div class="wkFlex"><div><h3 style="margin:0 0 4px">Nhịp học hằng ngày (15 phút/ngày)</h3><p class="wkSub" style="margin:0">Biểu đồ 56 ngày và Thẻ nhớ SRS sẽ tự sáng xanh ngay sau khi bạn hoàn thành <b>Tuần 1 · Buổi 1</b>.</p></div><div class="wkActions"><button type="button" class="btn sm" data-audio-play="1">🎧 Tắm ngôn ngữ (Nghe ôn)</button><button type="button" class="btn sm" data-place-test="1">Xếp lớp 2 phút</button><button type="button" class="btn sm" data-open-settings="1">⚙ Cài đặt &amp; AI Key</button></div></div></div>`
+  : `<div class="wkPanel"><div class="wkFlex" style="margin-bottom:8px"><h3 style="margin:0">Tổng quan học tập hôm nay</h3><span class="hskBadge">Chuẩn HSK 2.0 · 307 từ</span></div>
  <div class="stats" style="margin:10px 0 14px">
   <div class="stat"><b>${streak()}</b><span>ngày liên tiếp</span></div>
   <div class="stat"><b>${total()}/56</b><span>buổi đã xong</span></div>
@@ -7110,21 +7285,21 @@ function home(){
  </div>
  <div class="wkActions">
   <button type="button" class="btn p sm" data-quick5="1">⚡ Ôn nhanh 5 phút</button>
-  ${act('weeks','Xem lộ trình 8 tuần','btn sm')}
+  <button type="button" class="btn sm" data-audio-play="1">🎧 Tắm ngôn ngữ</button>
   <a class="btn sm" href="#the-nho">Ôn thẻ nhớ (${due})</a>
   <a class="btn sm" href="#doc-ngan">Đọc ngắn (24 bài)</a>
   <a class="btn sm" href="#so-loi">Sổ lỗi (${errN})</a>
-  <button type="button" class="btn sm" data-place-test="1">Xếp lớp 2 phút</button>
-  <button type="button" class="btn sm" data-open-settings="1">⚙ Giọng đọc &amp; Sao lưu</button>
+  <button type="button" class="btn sm" data-open-settings="1">⚙ Cài đặt &amp; Sao lưu</button>
  </div>
  ${heatmapHTML()}
- <p class="wkSub" style="margin-top:10px">Hoàn thành mỗi buổi sẽ tự động nạp từ mới vào Thẻ nhớ SRS và cộng điểm chuỗi ngày. ${quiet('library','Xem thống kê chi tiết &amp; công cụ luyện thêm ↓')}</p></div>
- <div class="wkPanel"><h3>Luyện phát âm, chấm hội thoại &amp; phản xạ</h3><p>Chấm phát âm từng chữ miễn phí (Cấp 1), AI Giảng viên nghe trực tiếp bản thu (Cấp 2), đóng vai chấm điểm hội thoại (/100), xem 6 sơ đồ khẩu hình hoặc luyện phản xạ nói 5 giây.</p><div class="wkActions">${micButton("你好","nǐ hǎo","Mở phòng chấm phát âm")}<button type="button" class="btn sm p" data-roleplay-grade="1">🎙 Chấm hội thoại (Đóng vai) →</button><button type="button" class="btn sm" data-jump="pa-mouth">Sơ đồ khẩu hình →</button><button type="button" class="btn sm" data-jump="pa-minpair">Luyện cặp âm tối thiểu →</button><button type="button" class="btn sm" data-flash-speak="1">⚡ Phản xạ nói 5s →</button></div></div>`
+ <p class="wkSub" style="margin-top:10px">Hoàn thành mỗi buổi sẽ tự động nạp từ mới vào Thẻ nhớ SRS và cộng điểm chuỗi ngày. ${quiet('library','Xem thống kê chi tiết &amp; công cụ luyện thêm ↓')}</p></div>`;
+ const speakCard=`<div class="wkPanel"><h3>Luyện phát âm &amp; chấm hội thoại</h3><p>Chấm phát âm từng chữ miễn phí (Cấp 1), AI Giảng viên nghe trực tiếp bản thu (Cấp 2), đóng vai chấm điểm hội thoại (/100) hoặc bật nghe thụ động.</p><div class="wkActions">${micButton("你好","nǐ hǎo","Mở phòng chấm phát âm")}<button type="button" class="btn sm p" data-roleplay-grade="1">🎙 Chấm hội thoại (Đóng vai) →</button><button type="button" class="btn sm" data-flash-speak="1">⚡ Phản xạ nói 5s →</button><button type="button" class="btn sm" data-audio-play="1">🎧 Tắm ngôn ngữ</button></div></div>`;
+ return (!S.readGuide?guideBox:'')+hero()+progressCard+speakCard+(S.readGuide?guideBox:'');
 }
 function list(){
  const [name,goal]=weeks[selected],count=weekCount(selected);
  const wg=Ped2&&Ped2.WEEK_GUIDES?Ped2.WEEK_GUIDES[selected]:null;
- return `${nav('<h2>Học theo tuần</h2>',`<div class="wkActions"><button type="button" class="btn sm" data-open-guide="1">📖 Cẩm nang: Học để làm gì?</button>${act('learn:'+current(),total()===56?'Ôn buổi cuối':'Học tiếp · '+dayName(current()),'btn')}</div>`)}
+ return `${nav('<h2>Học theo tuần</h2>',act('learn:'+current(),total()===56?'Ôn buổi cuối':'Học tiếp · '+dayName(current()),'btn'))}
  <p class="wkSub">Lộ trình 8 tuần (56 buổi, mỗi buổi 8–15 phút): <b>Tuần 1</b> luyện phát âm nền → <b>Tuần 2–4</b> giao tiếp HSK 1 → <b>Tuần 5–7</b> giao tiếp HSK 2 → <b>Tuần 8</b> tổng ôn &amp; thi thử.</p>
  <div class="wkWeeks">${weeks.map((w,i)=>act('week:'+i,'Tuần '+(i+1)+'<small>'+weekCount(i)+'/7 buổi</small>','wkChoice'+(i===selected?' wkPicked':''))).join('')}</div>
  <div class="wkPanel">${nav(cap('Tuần '+(selected+1)+' · '+(selected===0?'Từ số 0 · Luyện tai & miệng':selected<4?'HSK 1 · Sinh tồn':selected<7?'HSK 2 · Đời sống':'Tổng ôn & Thi thử')),hint(count+'/7 buổi hoàn thành'))}
@@ -7139,48 +7314,47 @@ function list(){
  <hr>${quiet('library','Mở lịch luyện thêm 56 ngày ↓')}${hint('Lịch từ vựng, luyện viết và ngữ pháp có tiến độ riêng. Bạn không cần tích các ô đó để hoàn thành buổi học.')}`
 }
 function sample(z,p,v){
+ const lw=dictHSK[z]||(z.length===1?D.words.find(w=>w.h.startsWith(z)):null);
  return `<div class="wkCore wkPale"><div lang="zh-CN" class="zh ${z.length===1?'wkBig':''}">${z}</div><div class="wkPin">${p}</div><p>${v}</p>
- <div class="wkActions" style="justify-content:center"><button class="btn sm" data-say="${z}">Nghe</button><button class="btn sm" data-say="${z}" data-slow="1">Nghe chậm</button>${dictHSK[z]?`<button class="btn sm" data-lookup="${z}">Cách đọc</button>`:''}${micButton(z,p)}</div></div>`
+ <div class="wkActions" style="justify-content:center"><button class="btn sm" data-say="${z}">Nghe</button><button class="btn sm" data-say="${z}" data-slow="1">Nghe chậm</button>${lw?`<button class="btn sm" data-lookup="${lw.h}">Cách đọc</button>`:''}${micButton(z,p)}</div></div>`
 }
+let hideWordMean=false;
 function more(s){
- if(s.words)return `<p><b>Tập đọc từng từ · Chạm để xem cách đọc</b></p><div class="wkActions">${s.words.map(h=>`<button class="wkCard" data-lookup="${h}"><b lang="zh-CN">${h}</b><br>${dictHSK[h].p}<br><span>${dictHSK[h].v}</span></button>`).join('')}</div>`;
+ if(s.words)return `<div class="wkFlex" style="margin:10px 0 4px"><p style="margin:0"><b>Tập đọc từng từ · Chạm để xem cách đọc</b></p><button type="button" class="btn sm" data-toggle-mean="1">${hideWordMean?'👁 Hiện lại nghĩa':'👁 Che nghĩa để tự nhẩm'}</button></div><div class="wkActions ${hideWordMean?'wkHideMean':''}">${s.words.map(h=>`<button class="wkCard" data-lookup="${h}"><b lang="zh-CN">${h}</b><br>${dictHSK[h].p}<br><span>${dictHSK[h].v}</span></button>`).join('')}</div>`;
  if(s.pieces)return `<p><b>Đọc từ trái sang phải</b></p><div class="wkActions">${s.pieces.map(([z,v])=>`<div class="wkPiece"><b>${z}</b>${hint(v)}</div>`).join('')}</div>${Guide.phraseTools(s.z,s.p)}`;
  if(s.lines)return s.lines.map(([who,z,p,v],i)=>`<div class="wkTalk"><b>${i%2?'B':'A'} · ${z}</b> ${sayBtn(z)}<div>${p} · ${v}</div>${Guide.phraseTools(z,p)}</div>`).join('');
  if(n===6&&step>0)return `<div class="shapeCompare">${['你','他'].map(h=>`<div>${Guide.field(0,h,STROKES)}${h}</div>`).join('')}</div><div class="wkActions" style="margin-top:10px"><a class="btn sm" href="#luyen-viet">Thử tập viết chữ 人 · 你 trên ô 田字格 →</a></div>`;
  if(n===3&&step===1)return `<div class="wkActions" style="margin-top:10px"><button type="button" class="btn sm" data-jump="pa-minpair">Thử 3 lượt nghe phân biệt b / p ngay →</button><button type="button" class="btn sm" data-jump="pa-mouth">Xem sơ đồ vị trí lưỡi–môi →</button></div>`;
- if(n===2)return `<div class="toneLab">${['妈 mā','麻 má','马 mǎ','骂 mà'].map((a,i)=>`<div><b>${a} ${['→','↗','↘↗','↘'][i]}</b><button class="guideLink" data-pitch="${i+1}">♫ Nghe cao độ</button></div>`).join('')}</div>`;
+ if(n===2)return `<div class="toneLab">${[['妈 mā','mẹ'],['麻 má','tê'],['马 mǎ','ngựa'],['骂 mà','mắng']].map(([a,m],i)=>`<div><b>${a} ${['→','↗','↘↗','↘'][i]}</b><span class="mut" style="font-size:13px"> · ${m}</span><br><button class="guideLink" data-pitch="${i+1}">♫ Nghe cao độ</button></div>`).join('')}</div>`;
  return ''
 }
 
 function whyBlock(num,l){
- let why='',focus='',skip='';
+ let short='',why='',focus='',skip='';
  if(num<=7 && Ped2 && Ped2.WEEK1_WHY && Ped2.WEEK1_WHY[num-1]){
-  ({why,focus,skip}=Ped2.WEEK1_WHY[num-1]);
+  ({short,why,focus,skip}=Ped2.WEEK1_WHY[num-1]);
  }else{
   const us=(l.units||[]).map(i=>unitsList[i]).filter(Boolean);
   const gNames=[...new Set(us.map(u=>Guide.grammarTips[u.g]?.[0]).filter(Boolean))].slice(0,2);
   const sampleWords=[...new Set(us.flatMap(u=>u.words||[]))].slice(0,6).join(' · ');
-  why=`Giúp bạn giao tiếp trực tiếp trong tình huống “${l.title}” (${l.goal})${gNames.length?` bằng cấu trúc: ${gNames.join(' và ')}.`:'.'}`;
+  short=`Mục tiêu: giao tiếp tình huống “${l.title}” · Bấm xem cần nhớ gì & chưa cần lo gì`;
+  why=`Giúp bạn giao tiếp trực tiếp trong tình huống “${l.title}” (${l.goal})${gNames.length?` — luyện kỹ năng ${gNames.join(' và ').toLowerCase()}.`:'.'}`;
   focus=`Nắm nghĩa & cách đọc các từ khóa${sampleWords?' ('+sampleWords+')':''}, ghép thành mẫu câu ở Bước 2 rồi tự bật miệng nói lại ở Bước 4.`;
   skip='Chưa cần thuộc lòng 100% hay viết thuộc từng nét ngay hôm nay — học xong buổi này, các từ mới sẽ tự động vào Thẻ nhớ SRS để nhắc bạn ôn đúng lúc sắp quên.';
  }
- const openAttr=(num<=7||step===0)?' open':'';
- return `<details class="whyBox"${openAttr}><summary>💡 Vì sao học buổi này? · Cần nhớ gì &amp; chưa cần lo gì?</summary>
+ return `<details class="whyBox"><summary>💡 ${esc(short || 'Vì sao học buổi này? · Cần nhớ gì & chưa cần lo gì?')}</summary>
   <div class="whyGrid">
    <div><b>🎯 Học để làm gì:</b> ${esc(why)}</div>
    <div><b>📌 Cần tập trung:</b> ${esc(focus)}</div>
    <div><b>😌 Chưa cần lo:</b> ${esc(skip)}</div>
-   <div><button type="button" class="guideLink" data-open-guide="1" style="padding:2px 0;min-height:28px;font-size:13.5px">📖 Xem Cẩm nang nhập môn 3 phút (Bức tranh toàn cảnh 0 → HSK 2) →</button></div>
   </div></details>`;
 }
 function header(l){
  const names=n>7?['Từ vựng','Mẫu câu','Hội thoại','Tự nói']:['Ví dụ 1','Ví dụ 2','Ví dụ 3','Tự nói'];
- const flowNote=n>7?'Quy trình 4 bước: 1. Biết từ mới → 2. Hiểu cách ghép câu → 3. Nghe hội thoại thực tế → 4. Tự bật miệng nói.':'Quy trình 4 bước: làm quen từng ví dụ nhỏ (Bước 1–3), sau đó tự đọc/nói ra thành tiếng ở Bước 4.';
- return nav(quiet('list','← Tuần '+(weekOf(n)+1)+' · 7 buổi'),`<div class="wkActions"><button type="button" class="wkGuideBtn" data-open-guide="1">📖 Cẩm nang</button>${hint(reviewing?'Đang ôn lại':'Tự lưu sau mỗi bước')}</div>`)+
- `<div class="wkPanel">${cap(dayName(n)+' · Khoảng '+l.mins+' phút')}<h2>${l.title}</h2><p>${l.goal}</p>
+ return nav(quiet('list','← Tuần '+(weekOf(n)+1)+' · 7 buổi'),hint(reviewing?'Đang ôn lại':'Tự lưu sau mỗi bước'))+
+ `<div class="wkPanel" style="padding-block:14px 16px">${cap(dayName(n)+' · Khoảng '+l.mins+' phút')}<h2 style="margin-bottom:4px">${l.title}</h2><p style="margin-bottom:6px">${l.goal}</p>
  ${whyBlock(n,l)}
- <div class="wkStage">${names.map((name,i)=>`<div class="${step===i?'at':step>i?'passed':''}">${step>i?'✓':i+1} ${name}</div>`).join('')}</div>
- ${hint(flowNote+' Trả lời đúng 3 câu nhỏ và xác nhận tự nói ở bước 4 là hoàn thành.')}</div>`
+ <div class="wkStage" style="margin:10px 0 4px">${names.map((name,i)=>`<div class="${step===i?'at':step>i?'passed':''}">${step>i?'✓':i+1} ${name}</div>`).join('')}</div></div>`
 }
 function view(){
  const l=sessions[n-1],s=l.steps[step];
@@ -7200,16 +7374,17 @@ function view(){
  const model=l.model?[l.model]:n===1?[["你好！","Nǐ hǎo! · Đọc liền ní hǎo","Chào bạn!"]]:n===2?[["妈、麻、马、骂","mā · má · mǎ · mà","mẹ · tê · ngựa · mắng"]]:l.steps.map(x=>[x.z,x.p,x.v]);
  const prof=S.profile||{};
  const myNote=prof.name?`<p class="pedNote"><b>Gợi ý cho ${esc(prof.name)}:</b> Hãy thay nhân vật mẫu bằng tên thật của bạn (“我叫${esc(prof.name)}”${prof.job?`, nghề nghiệp “${esc(prof.job)}”`:''}) khi luyện nói!</p>`:'';
- return start+`<div class="wkPanel">${cap('Bước 4/4 · Thực hành cuối buổi')}<h3>Tự nói trước khi xem mẫu</h3><p class="wkHow">${l.say}</p>${myNote}
+ return start+`<div class="wkPanel" id="wkWork">${cap('Bước 4/4 · Thực hành cuối buổi')}<h3>Tự nói trước khi xem mẫu</h3><p class="wkHow">${l.say}</p>${myNote}
  ${phase==='compare'?`<div class="wkEnd">${model.map(([z,p,v])=>`<p><b>${z}</b> ${sayBtn(z)}<br>${p}<br>${v}<br>${micButton(z,p,"Thu thử theo mẫu")}</p>`).join('')}</div><p>Đối chiếu ý và cách đọc. Bạn có thể dùng tên hoặc thông tin của mình. Nếu đọc đúng câu mẫu, bấm thu để xem đường giọng. Nếu đổi tên hoặc nội dung, bạn tự đối chiếu phần đã thay.</p>
  ${nav(quiet('retry','Thử nói lại'),act('finish','Tôi đã luyện xong ✓'))}`:act('compare','Tôi đã thử nói · Xem mẫu →')}
  </div>${quiet('back','← Xem lại bước 3')}`
  }
  const tip=n>7?['Nhận biết từ','Hiểu cách ghép câu','Thực hành theo vai'][step]:['Nhìn và đọc','Thử làm theo','Dùng điều vừa học'][step];
  const instruction=`<div class="wkSplit">${sample(s.z,s.p,s.v)}<div><h3>${tip}</h3><p class="wkHow">${s.how}</p>${hint('Nghe một lần và đọc theo hai lần. Nếu máy thiếu giọng đọc, hãy tập theo pinyin.')}</div></div>${more(s)}`;
- return start+`<div class="wkPanel">${cap('Bước '+(step+1)+'/4 · '+(phase==='study'?tip:'Thử nhớ lại'))}
+ const leftCtrl=phase==='quiz'?quiet('retry','← Xem lại ví dụ'):phase==='correct'?'<span class="wkGood">✓ Hoàn thành bước '+(step+1)+'/4</span>':step?quiet('back','← Bước trước'):hint('Khi đã đọc theo, bấm “Thử nhớ lại”.');
+ return start+`<div class="wkPanel" id="wkWork">${cap('Bước '+(step+1)+'/4 · '+(phase==='study'?tip:'Thử nhớ lại'))}
  ${phase==='study'?instruction:`<h3>${s.q}</h3>${choices.map((x,i)=>act('pick:'+s.opts.indexOf(x),'<span>'+['A','B','C'][i]+'</span>'+x,'wkCard')).join('')}<div role="status">${feedback}</div>`}
- <div style="margin-top:20px">${nav(phase==='quiz'?quiet('retry','← Xem lại ví dụ'):step?quiet('back','← Bước trước'):hint('Khi đã đọc theo, bấm “Thử nhớ lại”.'),phase==='study'?act('quiz','Thử nhớ lại →'):phase==='correct'?act('next','Sang bước '+(step+2)+' →'):'')}</div></div>`
+ <div style="margin-top:18px">${nav(leftCtrl,phase==='study'?act('quiz','Thử nhớ lại →'):phase==='correct'?act('next','Sang bước '+(step+2)+' →'):'')}</div></div>`
 }
 let choices=[];
 function update(){
@@ -7219,11 +7394,15 @@ function update(){
   if(nodes[key])nodes[key].innerHTML=`<div class="wkPanel wkPale">${nav('<div><b>'+ (key==='bai-hoc'?'Luyện thêm theo chủ đề':'Tra cứu và luyện nền tảng')+'</b>'+hint('Phần tự chọn. Muốn học theo thứ tự, hãy quay lại buổi có 4 bước.')+'</div>',act('learn:'+current(),'Học theo tuần · '+dayName(current()),'btn'))}</div>`;
  }
 }
-function move(){
+function move(focusWork=false){
  update();
  const root=nodes['lo-trinh'];
- if(location.hash!=='#lo-trinh')goto('lo-trinh',()=>root.scrollIntoView({block:'start'}));
- else root.scrollIntoView({block:'start'});
+ const scrollFn=()=>{
+   const target=focusWork?root.querySelector('#wkWork')||root:root;
+   target.scrollIntoView({block:'start'});
+ };
+ if(location.hash!=='#lo-trinh')goto('lo-trinh',scrollFn);
+ else scrollFn();
 }
 function apply(a,source){
  const [key,id]=a.split(':'),v=Number(id);
@@ -7238,30 +7417,29 @@ function apply(a,source){
   return;
  }
  hosts['lo-trinh'].classList.remove('wkLibrary');
+ let focusWork=false;
  if(key==='week'||key==='list'||key==='weeks'){
    selected=key==='week'?v:weekOf(key==='list'?n:current());phase='list';
  }else if(key==='learn'){
-   const tabs=document.getElementById('tabs'); if(tabs?.classList.contains('wkMore'))tabs.querySelector('.wkToggle').click();
    n=v;selected=weekOf(n);reviewing=completed(n);step=reviewing?0:state.at[n]||0;
-   if(!reviewing){state.active=n;save()}
-   phase='study';
+   phase='study';hideWordMean=false;
  }else if(key==='quiz'||key==='retry'||key==='back'){
    if(key==='back')step=Math.max(0,step-1);
-   phase=key==='quiz'?'quiz':'study';feedback='';
+   phase=key==='quiz'?'quiz':'study';feedback='';focusWork=true;
    if(phase==='quiz')choices=shuffle(sessions[n-1].steps[step].opts);
  }else if(key==='pick'){
    if(phase!=='quiz')return;
    const s=sessions[n-1].steps[step];
    if(v===0){
     phase='correct';feedback='<div class="wkEnd"><b class="wkGood">Đúng rồi!</b> '+s.why+'</div>';
-    if(!reviewing){state.at[n]=Math.max(state.at[n]||0,step+1);save()}
+    if(!reviewing){state.active=n;state.at[n]=Math.max(state.at[n]||0,step+1);save()}
    }else feedback='<div class="wkEnd"><b>Thử lại nhé.</b> '+s.why+'</div>';
    update();
    const box=nodes['lo-trinh'];
    if(v===0)box.querySelectorAll('[data-weekly^="pick:"]').forEach(el=>{el.disabled=true;if(el.dataset.weekly==='pick:0')el.classList.add('wkPicked')});
    box.querySelector('[role=status]').scrollIntoView({block:'center'});return
- }else if(key==='next'&&phase==='correct'){step++;phase='study'}
- else if(key==='compare'&&step===3)phase='compare';
+ }else if(key==='next'&&phase==='correct'){step++;phase='study';focusWork=true;hideWordMean=false;}
+ else if(key==='compare'&&step===3){phase='compare';focusWork=true;}
  else if(key==='finish'&&step===3&&phase==='compare'){
    if(!reviewing){
      state.done[n]=true;state.at[n]=4;state.active=nextOpen(n)||56;
@@ -7272,18 +7450,18 @@ function apply(a,source){
    }
    phase='done'
  }else return;
- move()
+ move(focusWork)
 }
 function install(){
  const sheetStyle=document.createElement('style');
  sheetStyle.textContent=STYLES+`
- .wkApp.wrap{padding-top:16px;padding-bottom:8px}
+ .wkApp.wrap{padding-top:14px;padding-bottom:8px}
  .wkApp .wkPanel.wkPale{background:linear-gradient(115deg,color-mix(in srgb,var(--red) 10%,var(--card)),var(--card) 92%)}
  body:has(.wkHost:not(.hide):not(.wkLibrary)) .top :is(#lvSeg,span.hdlab){display:none}
- .wkToggle{display:none}
- body:has(.wkHost:not(.hide):not(.wkLibrary)) #tabs:not(.wkMore)>a:not([href="#home"]):not([href="#lo-trinh"]){display:none}
- body:has(.wkHost:not(.hide):not(.wkLibrary)) .wkToggle{display:inline-flex;align-items:center;font:inherit;font-size:14px;font-weight:650;color:var(--mut);white-space:nowrap;background:none;border:0;cursor:pointer}
- @media(max-width:500px){body:has(.wkHost:not(.hide):not(.wkLibrary)) #tabs:not(.wkMore){gap:8px;justify-content:space-between}body:has(.wkHost:not(.hide):not(.wkLibrary)) #tabs:not(.wkMore)>*{font-size:13px;padding-left:1px;padding-right:1px}}
+ #tabs>a:not([href="#home"]):not([href="#lo-trinh"]):not([aria-current="page"]){display:none}
+ .wkToggle{display:inline-flex;align-items:center;font:inherit;font-size:14px;font-weight:650;color:var(--mut);white-space:nowrap;background:none;border:0;cursor:pointer;padding:6px 4px}
+ .wkToggle[aria-expanded="true"]{color:var(--red)}
+ @media(max-width:500px){#tabs{gap:8px;justify-content:space-between}#tabs>*{font-size:13px;padding-left:2px;padding-right:2px}}
  `;
  document.head.append(sheetStyle);
  for(const key of ['home','lo-trinh','bai-hoc','nhap-mon']){
@@ -7297,10 +7475,12 @@ function install(){
   el.addEventListener('click',e=>{
     if(e.target.closest('[data-open-settings]')){openSettings();return}
     if(e.target.closest('[data-open-guide]')){openBeginnerGuide();return}
+    if(e.target.closest('[data-audio-play]')){openAudioPlaylist();return}
     if(e.target.closest('[data-quick5]')){openQuick5();return}
     if(e.target.closest('[data-place-test]')){openPlacementTest();return}
     if(e.target.closest('[data-flash-speak]')){DL.mode='flash';goto('hoi-thoai');return}
     if(e.target.closest('[data-roleplay-grade]')){DL.mode='grade';goto('hoi-thoai');return}
+    if(e.target.closest('[data-toggle-mean]')){hideWordMean=!hideWordMean;update();return}
     const b=e.target.closest('[data-weekly]');if(b)apply(b.dataset.weekly,key);
   });
  }
@@ -7319,8 +7499,31 @@ function install(){
  guideBtn.onclick=()=>openBeginnerGuide();
  toggle.className='wkToggle';toggle.type='button';toggle.textContent='Luyện thêm ＋';toggle.setAttribute('aria-expanded','false');
  tabs.querySelector('a[href="#lo-trinh"]').after(guideBtn,toggle);
- toggle.onclick=()=>{const open=tabs.classList.toggle('wkMore');toggle.textContent=open?'Thu gọn −':'Luyện thêm ＋';toggle.setAttribute('aria-expanded',String(open));};
+
+ const morePanel=document.createElement('div');
+ morePanel.id='wkMorePanel';morePanel.className='wkMorePanel hide';
+ morePanel.innerHTML=`<div class="wrap wkMoreGrid">
+   <div class="wkMoreGrp"><h4>1. Nền tảng &amp; Tra cứu</h4><div class="wkMoreLinks"><a href="#nhap-mon">Tra cứu nhập môn</a><a href="#phat-am">Phát âm &amp; Khẩu hình</a><a href="#tu-vung">Từ vựng (307 từ)</a><a href="#ngu-phap">Ngữ pháp (37 mục)</a></div></div>
+   <div class="wkMoreGrp"><h4>2. Luyện kỹ năng</h4><div class="wkMoreLinks"><a href="#the-nho">Thẻ nhớ SRS</a><a href="#luyen-viet">Luyện viết nét</a><a href="#hoi-thoai">Hội thoại &amp; Chấm nói</a><a href="#doc-ngan">Đọc ngắn (24 bài)</a><button type="button" id="moreAudioBtn">🎧 Tắm ngôn ngữ</button></div></div>
+   <div class="wkMoreGrp"><h4>3. Kiểm tra &amp; Ôn tập</h4><div class="wkMoreLinks"><a href="#luyen-tap">Luyện tập 9 dạng</a><a href="#thi-thu">Thi thử HSK 1–2</a><a href="#so-loi">Sổ lỗi cá nhân</a><a href="#bai-hoc">24 Bài theo chủ đề</a></div></div>
+ </div>`;
+ document.querySelector('header.top').append(morePanel);
+ const setMore=open=>{
+   morePanel.classList.toggle('hide',!open);
+   toggle.textContent=open?'Thu gọn −':'Luyện thêm ＋';
+   toggle.setAttribute('aria-expanded',String(open));
+ };
+ toggle.onclick=()=>setMore(morePanel.classList.contains('hide'));
+ morePanel.addEventListener('click',e=>{
+   if(e.target.closest('#moreAudioBtn')){setMore(false);openAudioPlaylist();return}
+   if(e.target.closest('a'))setMore(false);
+ });
+ window.addEventListener('hashchange',()=>{
+   setMore(false);
+   morePanel.querySelectorAll('a').forEach(a=>{const on=a.getAttribute('href')===location.hash;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ });
  document.addEventListener('click',e=>{
+  if(!morePanel.classList.contains('hide')&&!morePanel.contains(e.target)&&e.target!==toggle)setMore(false);
   const dest=e.target.closest('[data-jump]')?.dataset.jump;
   if(/^d\d+$/.test(dest||'')){hosts['lo-trinh'].classList.add('wkLibrary');phase='list';selected=weekOf(+dest.slice(1));update()}
   if(hosts.home&&e.target.closest('#tabs a[href="#home"]')){hosts.home.classList.remove('wkLibrary');update()}
